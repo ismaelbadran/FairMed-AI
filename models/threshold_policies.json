@@ -1,0 +1,434 @@
+{
+  "baseline|global": {
+    "kind": "global",
+    "attribute": null,
+    "default": 0.095,
+    "thresholds": {},
+    "status": "global_f2",
+    "fallback_rule": "groups without an entry (e.g. gender 'Other', unreliable or unseen groups) use `default`",
+    "meta": {
+      "rule": "max F2 on validation (D-28)"
+    }
+  },
+  "baseline|gender": {
+    "kind": "gender",
+    "attribute": "gender",
+    "default": 0.095,
+    "thresholds": {
+      "Female": 0.12,
+      "Male": 0.17
+    },
+    "status": "meets_target",
+    "fallback_rule": "groups without an entry (e.g. gender 'Other', unreliable or unseen groups) use `default`",
+    "meta": {
+      "reliable_groups": [
+        "Female",
+        "Male"
+      ],
+      "unreliable_groups": [],
+      "group_counts": {
+        "Female": {
+          "n": 585,
+          "pos": 32,
+          "neg": 553
+        },
+        "Male": {
+          "n": 437,
+          "pos": 18,
+          "neg": 419
+        }
+      },
+      "n_candidates": 9801,
+      "n_pass_gates": 417,
+      "n_meet_target": 26,
+      "n_meet_target_ignoring_gates": 32,
+      "status": "meets_target",
+      "selected": {
+        "recall": 0.5,
+        "fpr": 0.09156378600823045,
+        "precision": 0.21929824561403508,
+        "f2": 0.3980891719745223,
+        "tp": 25.0,
+        "fp": 89.0,
+        "recall_gap": 0.0,
+        "min_group_recall": 0.5
+      }
+    }
+  },
+  "baseline|age": {
+    "kind": "age",
+    "attribute": "age_group_alt",
+    "default": 0.095,
+    "thresholds": {
+      "60-74": 0.13,
+      "75+": 0.19,
+      "<60": 0.02
+    },
+    "status": "meets_target",
+    "fallback_rule": "groups without an entry (e.g. gender 'Other', unreliable or unseen groups) use `default`",
+    "meta": {
+      "reliable_groups": [
+        "60-74",
+        "75+",
+        "<60"
+      ],
+      "unreliable_groups": [],
+      "group_counts": {
+        "60-74": {
+          "n": 172,
+          "pos": 16,
+          "neg": 156
+        },
+        "75+": {
+          "n": 103,
+          "pos": 20,
+          "neg": 83
+        },
+        "<60": {
+          "n": 747,
+          "pos": 14,
+          "neg": 733
+        }
+      },
+      "n_candidates": 970299,
+      "n_pass_gates": 3798,
+      "n_meet_target": 5,
+      "n_meet_target_ignoring_gates": 16,
+      "status": "meets_target",
+      "selected": {
+        "recall": 0.62,
+        "fpr": 0.2757201646090535,
+        "precision": 0.10367892976588629,
+        "f2": 0.3106212424849699,
+        "tp": 31.0,
+        "fp": 268.0,
+        "recall_gap": 0.04285714285714293,
+        "min_group_recall": 0.6
+      }
+    }
+  },
+  "oversampling|global": {
+    "kind": "global",
+    "attribute": null,
+    "default": 0.48,
+    "thresholds": {},
+    "status": "global_f2",
+    "fallback_rule": "groups without an entry (e.g. gender 'Other', unreliable or unseen groups) use `default`",
+    "meta": {
+      "rule": "max F2 on validation (D-28)"
+    }
+  },
+  "oversampling|gender": {
+    "kind": "gender",
+    "attribute": "gender",
+    "default": 0.48,
+    "thresholds": {
+      "Female": 0.52,
+      "Male": 0.69
+    },
+    "status": "meets_target",
+    "fallback_rule": "groups without an entry (e.g. gender 'Other', unreliable or unseen groups) use `default`",
+    "meta": {
+      "reliable_groups": [
+        "Female",
+        "Male"
+      ],
+      "unreliable_groups": [],
+      "group_counts": {
+        "Female": {
+          "n": 585,
+          "pos": 32,
+          "neg": 553
+        },
+        "Male": {
+          "n": 437,
+          "pos": 18,
+          "neg": 419
+        }
+      },
+      "n_candidates": 9801,
+      "n_pass_gates": 3221,
+      "n_meet_target": 386,
+      "n_meet_target_ignoring_gates": 670,
+      "status": "meets_target",
+      "selected": {
+        "recall": 0.58,
+        "fpr": 0.11213991769547325,
+        "precision": 0.21014492753623187,
+        "f2": 0.4289940828402367,
+        "tp": 29.0,
+        "fp": 109.0,
+        "recall_gap": 0.04861111111111116,
+        "min_group_recall": 0.5625
+      }
+    }
+  },
+  "oversampling|age": {
+    "kind": "age",
+    "attribute": "age_group_alt",
+    "default": 0.48,
+    "thresholds": {
+      "60-74": 0.67,
+      "75+": 0.76,
+      "<60": 0.19
+    },
+    "status": "meets_target",
+    "fallback_rule": "groups without an entry (e.g. gender 'Other', unreliable or unseen groups) use `default`",
+    "meta": {
+      "reliable_groups": [
+        "60-74",
+        "75+",
+        "<60"
+      ],
+      "unreliable_groups": [],
+      "group_counts": {
+        "60-74": {
+          "n": 172,
+          "pos": 16,
+          "neg": 156
+        },
+        "75+": {
+          "n": 103,
+          "pos": 20,
+          "neg": 83
+        },
+        "<60": {
+          "n": 747,
+          "pos": 14,
+          "neg": 733
+        }
+      },
+      "n_candidates": 970299,
+      "n_pass_gates": 21015,
+      "n_meet_target": 83,
+      "n_meet_target_ignoring_gates": 1174,
+      "status": "meets_target",
+      "selected": {
+        "recall": 0.52,
+        "fpr": 0.19547325102880658,
+        "precision": 0.12037037037037036,
+        "f2": 0.3125,
+        "tp": 26.0,
+        "fp": 190.0,
+        "recall_gap": 0.050000000000000044,
+        "min_group_recall": 0.5
+      }
+    }
+  },
+  "smotenc|global": {
+    "kind": "global",
+    "attribute": null,
+    "default": 0.47,
+    "thresholds": {},
+    "status": "global_f2",
+    "fallback_rule": "groups without an entry (e.g. gender 'Other', unreliable or unseen groups) use `default`",
+    "meta": {
+      "rule": "max F2 on validation (D-28)"
+    }
+  },
+  "smotenc|gender": {
+    "kind": "gender",
+    "attribute": "gender",
+    "default": 0.47,
+    "thresholds": {
+      "Female": 0.54,
+      "Male": 0.57
+    },
+    "status": "meets_target",
+    "fallback_rule": "groups without an entry (e.g. gender 'Other', unreliable or unseen groups) use `default`",
+    "meta": {
+      "reliable_groups": [
+        "Female",
+        "Male"
+      ],
+      "unreliable_groups": [],
+      "group_counts": {
+        "Female": {
+          "n": 585,
+          "pos": 32,
+          "neg": 553
+        },
+        "Male": {
+          "n": 437,
+          "pos": 18,
+          "neg": 419
+        }
+      },
+      "n_candidates": 9801,
+      "n_pass_gates": 2815,
+      "n_meet_target": 404,
+      "n_meet_target_ignoring_gates": 651,
+      "status": "meets_target",
+      "selected": {
+        "recall": 0.52,
+        "fpr": 0.11316872427983539,
+        "precision": 0.19117647058823528,
+        "f2": 0.3869047619047619,
+        "tp": 26.0,
+        "fp": 110.0,
+        "recall_gap": 0.03125,
+        "min_group_recall": 0.5
+      }
+    }
+  },
+  "smotenc|age": {
+    "kind": "age",
+    "attribute": "age_group_alt",
+    "default": 0.47,
+    "thresholds": {
+      "60-74": 0.53,
+      "75+": 0.66,
+      "<60": 0.19
+    },
+    "status": "compromise",
+    "fallback_rule": "groups without an entry (e.g. gender 'Other', unreliable or unseen groups) use `default`",
+    "meta": {
+      "reliable_groups": [
+        "60-74",
+        "75+",
+        "<60"
+      ],
+      "unreliable_groups": [],
+      "group_counts": {
+        "60-74": {
+          "n": 172,
+          "pos": 16,
+          "neg": 156
+        },
+        "75+": {
+          "n": 103,
+          "pos": 20,
+          "neg": 83
+        },
+        "<60": {
+          "n": 747,
+          "pos": 14,
+          "neg": 733
+        }
+      },
+      "n_candidates": 970299,
+      "n_pass_gates": 303,
+      "n_meet_target": 0,
+      "n_meet_target_ignoring_gates": 486,
+      "status": "compromise",
+      "selected": {
+        "recall": 0.52,
+        "fpr": 0.2397119341563786,
+        "precision": 0.10038610038610038,
+        "f2": 0.28322440087145967,
+        "tp": 26.0,
+        "fp": 233.0,
+        "recall_gap": 0.26785714285714285,
+        "min_group_recall": 0.35714285714285715
+      }
+    }
+  },
+  "class_weighting|global": {
+    "kind": "global",
+    "attribute": null,
+    "default": 0.655,
+    "thresholds": {},
+    "status": "global_f2",
+    "fallback_rule": "groups without an entry (e.g. gender 'Other', unreliable or unseen groups) use `default`",
+    "meta": {
+      "rule": "max F2 on validation (D-28)"
+    }
+  },
+  "class_weighting|gender": {
+    "kind": "gender",
+    "attribute": "gender",
+    "default": 0.655,
+    "thresholds": {
+      "Female": 0.76,
+      "Male": 0.83
+    },
+    "status": "meets_target",
+    "fallback_rule": "groups without an entry (e.g. gender 'Other', unreliable or unseen groups) use `default`",
+    "meta": {
+      "reliable_groups": [
+        "Female",
+        "Male"
+      ],
+      "unreliable_groups": [],
+      "group_counts": {
+        "Female": {
+          "n": 585,
+          "pos": 32,
+          "neg": 553
+        },
+        "Male": {
+          "n": 437,
+          "pos": 18,
+          "neg": 419
+        }
+      },
+      "n_candidates": 9801,
+      "n_pass_gates": 3078,
+      "n_meet_target": 460,
+      "n_meet_target_ignoring_gates": 1157,
+      "status": "meets_target",
+      "selected": {
+        "recall": 0.5,
+        "fpr": 0.08024691358024691,
+        "precision": 0.24271844660194175,
+        "f2": 0.41254125412541254,
+        "tp": 25.0,
+        "fp": 78.0,
+        "recall_gap": 0.0,
+        "min_group_recall": 0.5
+      }
+    }
+  },
+  "class_weighting|age": {
+    "kind": "age",
+    "attribute": "age_group_alt",
+    "default": 0.655,
+    "thresholds": {
+      "60-74": 0.81,
+      "75+": 0.87,
+      "<60": 0.31
+    },
+    "status": "meets_target",
+    "fallback_rule": "groups without an entry (e.g. gender 'Other', unreliable or unseen groups) use `default`",
+    "meta": {
+      "reliable_groups": [
+        "60-74",
+        "75+",
+        "<60"
+      ],
+      "unreliable_groups": [],
+      "group_counts": {
+        "60-74": {
+          "n": 172,
+          "pos": 16,
+          "neg": 156
+        },
+        "75+": {
+          "n": 103,
+          "pos": 20,
+          "neg": 83
+        },
+        "<60": {
+          "n": 747,
+          "pos": 14,
+          "neg": 733
+        }
+      },
+      "n_candidates": 970299,
+      "n_pass_gates": 12964,
+      "n_meet_target": 24,
+      "n_meet_target_ignoring_gates": 1857,
+      "status": "meets_target",
+      "selected": {
+        "recall": 0.5,
+        "fpr": 0.20164609053497942,
+        "precision": 0.11312217194570136,
+        "f2": 0.29691211401425177,
+        "tp": 25.0,
+        "fp": 196.0,
+        "recall_gap": 0.0,
+        "min_group_recall": 0.5
+      }
+    }
+  }
+}

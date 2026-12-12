@@ -1,0 +1,122 @@
+{
+  "winner": "threshold",
+  "label": "Threshold Adjustment (by age group)",
+  "selected_on": "validation only (D-26)",
+  "full_success": false,
+  "unmet_requirements": [
+    "gender fairness requirement (gap<=5pp and min group recall>=50%)"
+  ],
+  "statement": "No candidate meets all requirements; the winner is the best compromise under the pre-registered rule. Unmet: gender fairness requirement (gap<=5pp and min group recall>=50%). It must NOT be described as a 'fair' model.",
+  "model_file": "models/baseline_logreg.joblib",
+  "threshold_policy": {
+    "kind": "age",
+    "attribute": "age_group_alt",
+    "default": 0.095,
+    "thresholds": {
+      "60-74": 0.13,
+      "75+": 0.19,
+      "<60": 0.02
+    },
+    "status": "meets_target",
+    "fallback_rule": "groups without an entry (e.g. gender 'Other', unreliable or unseen groups) use `default`",
+    "meta": {
+      "reliable_groups": [
+        "60-74",
+        "75+",
+        "<60"
+      ],
+      "unreliable_groups": [],
+      "group_counts": {
+        "60-74": {
+          "n": 172,
+          "pos": 16,
+          "neg": 156
+        },
+        "75+": {
+          "n": 103,
+          "pos": 20,
+          "neg": 83
+        },
+        "<60": {
+          "n": 747,
+          "pos": 14,
+          "neg": 733
+        }
+      },
+      "n_candidates": 970299,
+      "n_pass_gates": 3798,
+      "n_meet_target": 5,
+      "n_meet_target_ignoring_gates": 16,
+      "status": "meets_target",
+      "selected": {
+        "recall": 0.62,
+        "fpr": 0.2757201646090535,
+        "precision": 0.10367892976588629,
+        "f2": 0.3106212424849699,
+        "tp": 31.0,
+        "fp": 268.0,
+        "recall_gap": 0.04285714285714293,
+        "min_group_recall": 0.6
+      }
+    }
+  },
+  "serving": {
+    "input_columns": [
+      "age",
+      "avg_glucose_level",
+      "bmi",
+      "hypertension",
+      "heart_disease",
+      "gender",
+      "ever_married",
+      "work_type",
+      "Residence_type",
+      "smoking_status"
+    ],
+    "score": "model.predict_proba(X)[:,1]; decision = score >= threshold(group)",
+    "group_attribute": "age_group_alt",
+    "age_bins": [
+      0,
+      60,
+      75,
+      200
+    ],
+    "age_labels": [
+      "<60",
+      "60-74",
+      "75+"
+    ],
+    "fallback": "groups without a threshold use `default`",
+    "disclaimers": [
+      "Academic prototype, not a clinical tool.",
+      "Scores are NOT calibrated medical probabilities.",
+      "Group thresholds are an academic experiment, not validated medical policy.",
+      "No treatment recommendations; do not collect personal medical data."
+    ]
+  },
+  "validation_summary": {
+    "approach": "Threshold Adjustment (by age group)",
+    "TP": 31,
+    "FN": 19,
+    "FP": 268,
+    "Recall": 0.62,
+    "Precision": 0.10367892976588629,
+    "FPR": 0.27572016460905346,
+    "F2": 0.31062124248496986,
+    "Accuracy": 0.7191780821917808,
+    "Balanced Acc": 0.6721399176954732,
+    "ROC-AUC (score)": 0.8186831275720164,
+    "PR-AUC (score)": 0.21049409091888796,
+    "gender recall gap": 0.33333333333333337,
+    "gender min recall": 0.5,
+    "EO gender": 0.33333333333333337,
+    "DP gender": 0.06456218584365037,
+    "age recall gap": 0.04285714285714293,
+    "age min recall": 0.6,
+    "EO age": 0.25834105653382755,
+    "DP age": 0.24514563106796117,
+    "meets gender req": false,
+    "meets age req": true
+  },
+  "frozen_file": "results/frozen_decisions.json"
+}

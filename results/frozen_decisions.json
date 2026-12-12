@@ -1,0 +1,187 @@
+{
+  "frozen_before_test": true,
+  "approaches": {
+    "baseline": {
+      "model_file": "models/baseline_logreg.joblib",
+      "model_sha256": "3e0efca0f7602e68cc4b925d7018c21e59b5ecc4f9e4a58a6c3ac15f456fa445",
+      "policy": {
+        "threshold": 0.5
+      },
+      "policy_sha256": "946d776af3a744ba35d19c42e0903577b099e26e5e3c9aa4d921ef4745ef89e1"
+    },
+    "oversampling": {
+      "model_file": "models/oversampling_logreg.joblib",
+      "model_sha256": "afc701b90b790ec60b91d382dbf96b45f732407ffa95698a409e58a29a8956da",
+      "policy": {
+        "threshold": 0.5
+      },
+      "policy_sha256": "946d776af3a744ba35d19c42e0903577b099e26e5e3c9aa4d921ef4745ef89e1"
+    },
+    "smotenc": {
+      "model_file": "models/smotenc_logreg.joblib",
+      "model_sha256": "46c2d30155eff7a75800b8996d9467985af55cd93bab8340462337d4b7f3d4f6",
+      "policy": {
+        "threshold": 0.5
+      },
+      "policy_sha256": "946d776af3a744ba35d19c42e0903577b099e26e5e3c9aa4d921ef4745ef89e1"
+    },
+    "class_weighting": {
+      "model_file": "models/class_weighting_logreg.joblib",
+      "model_sha256": "02d7cb64baeafdfc6138d562535e0fc41cd052579ce5c43853fb3373b995260e",
+      "policy": {
+        "threshold": 0.5
+      },
+      "policy_sha256": "946d776af3a744ba35d19c42e0903577b099e26e5e3c9aa4d921ef4745ef89e1"
+    },
+    "threshold": {
+      "model_file": "models/baseline_logreg.joblib",
+      "model_sha256": "3e0efca0f7602e68cc4b925d7018c21e59b5ecc4f9e4a58a6c3ac15f456fa445",
+      "policy": {
+        "kind": "age",
+        "attribute": "age_group_alt",
+        "default": 0.095,
+        "thresholds": {
+          "60-74": 0.13,
+          "75+": 0.19,
+          "<60": 0.02
+        },
+        "status": "meets_target",
+        "fallback_rule": "groups without an entry (e.g. gender 'Other', unreliable or unseen groups) use `default`",
+        "meta": {
+          "reliable_groups": [
+            "60-74",
+            "75+",
+            "<60"
+          ],
+          "unreliable_groups": [],
+          "group_counts": {
+            "60-74": {
+              "n": 172,
+              "pos": 16,
+              "neg": 156
+            },
+            "75+": {
+              "n": 103,
+              "pos": 20,
+              "neg": 83
+            },
+            "<60": {
+              "n": 747,
+              "pos": 14,
+              "neg": 733
+            }
+          },
+          "n_candidates": 970299,
+          "n_pass_gates": 3798,
+          "n_meet_target": 5,
+          "n_meet_target_ignoring_gates": 16,
+          "status": "meets_target",
+          "selected": {
+            "recall": 0.62,
+            "fpr": 0.2757201646090535,
+            "precision": 0.10367892976588629,
+            "f2": 0.3106212424849699,
+            "tp": 31.0,
+            "fp": 268.0,
+            "recall_gap": 0.04285714285714293,
+            "min_group_recall": 0.6
+          }
+        }
+      },
+      "policy_sha256": "fcc999819bd2396f3d677c9afb7415463ea26461122940e9872fb139e27242b0"
+    }
+  },
+  "winner": "threshold",
+  "config": {
+    "RANDOM_STATE": 42,
+    "DECISION_THRESHOLD": 0.5,
+    "RECALL_GAP_TARGET": 0.05,
+    "MIN_USEFUL_RECALL": 0.5,
+    "MIN_POSITIVES_FOR_METRIC": 10,
+    "MIN_GROUP_SIZE": 30,
+    "GATE_MIN_RECALL": 0.5,
+    "GATE_MAX_FPR": 0.3,
+    "GATE_MIN_PRECISION": 0.1,
+    "GATE_MAX_GROUP_FPR": 0.6,
+    "STABILITY_MAX_DROP": 0.15,
+    "SELECTION_BETA": 2.0
+  },
+  "raw_csv_sha256": "644d473b05d2797006bd94865e4f8bb057f0c721617911613c82c8fcfc707420",
+  "val_predictions_sha256": {},
+  "selection_rule": "docs/DECISIONS.md D-26",
+  "verdict": {
+    "winner": "threshold",
+    "full_success": false,
+    "unmet_requirements": [
+      "gender fairness requirement (gap<=5pp and min group recall>=50%)"
+    ],
+    "statement": "No candidate meets all requirements; the winner is the best compromise under the pre-registered rule. Unmet: gender fairness requirement (gap<=5pp and min group recall>=50%). It must NOT be described as a 'fair' model."
+  },
+  "threshold_variant": "threshold_age",
+  "ranking": [
+    {
+      "rank": 1,
+      "name": "threshold",
+      "admissible": true,
+      "stable": true,
+      "worst_recall_gap": 0.33333333333333337,
+      "f2": 0.31062124248496986,
+      "fpr": 0.27572016460905346,
+      "unmet_requirements": [
+        "gender fairness requirement (gap<=5pp and min group recall>=50%)"
+      ]
+    },
+    {
+      "rank": 2,
+      "name": "smotenc",
+      "admissible": true,
+      "stable": true,
+      "worst_recall_gap": 0.8285714285714286,
+      "f2": 0.4032258064516129,
+      "fpr": 0.14609053497942381,
+      "unmet_requirements": [
+        "age fairness requirement (gap<=5pp and min group recall>=50%)"
+      ]
+    },
+    {
+      "rank": 3,
+      "name": "oversampling",
+      "admissible": true,
+      "stable": true,
+      "worst_recall_gap": 0.8785714285714286,
+      "f2": 0.42105263157894735,
+      "fpr": 0.15226337448559668,
+      "unmet_requirements": [
+        "gender fairness requirement (gap<=5pp and min group recall>=50%)",
+        "age fairness requirement (gap<=5pp and min group recall>=50%)"
+      ]
+    },
+    {
+      "rank": 4,
+      "name": "class_weighting",
+      "admissible": true,
+      "stable": true,
+      "worst_recall_gap": 0.9285714285714286,
+      "f2": 0.3614457831325301,
+      "fpr": 0.2695473251028807,
+      "unmet_requirements": [
+        "gender fairness requirement (gap<=5pp and min group recall>=50%)",
+        "age fairness requirement (gap<=5pp and min group recall>=50%)"
+      ]
+    },
+    {
+      "rank": 5,
+      "name": "baseline",
+      "admissible": false,
+      "stable": true,
+      "worst_recall_gap": 0.05,
+      "f2": 0.02487562189054727,
+      "fpr": 0.0,
+      "unmet_requirements": [
+        "overall recall < 50%",
+        "gender fairness requirement (gap<=5pp and min group recall>=50%)",
+        "age fairness requirement (gap<=5pp and min group recall>=50%)"
+      ]
+    }
+  ]
+}

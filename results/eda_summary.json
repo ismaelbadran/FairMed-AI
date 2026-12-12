@@ -1,0 +1,314 @@
+{
+  "n_rows": 5110,
+  "n_columns": 12,
+  "missing": {
+    "bmi": 201
+  },
+  "missing_pct_total_cells": 0.32778864970645794,
+  "duplicates": 0,
+  "bmi_missing_by_stroke": {
+    "0": 0.03312075704587533,
+    "1": 0.1606425702811245
+  },
+  "bmi_missing_vs_stroke_pvalue": 3.107748528644105e-23,
+  "outliers_iqr": {
+    "age": 0,
+    "avg_glucose_level": 627,
+    "bmi": 110
+  },
+  "positives": 249,
+  "negatives": 4861,
+  "positive_rate": 0.0487279843444227,
+  "imbalance_ratio": 19.522088353413654,
+  "gender": {
+    "Female": {
+      "n": 2994,
+      "positives": 141,
+      "rate": 0.047094188376753505
+    },
+    "Male": {
+      "n": 2115,
+      "positives": 108,
+      "rate": 0.05106382978723404
+    },
+    "Other": {
+      "n": 1,
+      "positives": 0,
+      "rate": 0.0
+    }
+  },
+  "gender_chi2_pvalue": 0.5598277580669416,
+  "age_groups": {
+    "<40": {
+      "n": 2170,
+      "positives": 8,
+      "rate": 0.003686635944700461
+    },
+    "40-59": {
+      "n": 1564,
+      "positives": 60,
+      "rate": 0.03836317135549872
+    },
+    "60-74": {
+      "n": 858,
+      "positives": 79,
+      "rate": 0.09207459207459208
+    },
+    "75+": {
+      "n": 518,
+      "positives": 102,
+      "rate": 0.1969111969111969
+    }
+  },
+  "representation": [
+    {
+      "attribute": "gender",
+      "group": "Female",
+      "n": 2994,
+      "positives": 141,
+      "expected_test_n": 598.8,
+      "expected_test_positives": 28.2,
+      "status": "OK"
+    },
+    {
+      "attribute": "gender",
+      "group": "Male",
+      "n": 2115,
+      "positives": 108,
+      "expected_test_n": 423.0,
+      "expected_test_positives": 21.6,
+      "status": "OK"
+    },
+    {
+      "attribute": "gender",
+      "group": "Other",
+      "n": 1,
+      "positives": 0,
+      "expected_test_n": 0.2,
+      "expected_test_positives": 0.0,
+      "status": "INSUFFICIENT"
+    },
+    {
+      "attribute": "age_group",
+      "group": "<40",
+      "n": 2170,
+      "positives": 8,
+      "expected_test_n": 434.0,
+      "expected_test_positives": 1.6,
+      "status": "INSUFFICIENT"
+    },
+    {
+      "attribute": "age_group",
+      "group": "40-59",
+      "n": 1564,
+      "positives": 60,
+      "expected_test_n": 312.8,
+      "expected_test_positives": 12.0,
+      "status": "OK"
+    },
+    {
+      "attribute": "age_group",
+      "group": "60-74",
+      "n": 858,
+      "positives": 79,
+      "expected_test_n": 171.6,
+      "expected_test_positives": 15.8,
+      "status": "OK"
+    },
+    {
+      "attribute": "age_group",
+      "group": "75+",
+      "n": 518,
+      "positives": 102,
+      "expected_test_n": 103.6,
+      "expected_test_positives": 20.4,
+      "status": "OK"
+    }
+  ],
+  "intersectional": [
+    {
+      "age_group": "<40",
+      "gender": "Female",
+      "n": 1271,
+      "positives": 8,
+      "rate_%": 0.63
+    },
+    {
+      "age_group": "<40",
+      "gender": "Male",
+      "n": 898,
+      "positives": 0,
+      "rate_%": 0.0
+    },
+    {
+      "age_group": "40-59",
+      "gender": "Female",
+      "n": 922,
+      "positives": 32,
+      "rate_%": 3.47
+    },
+    {
+      "age_group": "40-59",
+      "gender": "Male",
+      "n": 642,
+      "positives": 28,
+      "rate_%": 4.36
+    },
+    {
+      "age_group": "60-74",
+      "gender": "Female",
+      "n": 482,
+      "positives": 40,
+      "rate_%": 8.3
+    },
+    {
+      "age_group": "60-74",
+      "gender": "Male",
+      "n": 376,
+      "positives": 39,
+      "rate_%": 10.37
+    },
+    {
+      "age_group": "75+",
+      "gender": "Female",
+      "n": 319,
+      "positives": 61,
+      "rate_%": 19.12
+    },
+    {
+      "age_group": "75+",
+      "gender": "Male",
+      "n": 199,
+      "positives": 41,
+      "rate_%": 20.6
+    }
+  ],
+  "corr_with_stroke": {
+    "age": 0.24525734617097422,
+    "hypertension": 0.12790382346648013,
+    "heart_disease": 0.13491399696869258,
+    "avg_glucose_level": 0.13194544082570953,
+    "bmi": 0.04237366114923311
+  },
+  "stroke_rate_by_feature": [
+    {
+      "value": 0,
+      "feature": "hypertension",
+      "n": 4612,
+      "positives": 183,
+      "rate_%": 3.97
+    },
+    {
+      "value": 1,
+      "feature": "hypertension",
+      "n": 498,
+      "positives": 66,
+      "rate_%": 13.25
+    },
+    {
+      "value": 0,
+      "feature": "heart_disease",
+      "n": 4834,
+      "positives": 202,
+      "rate_%": 4.18
+    },
+    {
+      "value": 1,
+      "feature": "heart_disease",
+      "n": 276,
+      "positives": 47,
+      "rate_%": 17.03
+    },
+    {
+      "value": "No",
+      "feature": "ever_married",
+      "n": 1757,
+      "positives": 29,
+      "rate_%": 1.65
+    },
+    {
+      "value": "Yes",
+      "feature": "ever_married",
+      "n": 3353,
+      "positives": 220,
+      "rate_%": 6.56
+    },
+    {
+      "value": "Govt_job",
+      "feature": "work_type",
+      "n": 657,
+      "positives": 33,
+      "rate_%": 5.02
+    },
+    {
+      "value": "Never_worked",
+      "feature": "work_type",
+      "n": 22,
+      "positives": 0,
+      "rate_%": 0.0
+    },
+    {
+      "value": "Private",
+      "feature": "work_type",
+      "n": 2925,
+      "positives": 149,
+      "rate_%": 5.09
+    },
+    {
+      "value": "Self-employed",
+      "feature": "work_type",
+      "n": 819,
+      "positives": 65,
+      "rate_%": 7.94
+    },
+    {
+      "value": "children",
+      "feature": "work_type",
+      "n": 687,
+      "positives": 2,
+      "rate_%": 0.29
+    },
+    {
+      "value": "Rural",
+      "feature": "Residence_type",
+      "n": 2514,
+      "positives": 114,
+      "rate_%": 4.53
+    },
+    {
+      "value": "Urban",
+      "feature": "Residence_type",
+      "n": 2596,
+      "positives": 135,
+      "rate_%": 5.2
+    },
+    {
+      "value": "Unknown",
+      "feature": "smoking_status",
+      "n": 1544,
+      "positives": 47,
+      "rate_%": 3.04
+    },
+    {
+      "value": "formerly smoked",
+      "feature": "smoking_status",
+      "n": 885,
+      "positives": 70,
+      "rate_%": 7.91
+    },
+    {
+      "value": "never smoked",
+      "feature": "smoking_status",
+      "n": 1892,
+      "positives": 90,
+      "rate_%": 4.76
+    },
+    {
+      "value": "smokes",
+      "feature": "smoking_status",
+      "n": 789,
+      "positives": 42,
+      "rate_%": 5.32
+    }
+  ]
+}

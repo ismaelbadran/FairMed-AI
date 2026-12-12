@@ -1,0 +1,7 @@
+,Baseline,Random Oversampling,SMOTENC,Class Weighting
+Strokes in validation,50,50,50,50
+Detected (TP),1,32,30,36
+Missed (FN),49,18,20,14
+False alarms (FP),0,148,142,262
+True negatives (TN),972,824,830,710
+Total flagged,1,180,172,298

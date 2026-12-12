@@ -1,0 +1,499 @@
+{
+  "nominal": 0.95,
+  "verified_if_coverage_at_least": 0.93,
+  "n_sims": 400,
+  "n_boot": 300,
+  "note": "Simulation of validation-sized groups with known truth. Quantifies SAMPLING uncertainty only. Intervals whose worst-case coverage is below the bar are 'approximate' and must be reported with the measured coverage.",
+  "summary": {
+    "Wilson 95% (group recall)": {
+      "min_coverage": 0.9175,
+      "max_coverage": 0.9625,
+      "n_cases": 12,
+      "verified_all": false
+    },
+    "Wilson 95% (group FPR)": {
+      "min_coverage": 0.9125,
+      "max_coverage": 0.9825,
+      "n_cases": 12,
+      "verified_all": false
+    },
+    "Percentile bootstrap 95% (signed recall difference)": {
+      "min_coverage": 0.62,
+      "max_coverage": 0.9375,
+      "n_cases": 3,
+      "verified_all": false
+    },
+    "Newcombe hybrid-score 95% (recall difference)": {
+      "min_coverage": 0.94,
+      "max_coverage": 0.99,
+      "n_cases": 3,
+      "verified_all": true
+    },
+    "Percentile bootstrap 95% (max-min recall gap)": {
+      "min_coverage": 0.0425,
+      "max_coverage": 0.9375,
+      "n_cases": 5,
+      "verified_all": false
+    },
+    "Percentile bootstrap 95% (max-min FPR gap)": {
+      "min_coverage": 0.0,
+      "max_coverage": 0.9825,
+      "n_cases": 5,
+      "verified_all": false
+    },
+    "Paired percentile bootstrap 95% (overall recall difference)": {
+      "min_coverage": 0.9125,
+      "max_coverage": 0.945,
+      "n_cases": 2,
+      "verified_all": false
+    },
+    "Paired percentile bootstrap 95% (overall FPR difference)": {
+      "min_coverage": 0.93,
+      "max_coverage": 0.9375,
+      "n_cases": 2,
+      "verified_all": true
+    }
+  },
+  "cases": [
+    {
+      "scenario": "gender_diff",
+      "interval": "Wilson 95% (group recall)",
+      "target": "recall[F]=0.6",
+      "coverage": 0.935,
+      "mc_se": 0.012326293035621046,
+      "n_sims": 400,
+      "verified": true,
+      "note": ""
+    },
+    {
+      "scenario": "gender_diff",
+      "interval": "Wilson 95% (group FPR)",
+      "target": "fpr[F]=0.15",
+      "coverage": 0.945,
+      "mc_se": 0.011399013115178002,
+      "n_sims": 400,
+      "verified": true,
+      "note": ""
+    },
+    {
+      "scenario": "gender_diff",
+      "interval": "Wilson 95% (group recall)",
+      "target": "recall[M]=0.72",
+      "coverage": 0.9625,
+      "mc_se": 0.009499177595981663,
+      "n_sims": 400,
+      "verified": true,
+      "note": ""
+    },
+    {
+      "scenario": "gender_diff",
+      "interval": "Wilson 95% (group FPR)",
+      "target": "fpr[M]=0.15",
+      "coverage": 0.96,
+      "mc_se": 0.009797958971132717,
+      "n_sims": 400,
+      "verified": true,
+      "note": ""
+    },
+    {
+      "scenario": "gender_diff",
+      "interval": "Percentile bootstrap 95% (signed recall difference)",
+      "target": "diff=-0.12",
+      "coverage": 0.91,
+      "mc_se": 0.014309088021254182,
+      "n_sims": 400,
+      "verified": false,
+      "note": ""
+    },
+    {
+      "scenario": "gender_diff",
+      "interval": "Newcombe hybrid-score 95% (recall difference)",
+      "target": "diff=-0.12",
+      "coverage": 0.94,
+      "mc_se": 0.011874342087037922,
+      "n_sims": 400,
+      "verified": true,
+      "note": ""
+    },
+    {
+      "scenario": "gender_diff",
+      "interval": "Percentile bootstrap 95% (max-min recall gap)",
+      "target": "gap=0.12",
+      "coverage": 0.9375,
+      "mc_se": 0.012103072956898178,
+      "n_sims": 400,
+      "verified": true,
+      "note": "max-min is non-negative and upward-biased in small samples"
+    },
+    {
+      "scenario": "gender_diff",
+      "interval": "Percentile bootstrap 95% (max-min FPR gap)",
+      "target": "gap=0.00",
+      "coverage": 0.0,
+      "mc_se": 0.0,
+      "n_sims": 400,
+      "verified": false,
+      "note": ""
+    },
+    {
+      "scenario": "gender_equal",
+      "interval": "Wilson 95% (group recall)",
+      "target": "recall[F]=0.6",
+      "coverage": 0.9525,
+      "mc_se": 0.010635289135702893,
+      "n_sims": 400,
+      "verified": true,
+      "note": ""
+    },
+    {
+      "scenario": "gender_equal",
+      "interval": "Wilson 95% (group FPR)",
+      "target": "fpr[F]=0.15",
+      "coverage": 0.935,
+      "mc_se": 0.012326293035621046,
+      "n_sims": 400,
+      "verified": true,
+      "note": ""
+    },
+    {
+      "scenario": "gender_equal",
+      "interval": "Wilson 95% (group recall)",
+      "target": "recall[M]=0.6",
+      "coverage": 0.955,
+      "mc_se": 0.010365206220813944,
+      "n_sims": 400,
+      "verified": true,
+      "note": ""
+    },
+    {
+      "scenario": "gender_equal",
+      "interval": "Wilson 95% (group FPR)",
+      "target": "fpr[M]=0.15",
+      "coverage": 0.9675,
+      "mc_se": 0.008866192813152663,
+      "n_sims": 400,
+      "verified": true,
+      "note": ""
+    },
+    {
+      "scenario": "gender_equal",
+      "interval": "Percentile bootstrap 95% (signed recall difference)",
+      "target": "diff=+0.00",
+      "coverage": 0.9375,
+      "mc_se": 0.012103072956898178,
+      "n_sims": 400,
+      "verified": true,
+      "note": ""
+    },
+    {
+      "scenario": "gender_equal",
+      "interval": "Newcombe hybrid-score 95% (recall difference)",
+      "target": "diff=+0.00",
+      "coverage": 0.945,
+      "mc_se": 0.011399013115178002,
+      "n_sims": 400,
+      "verified": true,
+      "note": ""
+    },
+    {
+      "scenario": "gender_equal",
+      "interval": "Percentile bootstrap 95% (max-min recall gap)",
+      "target": "gap=0.00",
+      "coverage": 0.0425,
+      "mc_se": 0.010086345968684596,
+      "n_sims": 400,
+      "verified": false,
+      "note": "max-min is non-negative and upward-biased in small samples"
+    },
+    {
+      "scenario": "gender_equal",
+      "interval": "Percentile bootstrap 95% (max-min FPR gap)",
+      "target": "gap=0.00",
+      "coverage": 0.0,
+      "mc_se": 0.0,
+      "n_sims": 400,
+      "verified": false,
+      "note": ""
+    },
+    {
+      "scenario": "gender_lowrecall",
+      "interval": "Wilson 95% (group recall)",
+      "target": "recall[F]=0.03",
+      "coverage": 0.925,
+      "mc_se": 0.01316956719106592,
+      "n_sims": 400,
+      "verified": false,
+      "note": ""
+    },
+    {
+      "scenario": "gender_lowrecall",
+      "interval": "Wilson 95% (group FPR)",
+      "target": "fpr[F]=0.001",
+      "coverage": 0.9825,
+      "mc_se": 0.006556247020971671,
+      "n_sims": 400,
+      "verified": true,
+      "note": ""
+    },
+    {
+      "scenario": "gender_lowrecall",
+      "interval": "Wilson 95% (group recall)",
+      "target": "recall[M]=0.02",
+      "coverage": 0.96,
+      "mc_se": 0.009797958971132717,
+      "n_sims": 400,
+      "verified": true,
+      "note": ""
+    },
+    {
+      "scenario": "gender_lowrecall",
+      "interval": "Wilson 95% (group FPR)",
+      "target": "fpr[M]=0.001",
+      "coverage": 0.9275,
+      "mc_se": 0.012965699942540704,
+      "n_sims": 400,
+      "verified": false,
+      "note": ""
+    },
+    {
+      "scenario": "gender_lowrecall",
+      "interval": "Percentile bootstrap 95% (signed recall difference)",
+      "target": "diff=+0.01",
+      "coverage": 0.62,
+      "mc_se": 0.024269322199023193,
+      "n_sims": 400,
+      "verified": false,
+      "note": ""
+    },
+    {
+      "scenario": "gender_lowrecall",
+      "interval": "Newcombe hybrid-score 95% (recall difference)",
+      "target": "diff=+0.01",
+      "coverage": 0.99,
+      "mc_se": 0.004974937185533102,
+      "n_sims": 400,
+      "verified": true,
+      "note": ""
+    },
+    {
+      "scenario": "gender_lowrecall",
+      "interval": "Percentile bootstrap 95% (max-min recall gap)",
+      "target": "gap=0.01",
+      "coverage": 0.6975,
+      "mc_se": 0.02296702799667384,
+      "n_sims": 400,
+      "verified": false,
+      "note": "max-min is non-negative and upward-biased in small samples"
+    },
+    {
+      "scenario": "gender_lowrecall",
+      "interval": "Percentile bootstrap 95% (max-min FPR gap)",
+      "target": "gap=0.00",
+      "coverage": 0.9825,
+      "mc_se": 0.006556247020971671,
+      "n_sims": 400,
+      "verified": true,
+      "note": ""
+    },
+    {
+      "scenario": "age_extreme",
+      "interval": "Wilson 95% (group recall)",
+      "target": "recall[60-74]=0.7",
+      "coverage": 0.9575,
+      "mc_se": 0.010086345968684594,
+      "n_sims": 400,
+      "verified": true,
+      "note": ""
+    },
+    {
+      "scenario": "age_extreme",
+      "interval": "Wilson 95% (group FPR)",
+      "target": "fpr[60-74]=0.4",
+      "coverage": 0.935,
+      "mc_se": 0.012326293035621046,
+      "n_sims": 400,
+      "verified": true,
+      "note": ""
+    },
+    {
+      "scenario": "age_extreme",
+      "interval": "Wilson 95% (group recall)",
+      "target": "recall[75+]=0.95",
+      "coverage": 0.9175,
+      "mc_se": 0.013756248580190752,
+      "n_sims": 400,
+      "verified": false,
+      "note": ""
+    },
+    {
+      "scenario": "age_extreme",
+      "interval": "Wilson 95% (group FPR)",
+      "target": "fpr[75+]=0.9",
+      "coverage": 0.955,
+      "mc_se": 0.010365206220813944,
+      "n_sims": 400,
+      "verified": true,
+      "note": ""
+    },
+    {
+      "scenario": "age_extreme",
+      "interval": "Wilson 95% (group recall)",
+      "target": "recall[<60]=0.1",
+      "coverage": 0.96,
+      "mc_se": 0.009797958971132717,
+      "n_sims": 400,
+      "verified": true,
+      "note": ""
+    },
+    {
+      "scenario": "age_extreme",
+      "interval": "Wilson 95% (group FPR)",
+      "target": "fpr[<60]=0.02",
+      "coverage": 0.96,
+      "mc_se": 0.009797958971132717,
+      "n_sims": 400,
+      "verified": true,
+      "note": ""
+    },
+    {
+      "scenario": "age_extreme",
+      "interval": "Percentile bootstrap 95% (max-min recall gap)",
+      "target": "gap=0.85",
+      "coverage": 0.8975,
+      "mc_se": 0.015165235738358969,
+      "n_sims": 400,
+      "verified": false,
+      "note": "max-min is non-negative and upward-biased in small samples"
+    },
+    {
+      "scenario": "age_extreme",
+      "interval": "Percentile bootstrap 95% (max-min FPR gap)",
+      "target": "gap=0.88",
+      "coverage": 0.935,
+      "mc_se": 0.012326293035621046,
+      "n_sims": 400,
+      "verified": true,
+      "note": ""
+    },
+    {
+      "scenario": "age_moderate",
+      "interval": "Wilson 95% (group recall)",
+      "target": "recall[60-74]=0.55",
+      "coverage": 0.96,
+      "mc_se": 0.009797958971132717,
+      "n_sims": 400,
+      "verified": true,
+      "note": ""
+    },
+    {
+      "scenario": "age_moderate",
+      "interval": "Wilson 95% (group FPR)",
+      "target": "fpr[60-74]=0.2",
+      "coverage": 0.9125,
+      "mc_se": 0.014128318194321646,
+      "n_sims": 400,
+      "verified": false,
+      "note": ""
+    },
+    {
+      "scenario": "age_moderate",
+      "interval": "Wilson 95% (group recall)",
+      "target": "recall[75+]=0.6",
+      "coverage": 0.9525,
+      "mc_se": 0.010635289135702893,
+      "n_sims": 400,
+      "verified": true,
+      "note": ""
+    },
+    {
+      "scenario": "age_moderate",
+      "interval": "Wilson 95% (group FPR)",
+      "target": "fpr[75+]=0.25",
+      "coverage": 0.9475,
+      "mc_se": 0.01115165346484547,
+      "n_sims": 400,
+      "verified": true,
+      "note": ""
+    },
+    {
+      "scenario": "age_moderate",
+      "interval": "Wilson 95% (group recall)",
+      "target": "recall[<60]=0.5",
+      "coverage": 0.9475,
+      "mc_se": 0.01115165346484547,
+      "n_sims": 400,
+      "verified": true,
+      "note": ""
+    },
+    {
+      "scenario": "age_moderate",
+      "interval": "Wilson 95% (group FPR)",
+      "target": "fpr[<60]=0.15",
+      "coverage": 0.94,
+      "mc_se": 0.011874342087037922,
+      "n_sims": 400,
+      "verified": true,
+      "note": ""
+    },
+    {
+      "scenario": "age_moderate",
+      "interval": "Percentile bootstrap 95% (max-min recall gap)",
+      "target": "gap=0.10",
+      "coverage": 0.815,
+      "mc_se": 0.019414878315353924,
+      "n_sims": 400,
+      "verified": false,
+      "note": "max-min is non-negative and upward-biased in small samples"
+    },
+    {
+      "scenario": "age_moderate",
+      "interval": "Percentile bootstrap 95% (max-min FPR gap)",
+      "target": "gap=0.10",
+      "coverage": 0.98,
+      "mc_se": 0.007000000000000003,
+      "n_sims": 400,
+      "verified": true,
+      "note": ""
+    },
+    {
+      "scenario": "paired_recall_gain",
+      "interval": "Paired percentile bootstrap 95% (overall recall difference)",
+      "target": "delta=+0.62",
+      "coverage": 0.945,
+      "mc_se": 0.011399013115178002,
+      "n_sims": 400,
+      "verified": true,
+      "note": ""
+    },
+    {
+      "scenario": "paired_recall_gain",
+      "interval": "Paired percentile bootstrap 95% (overall FPR difference)",
+      "target": "delta=+0.15",
+      "coverage": 0.93,
+      "mc_se": 0.01275735082217307,
+      "n_sims": 400,
+      "verified": true,
+      "note": ""
+    },
+    {
+      "scenario": "paired_small_gain",
+      "interval": "Paired percentile bootstrap 95% (overall recall difference)",
+      "target": "delta=+0.05",
+      "coverage": 0.9125,
+      "mc_se": 0.014128318194321646,
+      "n_sims": 400,
+      "verified": false,
+      "note": ""
+    },
+    {
+      "scenario": "paired_small_gain",
+      "interval": "Paired percentile bootstrap 95% (overall FPR difference)",
+      "target": "delta=+0.02",
+      "coverage": 0.9375,
+      "mc_se": 0.012103072956898178,
+      "n_sims": 400,
+      "verified": true,
+      "note": ""
+    }
+  ]
+}

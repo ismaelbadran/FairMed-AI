@@ -1,0 +1,2 @@
+# Keep bytes exactly as committed (frozen data/model hashes are verified by tests)
+* -text

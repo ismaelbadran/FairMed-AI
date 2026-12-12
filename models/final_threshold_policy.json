@@ -1,0 +1,52 @@
+{
+  "kind": "age",
+  "attribute": "age_group_alt",
+  "default": 0.095,
+  "thresholds": {
+    "60-74": 0.13,
+    "75+": 0.19,
+    "<60": 0.02
+  },
+  "status": "meets_target",
+  "fallback_rule": "groups without an entry (e.g. gender 'Other', unreliable or unseen groups) use `default`",
+  "meta": {
+    "reliable_groups": [
+      "60-74",
+      "75+",
+      "<60"
+    ],
+    "unreliable_groups": [],
+    "group_counts": {
+      "60-74": {
+        "n": 172,
+        "pos": 16,
+        "neg": 156
+      },
+      "75+": {
+        "n": 103,
+        "pos": 20,
+        "neg": 83
+      },
+      "<60": {
+        "n": 747,
+        "pos": 14,
+        "neg": 733
+      }
+    },
+    "n_candidates": 970299,
+    "n_pass_gates": 3798,
+    "n_meet_target": 5,
+    "n_meet_target_ignoring_gates": 16,
+    "status": "meets_target",
+    "selected": {
+      "recall": 0.62,
+      "fpr": 0.2757201646090535,
+      "precision": 0.10367892976588629,
+      "f2": 0.3106212424849699,
+      "tp": 31.0,
+      "fp": 268.0,
+      "recall_gap": 0.04285714285714293,
+      "min_group_recall": 0.6
+    }
+  }
+}

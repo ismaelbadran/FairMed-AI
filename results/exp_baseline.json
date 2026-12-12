@@ -1,0 +1,435 @@
+{
+  "name": "baseline",
+  "type": "Baseline",
+  "method": "Logistic Regression, no balancing",
+  "params": {
+    "threshold": 0.5
+  },
+  "evaluation": {
+    "threshold": 0.5,
+    "overall": {
+      "n": 1022,
+      "positives": 50,
+      "negatives": 972,
+      "tn": 972,
+      "fp": 0,
+      "fn": 49,
+      "tp": 1,
+      "accuracy": 0.952054794520548,
+      "balanced_accuracy": 0.51,
+      "precision": 1.0,
+      "recall": 0.02,
+      "f1": 0.0392156862745098,
+      "specificity": 1.0,
+      "fpr": 0.0,
+      "fnr": 0.98,
+      "selection_rate": 0.0009784735812133072,
+      "roc_auc": 0.8186831275720164,
+      "pr_auc": 0.21049409091888796,
+      "f2": 0.02487562189054727
+    },
+    "fairness": {
+      "gender": {
+        "groups": {
+          "Female": {
+            "n": 585,
+            "positives": 32,
+            "negatives": 553,
+            "tn": 553,
+            "fp": 0,
+            "fn": 31,
+            "tp": 1,
+            "accuracy": 0.947008547008547,
+            "balanced_accuracy": 0.515625,
+            "precision": 1.0,
+            "recall": 0.03125,
+            "f1": 0.06060606060606061,
+            "specificity": 1.0,
+            "fpr": 0.0,
+            "fnr": 0.96875,
+            "selection_rate": 0.0017094017094017094,
+            "roc_auc": 0.8010849909584088,
+            "pr_auc": 0.23573755463799967,
+            "reliable_tpr": true,
+            "reliable_fpr": true,
+            "reliable_rate": true,
+            "recall_ci": [
+              0.005537717362550945,
+              0.15744607800372734
+            ],
+            "fpr_ci": [
+              0.0,
+              0.006898909851562814
+            ],
+            "precision_ci": [
+              0.20654329147389294,
+              1.0
+            ],
+            "note": ""
+          },
+          "Male": {
+            "n": 437,
+            "positives": 18,
+            "negatives": 419,
+            "tn": 419,
+            "fp": 0,
+            "fn": 18,
+            "tp": 0,
+            "accuracy": 0.9588100686498856,
+            "balanced_accuracy": 0.5,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0,
+            "specificity": 1.0,
+            "fpr": 0.0,
+            "fnr": 1.0,
+            "selection_rate": 0.0,
+            "roc_auc": 0.8484486873508353,
+            "pr_auc": 0.19019196027135835,
+            "reliable_tpr": true,
+            "reliable_fpr": true,
+            "reliable_rate": true,
+            "recall_ci": [
+              0.0,
+              0.1758845505823749
+            ],
+            "fpr_ci": [
+              0.0,
+              0.009085198807307512
+            ],
+            "precision_ci": null,
+            "note": ""
+          }
+        },
+        "gaps": {
+          "groups_used_tpr": [
+            "Female",
+            "Male"
+          ],
+          "groups_used_fpr": [
+            "Female",
+            "Male"
+          ],
+          "groups_used_rate": [
+            "Female",
+            "Male"
+          ],
+          "groups_excluded_tpr": [],
+          "recall_gap": 0.03125,
+          "equal_opportunity_diff": 0.03125,
+          "fnr_gap": 0.03125,
+          "fpr_gap": 0.0,
+          "equalized_odds_diff": 0.03125,
+          "demographic_parity_diff": 0.0017094017094017094,
+          "disparate_impact": 0.0,
+          "min_group_recall": 0.0,
+          "meets_recall_gap_target": false
+        }
+      },
+      "age_group": {
+        "groups": {
+          "40-59": {
+            "n": 313,
+            "positives": 12,
+            "negatives": 301,
+            "tn": 301,
+            "fp": 0,
+            "fn": 12,
+            "tp": 0,
+            "accuracy": 0.9616613418530351,
+            "balanced_accuracy": 0.5,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0,
+            "specificity": 1.0,
+            "fpr": 0.0,
+            "fnr": 1.0,
+            "selection_rate": 0.0,
+            "roc_auc": 0.5116279069767442,
+            "pr_auc": 0.12052221992769405,
+            "reliable_tpr": true,
+            "reliable_fpr": true,
+            "reliable_rate": true,
+            "recall_ci": [
+              0.0,
+              0.2425007574992425
+            ],
+            "fpr_ci": [
+              0.0,
+              0.012601954588875008
+            ],
+            "precision_ci": null,
+            "note": ""
+          },
+          "60-74": {
+            "n": 172,
+            "positives": 16,
+            "negatives": 156,
+            "tn": 156,
+            "fp": 0,
+            "fn": 16,
+            "tp": 0,
+            "accuracy": 0.9069767441860465,
+            "balanced_accuracy": 0.5,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0,
+            "specificity": 1.0,
+            "fpr": 0.0,
+            "fnr": 1.0,
+            "selection_rate": 0.0,
+            "roc_auc": 0.7708333333333334,
+            "pr_auc": 0.21468077980638414,
+            "reliable_tpr": true,
+            "reliable_fpr": true,
+            "reliable_rate": true,
+            "recall_ci": [
+              0.0,
+              0.19361341827271994
+            ],
+            "fpr_ci": [
+              0.0,
+              0.024033793455520962
+            ],
+            "precision_ci": null,
+            "note": ""
+          },
+          "75+": {
+            "n": 103,
+            "positives": 20,
+            "negatives": 83,
+            "tn": 83,
+            "fp": 0,
+            "fn": 19,
+            "tp": 1,
+            "accuracy": 0.8155339805825242,
+            "balanced_accuracy": 0.525,
+            "precision": 1.0,
+            "recall": 0.05,
+            "f1": 0.09523809523809523,
+            "specificity": 1.0,
+            "fpr": 0.0,
+            "fnr": 0.95,
+            "selection_rate": 0.009708737864077669,
+            "roc_auc": 0.6018072289156626,
+            "pr_auc": 0.2981688052949269,
+            "reliable_tpr": true,
+            "reliable_fpr": true,
+            "reliable_rate": true,
+            "recall_ci": [
+              0.008881219432873136,
+              0.23613589351256675
+            ],
+            "fpr_ci": [
+              3.469446951953614e-18,
+              0.04423686343872062
+            ],
+            "precision_ci": [
+              0.20654329147389294,
+              1.0
+            ],
+            "note": ""
+          },
+          "<40": {
+            "n": 434,
+            "positives": 2,
+            "negatives": 432,
+            "tn": 432,
+            "fp": 0,
+            "fn": 2,
+            "tp": 0,
+            "accuracy": 0.9953917050691244,
+            "balanced_accuracy": 0.5,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0,
+            "specificity": 1.0,
+            "fpr": 0.0,
+            "fnr": 1.0,
+            "selection_rate": 0.0,
+            "roc_auc": 0.28125,
+            "pr_auc": 0.0047453370115699755,
+            "reliable_tpr": false,
+            "reliable_fpr": true,
+            "reliable_rate": true,
+            "recall_ci": [
+              0.0,
+              0.6576280471103807
+            ],
+            "fpr_ci": [
+              8.673617379884035e-19,
+              0.008814211401573416
+            ],
+            "precision_ci": null,
+            "note": "only 2 positives (<10): recall/FNR not reliable"
+          }
+        },
+        "gaps": {
+          "groups_used_tpr": [
+            "40-59",
+            "60-74",
+            "75+"
+          ],
+          "groups_used_fpr": [
+            "40-59",
+            "60-74",
+            "75+",
+            "<40"
+          ],
+          "groups_used_rate": [
+            "40-59",
+            "60-74",
+            "75+",
+            "<40"
+          ],
+          "groups_excluded_tpr": [
+            "<40"
+          ],
+          "recall_gap": 0.05,
+          "equal_opportunity_diff": 0.05,
+          "fnr_gap": 0.05,
+          "fpr_gap": 0.0,
+          "equalized_odds_diff": 0.05,
+          "demographic_parity_diff": 0.009708737864077669,
+          "disparate_impact": 0.0,
+          "min_group_recall": 0.0,
+          "meets_recall_gap_target": false
+        }
+      },
+      "age_group_alt": {
+        "groups": {
+          "60-74": {
+            "n": 172,
+            "positives": 16,
+            "negatives": 156,
+            "tn": 156,
+            "fp": 0,
+            "fn": 16,
+            "tp": 0,
+            "accuracy": 0.9069767441860465,
+            "balanced_accuracy": 0.5,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0,
+            "specificity": 1.0,
+            "fpr": 0.0,
+            "fnr": 1.0,
+            "selection_rate": 0.0,
+            "roc_auc": 0.7708333333333334,
+            "pr_auc": 0.21468077980638414,
+            "reliable_tpr": true,
+            "reliable_fpr": true,
+            "reliable_rate": true,
+            "recall_ci": [
+              0.0,
+              0.19361341827271994
+            ],
+            "fpr_ci": [
+              0.0,
+              0.024033793455520962
+            ],
+            "precision_ci": null,
+            "note": ""
+          },
+          "75+": {
+            "n": 103,
+            "positives": 20,
+            "negatives": 83,
+            "tn": 83,
+            "fp": 0,
+            "fn": 19,
+            "tp": 1,
+            "accuracy": 0.8155339805825242,
+            "balanced_accuracy": 0.525,
+            "precision": 1.0,
+            "recall": 0.05,
+            "f1": 0.09523809523809523,
+            "specificity": 1.0,
+            "fpr": 0.0,
+            "fnr": 0.95,
+            "selection_rate": 0.009708737864077669,
+            "roc_auc": 0.6018072289156626,
+            "pr_auc": 0.2981688052949269,
+            "reliable_tpr": true,
+            "reliable_fpr": true,
+            "reliable_rate": true,
+            "recall_ci": [
+              0.008881219432873136,
+              0.23613589351256675
+            ],
+            "fpr_ci": [
+              3.469446951953614e-18,
+              0.04423686343872062
+            ],
+            "precision_ci": [
+              0.20654329147389294,
+              1.0
+            ],
+            "note": ""
+          },
+          "<60": {
+            "n": 747,
+            "positives": 14,
+            "negatives": 733,
+            "tn": 733,
+            "fp": 0,
+            "fn": 14,
+            "tp": 0,
+            "accuracy": 0.9812583668005355,
+            "balanced_accuracy": 0.5,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0,
+            "specificity": 1.0,
+            "fpr": 0.0,
+            "fnr": 1.0,
+            "selection_rate": 0.0,
+            "roc_auc": 0.6986942116546482,
+            "pr_auc": 0.10511307531569347,
+            "reliable_tpr": true,
+            "reliable_fpr": true,
+            "reliable_rate": true,
+            "recall_ci": [
+              0.0,
+              0.21531701192718142
+            ],
+            "fpr_ci": [
+              0.0,
+              0.005213603575042451
+            ],
+            "precision_ci": null,
+            "note": ""
+          }
+        },
+        "gaps": {
+          "groups_used_tpr": [
+            "60-74",
+            "75+",
+            "<60"
+          ],
+          "groups_used_fpr": [
+            "60-74",
+            "75+",
+            "<60"
+          ],
+          "groups_used_rate": [
+            "60-74",
+            "75+",
+            "<60"
+          ],
+          "groups_excluded_tpr": [],
+          "recall_gap": 0.05,
+          "equal_opportunity_diff": 0.05,
+          "fnr_gap": 0.05,
+          "fpr_gap": 0.0,
+          "equalized_odds_diff": 0.05,
+          "demographic_parity_diff": 0.009708737864077669,
+          "disparate_impact": 0.0,
+          "min_group_recall": 0.0,
+          "meets_recall_gap_target": false
+        }
+      }
+    }
+  },
+  "model_file": "models/baseline_logreg.joblib"
+}

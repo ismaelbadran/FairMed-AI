@@ -1,0 +1,38 @@
+[
+  {
+    "split": "train",
+    "n": 3066,
+    "positives": 149,
+    "pos_rate_%": 4.86,
+    "pos <40": 4,
+    "pos 40-59": 36,
+    "pos 60-74": 47,
+    "pos 75+": 62,
+    "pos Female": 77,
+    "pos Male": 72
+  },
+  {
+    "split": "val",
+    "n": 1022,
+    "positives": 50,
+    "pos_rate_%": 4.89,
+    "pos <40": 2,
+    "pos 40-59": 12,
+    "pos 60-74": 16,
+    "pos 75+": 20,
+    "pos Female": 32,
+    "pos Male": 18
+  },
+  {
+    "split": "test",
+    "n": 1022,
+    "positives": 50,
+    "pos_rate_%": 4.89,
+    "pos <40": 2,
+    "pos 40-59": 12,
+    "pos 60-74": 16,
+    "pos 75+": 20,
+    "pos Female": 32,
+    "pos Male": 18
+  }
+]
