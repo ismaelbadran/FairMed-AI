@@ -53,6 +53,7 @@ const EXACT: Record<string, string> = {
   "Test: one-time evaluation": "בדיקה (Test): הערכה חד־פעמית",
   "The request failed validation.": "הקלט לא עבר אימות.",
   "Internal server error.": "שגיאת שרת פנימית.",
+  "gender 'Other' had a single training record: the average of the two gender thresholds was used; not evaluated for fairness": "למגדר Other הייתה רשומה אחת בלבד באימון: נעשה שימוש בממוצע שני ספי המגדר; לא נבדק מבחינת הוגנות.",
   "Field required": "שדה חובה",
 };
 

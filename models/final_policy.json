@@ -1,0 +1,24 @@
+{
+ "id": "cw_1:2|gender",
+ "display_name": "Class Weighting 1:2 + ספי מגדר",
+ "class_weight": {
+  "0": 1.0,
+  "1": 2.0
+ },
+ "trained_on": "all 5,110 rows (after nested-CV evaluation)",
+ "policy": {
+  "kind": "gender",
+  "attribute": "gender",
+  "default": 0.20500000000000002,
+  "thresholds": {
+   "Female": 0.2,
+   "Male": 0.21
+  },
+  "status": "nested_cv_margin",
+  "fallback_rule": "groups without an entry (e.g. gender 'Other', unreliable or unseen groups) use `default`",
+  "meta": {
+   "fitted_on": "all 5,110 rows, inner-OOF scores"
+  }
+ },
+ "fallback_used": false
+}

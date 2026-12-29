@@ -66,3 +66,10 @@
 | X5 | מסך נתונים עם סינון לפי גיל ומגדר; בחירת כמה מודלים להשוואה **[שלנו]** | נוספו בשלב הבדיקה הסופית | ✅ |
 | X6 | הסבר לחיזוי בעמוד החיזוי **[שלנו, אופציונלי]** | מומש במקום SHAP: תרומות מדויקות מהמקדמים (המודלים כולם Logistic Regression) | ✅ |
 | X7 | Calibration לפני הצגת הסתברות **[שלנו]** | לא בוצע Calibration, ולכן לא מוצגת הסתברות | ✅ (באמצעות הימנעות) |
+## 7. עדכון לפי הערות המרצה (אחרי המצגת)
+| # | דרישה | מימוש | בדיקה | סטטוס | מגבלות |
+|---|---|---|---|---|---|
+| L1 | Accuracy ≥85% + לפחות מדד הוגנות אחד | הדרישה במסכי הוגנות, אודות ולשונית "דרישות וטבלאות ערכים" | `backend/tests/test_final.py::test_requirements_include_accuracy_85`; e2e `final-model.spec.ts` | ⚠️ | המודל שנבחר (74.5% ב־Test) לא עומד; אין מודל שעומד בכל הדרישות לפי הפרוטוקול |
+| L2 | טבלת ביצועים לכל שיטה על כמה ערכים | Class Weighting (7 משקלים), Oversampling ו־SMOTENC (5 יחסים), Threshold (מעבדת ניסויים) | `tests/test_lecturer_update.py`, `test_final.py::test_resampling_grids_*` | ✅ | Validation בלבד, סף 0.5 |
+| L3 | מודל שעומד בדרישות + מטריצה ומדדי הוגנות | Class Weighting 1:2 + ספי מגדר בהערכה חוצה (נספח) | `test_final.py::test_final_model_meets_requirements_in_nested_cv_and_age_is_not_met` | ⚠️ | לא לפי פרוטוקול Train/Validation/Test; משתמש ב־Test; הוגנות גיל לא מושגת |
+| L4 | תוכנה עם המודל הסופי | המודל שנבחר במחקר; המודל המשלים אינו בבחירת המודלים (D-51) | e2e `predict: the supplementary model is NOT offered...` | ✅ | |

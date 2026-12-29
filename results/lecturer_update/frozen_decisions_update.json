@@ -1,0 +1,11 @@
+{
+ "decision": "D-49",
+ "winner": "cw_1:5|gender",
+ "model_file": "models/lecturer_update_model.joblib",
+ "model_sha256": "6bd171a45cc4e77f4a79c53cac6221bf14f7f48cc092fdbf15d62f6c1f0c0070",
+ "policy_file": "models/lecturer_update_policy.json",
+ "policy_sha256": "2ada900b24a7cb75bb176cd7b81548f29d6fdc4dccded5d319ed32800c8456f2",
+ "selection_sha256": "ba26c1433a16db718fdc7644b6dffebe47b8f5dcf5fad1b00777b8b7ade49831",
+ "min_accuracy_requirement": 0.85,
+ "test_read_before_freeze": false
+}

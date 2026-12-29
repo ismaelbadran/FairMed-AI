@@ -108,7 +108,8 @@ def explain(reg: "R.Registry", model_id: str, patient: dict) -> dict:
     if pol is not None:
         decision |= {"group_thresholds": {g: float(v) for g, v in pol.thresholds.items()}, "default_threshold": float(pol.default),
                      "flagged_at_threshold_0_5": bool(score_model >= 0.5),
-                     "note": "The threshold depends on the age group only and does not change the score or the feature contributions; it only changes whether the score counts as 'flagged'."}
+                     "note": ("הסף תלוי במגדר בלבד ואינו משנה את הציון או את תרומות המאפיינים; הוא קובע רק אם הציון נחשב 'מסומן'." if pol.kind == "gender" else
+                  "The threshold depends on the age group only and does not change the score or the feature contributions; it only changes whether the score counts as 'flagged'.")}
     return {"model_id": k, "display_name": R.DISPLAY[k], "intercept": round(intercept, 6), "logit": round(logit, 6), "score": round(score_model, 4),
             "contributions": rows, "decision": decision,
             "reconstruction": {"sum_of_contributions": float(contrib.sum()), "intercept": intercept, "logit_from_sum": logit, "logit_from_model": model_logit,

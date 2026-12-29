@@ -65,7 +65,7 @@ export interface PatientInput {
   work_type: "Private" | "Self-employed" | "Govt_job" | "children" | "Never_worked"; Residence_type: "Urban" | "Rural"; avg_glucose_level: number; bmi: number | null;
   smoking_status: "formerly smoked" | "never smoked" | "smokes" | "Unknown";
 }
-export interface PredictResult { model_id: ModelId; display_name: string; is_default: boolean; score: number; threshold_used: number; age_group: Nullable<string>; flagged: boolean; result: string; notes: string[]; disclaimers: string[] }
+export interface PredictResult { model_id: ModelId | "final"; display_name: string; is_default: boolean; score: number; threshold_used: number; age_group: Nullable<string>; flagged: boolean; result: string; notes: string[]; disclaimers: string[] }
 export interface ExplainComponent { name: string; category: Nullable<string>; processed_value: number; coefficient: number; contribution: number }
 export interface ExplainRow {
   feature: string; kind: "numeric" | "binary" | "categorical"; input_value: Nullable<string | number>; contribution: number; direction: "up" | "down" | "neutral";
@@ -76,7 +76,7 @@ export interface ExplainDecision {
   group_thresholds?: Record<string, number>; default_threshold?: number; flagged_at_threshold_0_5?: boolean; note?: string;
 }
 export interface ExplainResult {
-  model_id: ModelId; display_name: string; intercept: number; logit: number; score: number; contributions: ExplainRow[]; decision: ExplainDecision;
+  model_id: ModelId | "final"; display_name: string; intercept: number; logit: number; score: number; contributions: ExplainRow[]; decision: ExplainDecision;
   reconstruction: { sum_of_contributions: number; intercept: number; logit_from_sum: number; logit_from_model: number; abs_error_logit: number; score_from_logistic: number; score_from_model: number; abs_error_score: number };
   method: string; notes: string[]; disclaimers: string[];
 }
@@ -117,3 +117,18 @@ export interface ResearchSummary {
 }
 export interface ApiErrorBody { error: { code: string; message: string; details: { field: string; problem: string }[] | null } }
 
+
+// ---- lecturer-update final model: GET /api/final/summary
+export interface FinalMeets { accuracy: boolean; recall: boolean; gender_gap: boolean; gender_min: boolean }
+export interface FinalAssess { model_id: string; display_name: string; evaluation: "validation" | "test" | "nested_cv"; accuracy: number; recall: number; gender_gap: number; min_gender_recall: number; age_gap: number; meets: FinalMeets; meets_all: boolean }
+export interface FinalGridRow { label: string; accuracy: number; balanced_accuracy: number; precision: number; recall: number; f1: number; f2: number; fpr: number; fnr: number; roc_auc: number; pr_auc: number; gender_recall_gap: number; age_recall_gap: number; accuracy_ge_85: boolean }
+export interface FinalRatioRow extends Omit<FinalGridRow, "label"> { ratio: number }
+export interface FinalCandidate { id: string; weight: string; rule: "global" | "gender" | "age"; accuracy: number; recall: number; precision: number; f2: number; fpr: number; gender_gap: number; min_gender_recall: number; age_gap: number; passes_all_repeats: boolean; winner: boolean }
+export interface FinalSummary {
+  requirements: Record<string, number>; requirements_text: { id: string; label: string; source: string }[]; assessment: FinalAssess[];
+  class_weighting_grid: { dataset_split: string; threshold: number; positives: number; n: number; rows: FinalGridRow[] };
+  resampling_grid: { dataset_split: string; threshold: number; positives: number; n: number; methods: Record<"oversampling" | "smotenc", FinalRatioRow[]> };
+  nested_cv: { n: number; positives: number; n_splits: number; n_repeats: number; candidates: FinalCandidate[]; winner: string; n_eligible: number };
+  final_model: { display_name: string; class_weight: Record<string, number>; thresholds: { Female: number; Male: number }; trained_on: string; mean: Record<string, number>; per_repeat: Record<string, number>[]; passes_requirements_each_repeat: boolean[] };
+  selection_protocol: string[]; limitations: string[]; disclaimers: string[];
+}

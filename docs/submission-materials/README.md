@@ -22,3 +22,4 @@
 **הממצא המרכזי:** פער Recall בין קבוצות גיל של המודל שנבחר — 4.3 נק׳ ב־Validation, 50.7 נק׳ ב־Test. השיפור לא נשמר.
 
 לבנייה מחדש של הטבלאות והעתקת הקבצים: `.\.venv\Scripts\python.exe scripts\build_submission_materials.py` (קובצי ה־`.md` הכתובים ידנית אינם נדרסים).
+- `lecturer_update_tables.md`: טבלאות חומר גלם לעדכון לפי הערות המרצה (נוצרו אוטומטית מ־`results/lecturer_update/`).

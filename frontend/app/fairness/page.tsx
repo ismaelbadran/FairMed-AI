@@ -143,6 +143,9 @@ export default function FairnessPage() {
           <Section title="דרישות ההוגנות שהגדרנו" description="דרישה הנדסית של הצוות (D-14), לא דרישת המרצה, ולא שונתה בעקבות התוצאות.">
             <Async state={research} skeleton={<Skeleton className="h-24" />}>{(r) => <p className="text-sm"><Bidi>{`שערי תפעול לבחירת מודל: Recall ≥ ${pct(r.requirements.gates.min_recall, 0)}, FPR ≤ ${pct(r.requirements.gates.max_fpr, 0)}, Precision ≥ ${pct(r.requirements.gates.min_precision, 0)}. קבוצה אמינה: ≥${r.requirements.min_positives_per_group} חיוביים ו־≥${r.requirements.min_group_size} רשומות.`}</Bidi></p>}</Async>
           </Section>
+          <Section title="דרישות המרצה" description="הערות המרצה אחרי המצגת. הן נוספו לדרישות הצוות ולא החליפו אותן.">
+            <Note>דרישת המודל: Accuracy ≥85% ולפחות מדד הוגנות אחד. הטבלאות לפי ערכי הפרמטרים של כל שיטה, ועמידה בדרישות, מופיעות במסך השוואת המודלים, בלשונית ״דרישות וטבלאות ערכים״.</Note>
+          </Section>
           <Section title="הסיפור המחקרי בקצרה">
             <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4" data-testid="fairness-story">
               {[

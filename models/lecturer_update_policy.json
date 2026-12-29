@@ -1,0 +1,54 @@
+{
+ "id": "cw_1:5|gender",
+ "display_name": "Class Weighting 1:5 + ספי מגדר",
+ "class_weight": {
+  "0": 1.0,
+  "1": 5.0
+ },
+ "trained_on": "train",
+ "policy": {
+  "kind": "gender",
+  "attribute": "gender",
+  "default": 0.325,
+  "thresholds": {
+   "Female": 0.43,
+   "Male": 0.54
+  },
+  "status": "meets_target",
+  "fallback_rule": "groups without an entry (e.g. gender 'Other', unreliable or unseen groups) use `default`",
+  "meta": {
+   "reliable_groups": [
+    "Female",
+    "Male"
+   ],
+   "unreliable_groups": [],
+   "group_counts": {
+    "Female": {
+     "n": 585,
+     "pos": 32,
+     "neg": 553
+    },
+    "Male": {
+     "n": 437,
+     "pos": 18,
+     "neg": 419
+    }
+   },
+   "n_candidates": 9801,
+   "n_pass_gates": 2248,
+   "n_meet_target": 253,
+   "n_meet_target_ignoring_gates": 344,
+   "status": "meets_target",
+   "selected": {
+    "recall": 0.5,
+    "fpr": 0.07921810699588477,
+    "precision": 0.24509803921568626,
+    "f2": 0.4139072847682119,
+    "tp": 25.0,
+    "fp": 77.0,
+    "recall_gap": 0.0,
+    "min_group_recall": 0.5
+   }
+  }
+ }
+}

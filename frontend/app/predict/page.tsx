@@ -47,14 +47,14 @@ const selectCls = "h-10 w-full cursor-pointer rounded-lg border bg-card px-3 tex
 
 export default function PredictPage() {
   const { register, handleSubmit, reset, formState: { errors } } = useForm<FormValues>({ resolver: zodResolver(schema), defaultValues: DEFAULTS, mode: "onBlur" });
-  const [modelId, setModelId] = React.useState<ModelId>("threshold");
+  const [modelId, setModelId] = React.useState<ModelId | "final">("threshold");
   const [busy, setBusy] = React.useState<"predict" | "compare" | null>(null);
   const [error, setError] = React.useState<ApiError | null>(null);
   const [single, setSingle] = React.useState<PredictResult | null>(null);
   const [compare, setCompare] = React.useState<CompareResult | null>(null);
   const [example, setExample] = React.useState<string | null>(null);
   const [rtab, setRtab] = React.useState("result");
-  const [explained, setExplained] = React.useState<{ patient: PatientInput; model: ModelId } | null>(null);
+  const [explained, setExplained] = React.useState<{ patient: PatientInput; model: ModelId | "final" } | null>(null);
 
   const run = (kind: "predict" | "compare") => handleSubmit(async (v) => {
     setBusy(kind); setError(null); setRtab("result");
@@ -103,7 +103,7 @@ export default function PredictPage() {
               <Field label="מצב עישון" error={errors.smoking_status?.message}><select className={selectCls} {...register("smoking_status")}>{OPTS.smoke.map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select></Field>
               </div></fieldset>
               <div className="space-y-1.5 sm:col-span-2"><Label htmlFor="model">בחירת מודל</Label>
-                <select id="model" data-testid="model-select" className={selectCls} value={modelId} onChange={(e) => setModelId(e.target.value as ModelId)}>
+                <select id="model" data-testid="model-select" className={selectCls} value={modelId} onChange={(e) => setModelId(e.target.value as ModelId | "final")}>
                   {MODEL_IDS.map((m) => <option key={m} value={m}>{MODEL_LABEL[m]} — {MODEL_KIND[m]}{m === "threshold" ? " (ברירת מחדל)" : ""}</option>)}
                 </select></div>
 

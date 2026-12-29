@@ -90,8 +90,8 @@ function ContributionChart({ rows }: { rows: ExplainRow[] }) {
   );
 }
 
-export function ExplainPanel({ patient, initialModel }: { patient: PatientInput; initialModel: ModelId }) {
-  const [model, setModel] = React.useState<ModelId>(initialModel);
+export function ExplainPanel({ patient, initialModel }: { patient: PatientInput; initialModel: ModelId | "final" }) {
+  const [model, setModel] = React.useState<ModelId | "final">(initialModel);
   const [res, setRes] = React.useState<{ key: string; data?: ExplainResult; error?: ApiError } | null>(null);
   const key = JSON.stringify([model, patient]);
   const loading = res?.key !== key;

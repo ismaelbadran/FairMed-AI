@@ -1,0 +1,9 @@
+{
+ "decision": "D-50",
+ "winner": "cw_1:2|gender",
+ "model_file": "models/final_model.joblib",
+ "model_sha256": "ddce198155dd713562e529ed66118589a97d6d13ee057a46f87971fab8c8f195",
+ "policy_file": "models/final_policy.json",
+ "policy_sha256": "d94447bd2abf78cc5bf529c0fd3c8dcd195fe9d76154bd43f59cd274f15e9598",
+ "nested_cv_sha256": "b495739d1df68750905509809fab25e15b781aa812bdd8cd31f23d58f0d57bcd"
+}

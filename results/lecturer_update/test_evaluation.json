@@ -1,0 +1,515 @@
+{
+ "label": "cw_1:5|gender",
+ "model": "cw_1:5|gender",
+ "dataset_split": "test",
+ "policy": {
+  "kind": "gender",
+  "attribute": "gender",
+  "default": 0.325,
+  "thresholds": {
+   "Female": 0.43,
+   "Male": 0.54
+  },
+  "status": "meets_target",
+  "fallback_rule": "groups without an entry (e.g. gender 'Other', unreliable or unseen groups) use `default`",
+  "meta": {
+   "reliable_groups": [
+    "Female",
+    "Male"
+   ],
+   "unreliable_groups": [],
+   "group_counts": {
+    "Female": {
+     "n": 585,
+     "pos": 32,
+     "neg": 553
+    },
+    "Male": {
+     "n": 437,
+     "pos": 18,
+     "neg": 419
+    }
+   },
+   "n_candidates": 9801,
+   "n_pass_gates": 2248,
+   "n_meet_target": 253,
+   "n_meet_target_ignoring_gates": 344,
+   "status": "meets_target",
+   "selected": {
+    "recall": 0.5,
+    "fpr": 0.07921810699588477,
+    "precision": 0.24509803921568626,
+    "f2": 0.4139072847682119,
+    "tp": 25.0,
+    "fp": 77.0,
+    "recall_gap": 0.0,
+    "min_group_recall": 0.5
+   }
+  }
+ },
+ "evaluation": {
+  "overall": {
+   "n": 1022,
+   "positives": 50,
+   "negatives": 972,
+   "tn": 905,
+   "fp": 67,
+   "fn": 32,
+   "tp": 18,
+   "accuracy": 0.9031311154598826,
+   "balanced_accuracy": 0.6455349794238683,
+   "precision": 0.21176470588235294,
+   "recall": 0.36,
+   "f1": 0.26666666666666666,
+   "specificity": 0.9310699588477366,
+   "fpr": 0.06893004115226342,
+   "fnr": 0.64,
+   "selection_rate": 0.08317025440313111,
+   "roc_auc": 0.8535390946502057,
+   "pr_auc": 0.20150836120748325,
+   "f2": 0.3157894736842105
+  },
+  "fairness": {
+   "gender": {
+    "groups": {
+     "Female": {
+      "n": 616,
+      "positives": 32,
+      "negatives": 584,
+      "tn": 532,
+      "fp": 52,
+      "fn": 18,
+      "tp": 14,
+      "accuracy": 0.8863636363636364,
+      "balanced_accuracy": 0.6742294520547945,
+      "precision": 0.21212121212121213,
+      "recall": 0.4375,
+      "f1": 0.2857142857142857,
+      "specificity": 0.910958904109589,
+      "fpr": 0.08904109589041098,
+      "fnr": 0.5625,
+      "selection_rate": 0.10714285714285714,
+      "roc_auc": 0.8531678082191781,
+      "pr_auc": 0.2212389370845945,
+      "reliable_tpr": true,
+      "reliable_fpr": true,
+      "reliable_rate": true,
+      "recall_ci": [
+       0.2816508596944317,
+       0.6067469796877387
+      ],
+      "fpr_ci": [
+       0.0685471830807856,
+       0.11490631867887209
+      ],
+      "precision_ci": [
+       0.1307786687568397,
+       0.3251329942062081
+      ],
+      "note": ""
+     },
+     "Male": {
+      "n": 406,
+      "positives": 18,
+      "negatives": 388,
+      "tn": 373,
+      "fp": 15,
+      "fn": 14,
+      "tp": 4,
+      "accuracy": 0.9285714285714286,
+      "balanced_accuracy": 0.5917812142038946,
+      "precision": 0.21052631578947367,
+      "recall": 0.2222222222222222,
+      "f1": 0.21621621621621623,
+      "specificity": 0.961340206185567,
+      "fpr": 0.03865979381443296,
+      "fnr": 0.7777777777777778,
+      "selection_rate": 0.046798029556650245,
+      "roc_auc": 0.8578178694158076,
+      "pr_auc": 0.19909749553025613,
+      "reliable_tpr": true,
+      "reliable_fpr": true,
+      "reliable_rate": true,
+      "recall_ci": [
+       0.09000781913382,
+       0.4521502645230549
+      ],
+      "fpr_ci": [
+       0.023565836387486452,
+       0.06279967457408576
+      ],
+      "precision_ci": [
+       0.08507538491591576,
+       0.43334714240266087
+      ],
+      "note": ""
+     }
+    },
+    "gaps": {
+     "groups_used_tpr": [
+      "Female",
+      "Male"
+     ],
+     "groups_used_fpr": [
+      "Female",
+      "Male"
+     ],
+     "groups_used_rate": [
+      "Female",
+      "Male"
+     ],
+     "groups_excluded_tpr": [],
+     "recall_gap": 0.2152777777777778,
+     "equal_opportunity_diff": 0.2152777777777778,
+     "fnr_gap": 0.2152777777777778,
+     "fpr_gap": 0.05038130207597802,
+     "equalized_odds_diff": 0.2152777777777778,
+     "demographic_parity_diff": 0.06034482758620689,
+     "disparate_impact": 0.4367816091954023,
+     "min_group_recall": 0.2222222222222222,
+     "meets_recall_gap_target": false
+    }
+   },
+   "age_group": {
+    "groups": {
+     "40-59": {
+      "n": 313,
+      "positives": 12,
+      "negatives": 301,
+      "tn": 300,
+      "fp": 1,
+      "fn": 12,
+      "tp": 0,
+      "accuracy": 0.9584664536741214,
+      "balanced_accuracy": 0.4983388704318937,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "specificity": 0.9966777408637874,
+      "fpr": 0.0033222591362126463,
+      "fnr": 1.0,
+      "selection_rate": 0.003194888178913738,
+      "roc_auc": 0.7214839424141749,
+      "pr_auc": 0.17796410438633437,
+      "reliable_tpr": true,
+      "reliable_fpr": true,
+      "reliable_rate": true,
+      "recall_ci": [
+       0.0,
+       0.2425007574992425
+      ],
+      "fpr_ci": [
+       0.0005866861492277459,
+       0.01857605279453846
+      ],
+      "precision_ci": [
+       0.0,
+       0.7934567085261071
+      ],
+      "note": ""
+     },
+     "60-74": {
+      "n": 172,
+      "positives": 16,
+      "negatives": 156,
+      "tn": 135,
+      "fp": 21,
+      "fn": 9,
+      "tp": 7,
+      "accuracy": 0.8255813953488372,
+      "balanced_accuracy": 0.6514423076923077,
+      "precision": 0.25,
+      "recall": 0.4375,
+      "f1": 0.3181818181818182,
+      "specificity": 0.8653846153846154,
+      "fpr": 0.13461538461538458,
+      "fnr": 0.5625,
+      "selection_rate": 0.16279069767441862,
+      "roc_auc": 0.796073717948718,
+      "pr_auc": 0.21868158156841686,
+      "reliable_tpr": true,
+      "reliable_fpr": true,
+      "reliable_rate": true,
+      "recall_ci": [
+       0.2309836333518552,
+       0.6682180439322347
+      ],
+      "fpr_ci": [
+       0.08976012076172954,
+       0.19703380522499728
+      ],
+      "precision_ci": [
+       0.12676334942200781,
+       0.433560252407046
+      ],
+      "note": ""
+     },
+     "75+": {
+      "n": 103,
+      "positives": 20,
+      "negatives": 83,
+      "tn": 38,
+      "fp": 45,
+      "fn": 9,
+      "tp": 11,
+      "accuracy": 0.47572815533980584,
+      "balanced_accuracy": 0.5039156626506024,
+      "precision": 0.19642857142857142,
+      "recall": 0.55,
+      "f1": 0.2894736842105263,
+      "specificity": 0.4578313253012048,
+      "fpr": 0.5421686746987953,
+      "fnr": 0.44999999999999996,
+      "selection_rate": 0.5436893203883495,
+      "roc_auc": 0.49698795180722893,
+      "pr_auc": 0.26247216949804686,
+      "reliable_tpr": true,
+      "reliable_fpr": true,
+      "reliable_rate": true,
+      "recall_ci": [
+       0.3420820083075997,
+       0.7418049791429071
+      ],
+      "fpr_ci": [
+       0.4354985237265798,
+       0.6451080058629257
+      ],
+      "precision_ci": [
+       0.11338480016444107,
+       0.3184485732747718
+      ],
+      "note": ""
+     },
+     "<40": {
+      "n": 434,
+      "positives": 2,
+      "negatives": 432,
+      "tn": 432,
+      "fp": 0,
+      "fn": 2,
+      "tp": 0,
+      "accuracy": 0.9953917050691244,
+      "balanced_accuracy": 0.5,
+      "precision": null,
+      "recall": 0.0,
+      "f1": 0.0,
+      "specificity": 1.0,
+      "fpr": 0.0,
+      "fnr": 1.0,
+      "selection_rate": 0.0,
+      "roc_auc": 0.9733796296296295,
+      "pr_auc": 0.21014492753623187,
+      "reliable_tpr": false,
+      "reliable_fpr": true,
+      "reliable_rate": true,
+      "recall_ci": [
+       0.0,
+       0.6576280471103807
+      ],
+      "fpr_ci": [
+       8.673617379884035e-19,
+       0.008814211401573416
+      ],
+      "precision_ci": null,
+      "note": "only 2 positives (<10): recall/FNR not reliable"
+     }
+    },
+    "gaps": {
+     "groups_used_tpr": [
+      "40-59",
+      "60-74",
+      "75+"
+     ],
+     "groups_used_fpr": [
+      "40-59",
+      "60-74",
+      "75+",
+      "<40"
+     ],
+     "groups_used_rate": [
+      "40-59",
+      "60-74",
+      "75+",
+      "<40"
+     ],
+     "groups_excluded_tpr": [
+      "<40"
+     ],
+     "recall_gap": 0.55,
+     "equal_opportunity_diff": 0.55,
+     "fnr_gap": 0.55,
+     "fpr_gap": 0.5421686746987953,
+     "equalized_odds_diff": 0.55,
+     "demographic_parity_diff": 0.5436893203883495,
+     "disparate_impact": 0.0,
+     "min_group_recall": 0.0,
+     "meets_recall_gap_target": false
+    }
+   },
+   "age_group_alt": {
+    "groups": {
+     "60-74": {
+      "n": 172,
+      "positives": 16,
+      "negatives": 156,
+      "tn": 135,
+      "fp": 21,
+      "fn": 9,
+      "tp": 7,
+      "accuracy": 0.8255813953488372,
+      "balanced_accuracy": 0.6514423076923077,
+      "precision": 0.25,
+      "recall": 0.4375,
+      "f1": 0.3181818181818182,
+      "specificity": 0.8653846153846154,
+      "fpr": 0.13461538461538458,
+      "fnr": 0.5625,
+      "selection_rate": 0.16279069767441862,
+      "roc_auc": 0.796073717948718,
+      "pr_auc": 0.21868158156841686,
+      "reliable_tpr": true,
+      "reliable_fpr": true,
+      "reliable_rate": true,
+      "recall_ci": [
+       0.2309836333518552,
+       0.6682180439322347
+      ],
+      "fpr_ci": [
+       0.08976012076172954,
+       0.19703380522499728
+      ],
+      "precision_ci": [
+       0.12676334942200781,
+       0.433560252407046
+      ],
+      "note": ""
+     },
+     "75+": {
+      "n": 103,
+      "positives": 20,
+      "negatives": 83,
+      "tn": 38,
+      "fp": 45,
+      "fn": 9,
+      "tp": 11,
+      "accuracy": 0.47572815533980584,
+      "balanced_accuracy": 0.5039156626506024,
+      "precision": 0.19642857142857142,
+      "recall": 0.55,
+      "f1": 0.2894736842105263,
+      "specificity": 0.4578313253012048,
+      "fpr": 0.5421686746987953,
+      "fnr": 0.44999999999999996,
+      "selection_rate": 0.5436893203883495,
+      "roc_auc": 0.49698795180722893,
+      "pr_auc": 0.26247216949804686,
+      "reliable_tpr": true,
+      "reliable_fpr": true,
+      "reliable_rate": true,
+      "recall_ci": [
+       0.3420820083075997,
+       0.7418049791429071
+      ],
+      "fpr_ci": [
+       0.4354985237265798,
+       0.6451080058629257
+      ],
+      "precision_ci": [
+       0.11338480016444107,
+       0.3184485732747718
+      ],
+      "note": ""
+     },
+     "<60": {
+      "n": 747,
+      "positives": 14,
+      "negatives": 733,
+      "tn": 732,
+      "fp": 1,
+      "fn": 14,
+      "tp": 0,
+      "accuracy": 0.9799196787148594,
+      "balanced_accuracy": 0.49931787175989084,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "specificity": 0.9986357435197817,
+      "fpr": 0.0013642564802183177,
+      "fnr": 1.0,
+      "selection_rate": 0.0013386880856760374,
+      "roc_auc": 0.8623075423893978,
+      "pr_auc": 0.16303419435921895,
+      "reliable_tpr": true,
+      "reliable_fpr": true,
+      "reliable_rate": true,
+      "recall_ci": [
+       0.0,
+       0.21531701192718142
+      ],
+      "fpr_ci": [
+       0.00024085917865331432,
+       0.007687031971900618
+      ],
+      "precision_ci": [
+       0.0,
+       0.7934567085261071
+      ],
+      "note": ""
+     }
+    },
+    "gaps": {
+     "groups_used_tpr": [
+      "60-74",
+      "75+",
+      "<60"
+     ],
+     "groups_used_fpr": [
+      "60-74",
+      "75+",
+      "<60"
+     ],
+     "groups_used_rate": [
+      "60-74",
+      "75+",
+      "<60"
+     ],
+     "groups_excluded_tpr": [],
+     "recall_gap": 0.55,
+     "equal_opportunity_diff": 0.55,
+     "fnr_gap": 0.55,
+     "fpr_gap": 0.5408044182185769,
+     "equalized_odds_diff": 0.55,
+     "demographic_parity_diff": 0.5423506323026734,
+     "disparate_impact": 0.0024622298718684262,
+     "min_group_recall": 0.0,
+     "meets_recall_gap_target": false
+    }
+   }
+  }
+ },
+ "headline": {
+  "gender_recall_gap": 0.2152777777777778,
+  "age_recall_gap": 0.55,
+  "age4_recall_gap": 0.55,
+  "eq_odds_gender": 0.2152777777777778,
+  "eq_odds_age": 0.55,
+  "dp_diff_gender": 0.06034482758620689,
+  "dp_diff_age": 0.5423506323026734,
+  "disp_impact_gender": 0.4367816091954023,
+  "disp_impact_age": 0.0024622298718684262,
+  "min_group_recall_gender": 0.2222222222222222,
+  "min_group_recall_age": 0.0,
+  "meets_target_gender": false,
+  "meets_target_age": false
+ },
+ "n_flagged": 85,
+ "flag_rate": 0.08317025440313111,
+ "requirements": {
+  "accuracy_ge_85": true,
+  "recall_ge_50": false,
+  "fairness_gender": false,
+  "fairness_age": false,
+  "all_four_lecturer_and_team_requirements": false
+ },
+ "note": "Descriptive only. The Test set was already exposed in the first study (D-33); it is not an independent confirmation. Selection was frozen before reading it."
+}

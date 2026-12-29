@@ -3,6 +3,7 @@ import * as React from "react";
 import { Bar, BarChart, CartesianGrid, ComposedChart, Legend, Line, ReferenceLine, ResponsiveContainer, Scatter, Tooltip as RTooltip, XAxis, YAxis } from "recharts";
 import { Award, BarChart3, FileSpreadsheet, Gauge, Scale, ShieldAlert, Target } from "lucide-react";
 import { AcademicBanner, Async, Bidi, ChartCard, ConfusionMatrix, Note, PageHeader, Section, StatCard, Term, TermsLegend, TransparencyCard } from "@/components/common";
+import { FinalModelTab } from "@/components/final-model";
 import { SplitTabs, SPLIT_NOTE } from "@/components/split-tabs";
 import { Badge, Button, Card, CardContent, CardDescription, CardHeader, CardTitle, Skeleton, Table, Tabs, TabsContent, TabsList, TabsTrigger, Td, Th } from "@/components/ui/primitives";
 import { api } from "@/lib/api";
@@ -105,6 +106,7 @@ export default function ModelsPage() {
           <TabsTrigger value="fairness" data-testid="tab-fairness">מדדי הוגנות</TabsTrigger>
           <TabsTrigger value="confusion" data-testid="tab-confusion">מטריצות בלבול</TabsTrigger>
           <TabsTrigger value="curves" data-testid="tab-curves">עקומות ROC + PR</TabsTrigger>
+          <TabsTrigger value="final" data-testid="tab-final">דרישות וטבלאות ערכים</TabsTrigger>
         </TabsList>
 
         {/* ───────── סקירה כללית ───────── */}
@@ -261,6 +263,9 @@ export default function ModelsPage() {
               </div>)}</Async>
           </Section>
         </TabsContent>
+
+        {/* ───────── דרישות ומודל סופי (עדכון לפי הערות המרצה) ───────── */}
+        <TabsContent value="final"><FinalModelTab /></TabsContent>
       </Tabs>
 
       <div className="mt-8"><TransparencyCard compact /></div>

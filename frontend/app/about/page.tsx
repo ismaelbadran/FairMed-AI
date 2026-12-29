@@ -127,6 +127,10 @@ export default function AboutPage() {
       <TransparencyCard />
         </TabsContent>
         <TabsContent value="arch" className="space-y-8">
+      <Section title="דרישות המרצה לעדכון הפרויקט" description="הערות המרצה אחרי המצגת; נוספו לדרישות הצוות ולא החליפו אותן.">
+        <Note>דרישת המודל: Accuracy ≥85% ולפחות מדד הוגנות אחד. הדרישות והטבלאות לפי ערכי הפרמטרים (Class Weighting, Oversampling ו־SMOTENC) מופיעות במסך השוואת המודלים, בלשונית ״דרישות וטבלאות ערכים״. המודל שנבחר במחקר אינו עומד בדרישת ה־Accuracy; ההערכה החוצה שבלשונית היא נספח מחקרי למידע בלבד.</Note>
+      </Section>
+
       <Section title="ארכיטקטורת המערכת"><Card><CardContent className="pt-5"><Architecture /></CardContent></Card></Section>
         </TabsContent>
         <TabsContent value="ethics" className="space-y-8">

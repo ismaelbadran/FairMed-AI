@@ -62,3 +62,7 @@ Firefox: Playwright Firefox לא עולה במחשב הפיתוח (שגיאת si
 
 ## 9. תוספת: Explainability (D-47)
 מומש לאחר אישור המשתמש כפיצ'ר אחרון. פירוט, בדיקות ומגבלות: [EXPLAINABILITY_IMPLEMENTATION.md](EXPLAINABILITY_IMPLEMENTATION.md). לא שונו מודלים, ספים, פיצול או תוצאות מחקר (בדיקה אוטומטית: גיבוב קבצי `models/` ו־`results/` זהה לפני ואחרי בקשות הסבר; `audit_numbers.py` ללא סטיות).
+## עדכון 29.12.2026 — הערות המרצה
+- נוספו: דרישת Accuracy ≥85%, טבלאות ערכים לשלוש שיטות, נספח הערכה חוצה (D-48 עד D-53). המחקר הראשון לא שונה.
+- **ממצא פתוח:** אין מודל שעומד גם ב־Accuracy ≥85% וגם בהוגנות לפי מגדר וגיל לפי הפרוטוקול. ההערכה החוצה סותרת את פרוטוקול Train/Validation/Test (שיעור 7), ולכן היא נספח בלבד.
+- בדיקות שהורצו: pytest 163, `tsc --noEmit`, ESLint, Playwright (ethics, hebrew, numbers, quality, app, explain, export, models-tabs ו־final-model). **לא הורץ** `npm run build` בענף זה.

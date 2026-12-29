@@ -52,6 +52,7 @@ export const api = {
   sweep: (id: string) => request<{ points: T.SweepPoint[] }>(`/api/experiments/sweep${q({ model_id: id })}`),
   predict: (model_id: string, patient: T.PatientInput) => request<T.PredictResult>("/api/predict", { method: "POST", body: JSON.stringify({ model_id, patient }) }),
   explain: (model_id: string, patient: T.PatientInput, signal?: AbortSignal) => request<T.ExplainResult>("/api/predict/explain", { method: "POST", body: JSON.stringify({ model_id, patient }), signal }),
+  finalSummary: () => request<T.FinalSummary>("/api/final/summary"),
   predictCompare: (patient: T.PatientInput) => request<T.CompareResult>("/api/predict/compare", { method: "POST", body: JSON.stringify({ patient }) }),
   experiment: (body: T.ExperimentRequest, signal?: AbortSignal) => request<T.ExperimentResult>("/api/experiments/threshold", { method: "POST", body: JSON.stringify(body), signal }),
 };

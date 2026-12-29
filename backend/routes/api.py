@@ -84,13 +84,22 @@ def model_confusion(model_id: str, request: Request, split: Split = Query("valid
 
 @router.post("/predict")
 def predict(body: PredictRequest, request: Request):
+    if body.model_id == "final":                      # lecturer-update final model (docs/DECISIONS.md D-50)
+        return request.app.state.final.predict(body.patient.model_dump())
     return reg(request).predict(_model(body.model_id), body.patient.model_dump())
 
 
 @router.post("/predict/explain")
 def predict_explain(body: PredictRequest, request: Request):
     """Exact per-feature log-odds contributions of the chosen model for the entered input (read-only, nothing stored)."""
+    if body.model_id == "final":
+        return explain(request.app.state.final, "final", body.patient.model_dump())
     return explain(reg(request), _model(body.model_id), body.patient.model_dump())
+
+
+@router.get("/final/summary")
+def final_summary(request: Request):
+    return request.app.state.final.summary()
 
 
 @router.post("/predict/compare")

@@ -1,0 +1,3231 @@
+{
+ "rule": "D-49",
+ "dataset_split": "validation",
+ "test_used": false,
+ "n": 1022,
+ "positives": 50,
+ "min_accuracy_requirement": 0.85,
+ "crossfit_min_meet_rate": 0.6,
+ "n_candidates": 36,
+ "n_pass_gates": 10,
+ "n_stable": 9,
+ "n_lecturer_requirement_met": 6,
+ "stage": "stage3",
+ "winner": "cw_1:5|gender",
+ "winner_all_requirements_met": false,
+ "ranked_top": [
+  "cw_1:5|gender",
+  "cw_1:20|gender",
+  "cw_balanced|gender",
+  "cw_1:2|gender",
+  "baseline|gender",
+  "smotenc|gender"
+ ],
+ "candidates": [
+  {
+   "id": "baseline|thr0.5",
+   "model": "baseline",
+   "rule": "thr0.5",
+   "policy": null,
+   "validation": {
+    "tp": 1,
+    "fn": 49,
+    "fp": 0,
+    "tn": 972,
+    "accuracy": 0.952054794520548,
+    "balanced_accuracy": 0.51,
+    "precision": 1.0,
+    "recall": 0.02,
+    "f1": 0.0392156862745098,
+    "f2": 0.02487562189054727,
+    "fpr": 0.0,
+    "fnr": 0.98,
+    "roc_auc": 0.8186831275720164,
+    "pr_auc": 0.21049409091888796,
+    "gender_recall_gap": 0.03125,
+    "age_recall_gap": 0.05,
+    "age4_recall_gap": 0.05,
+    "eq_odds_gender": 0.03125,
+    "eq_odds_age": 0.05,
+    "dp_diff_gender": 0.0017094017094017094,
+    "dp_diff_age": 0.009708737864077669,
+    "disp_impact_gender": 0.0,
+    "disp_impact_age": 0.0,
+    "min_group_recall_gender": 0.0,
+    "min_group_recall_age": 0.0,
+    "meets_target_gender": false,
+    "meets_target_age": false
+   },
+   "gates": {
+    "accuracy": true,
+    "recall": false,
+    "fpr": true,
+    "precision": true,
+    "group_fpr": true,
+    "all": false
+   },
+   "fairness_val": {
+    "gender": false,
+    "age": false
+   },
+   "stability": null,
+   "worst_gap": 0.05,
+   "stable": false,
+   "lecturer_requirement_met": false,
+   "fair_stable": {
+    "gender": false,
+    "age": false
+   }
+  },
+  {
+   "id": "baseline|global_f2",
+   "model": "baseline",
+   "rule": "global_f2",
+   "policy": {
+    "kind": "global",
+    "attribute": null,
+    "default": 0.095,
+    "thresholds": {},
+    "status": "global_f2",
+    "fallback_rule": "groups without an entry (e.g. gender 'Other', unreliable or unseen groups) use `default`",
+    "meta": {
+     "rule": "max F2 on validation (D-28)"
+    }
+   },
+   "validation": {
+    "tp": 34,
+    "fn": 16,
+    "fp": 137,
+    "tn": 835,
+    "accuracy": 0.850293542074364,
+    "balanced_accuracy": 0.7695267489711934,
+    "precision": 0.19883040935672514,
+    "recall": 0.68,
+    "f1": 0.3076923076923077,
+    "f2": 0.4582210242587601,
+    "fpr": 0.14094650205761317,
+    "fnr": 0.31999999999999995,
+    "roc_auc": 0.8186831275720164,
+    "pr_auc": 0.21049409091888796,
+    "gender_recall_gap": 0.1527777777777778,
+    "age_recall_gap": 0.8785714285714286,
+    "age4_recall_gap": 0.8666666666666666,
+    "eq_odds_gender": 0.1527777777777778,
+    "eq_odds_age": 0.9422574335541346,
+    "dp_diff_gender": 0.003524418627393472,
+    "dp_diff_age": 0.9407468059942034,
+    "disp_impact_gender": 0.9791868791868791,
+    "disp_impact_age": 0.011255907985684233,
+    "min_group_recall_gender": 0.625,
+    "min_group_recall_age": 0.07142857142857142,
+    "meets_target_gender": false,
+    "meets_target_age": false
+   },
+   "gates": {
+    "accuracy": true,
+    "recall": true,
+    "fpr": true,
+    "precision": true,
+    "group_fpr": true,
+    "all": true
+   },
+   "fairness_val": {
+    "gender": false,
+    "age": false
+   },
+   "stability": {
+    "method": "cross-fit 5x5 on validation scores",
+    "mean_accuracy": 0.8499021526418786,
+    "mean_recall": 0.644,
+    "meets_gender_rate": 0.0,
+    "meets_age_rate": 0.0,
+    "gender_gap_mean": 0.20902777777777776,
+    "age_gap_mean": 0.8385714285714286,
+    "std": {
+     "recall": 0.021908902300206663,
+     "precision": 0.005054967357605731,
+     "fpr": 0.002477694357776209,
+     "f2": 0.012893208599401941,
+     "tp": 1.0954451150103321,
+     "fp": 2.4083189157584592,
+     "gender_recall_gap": 0.03423265984407288,
+     "age_recall_gap": 0.02236067977499787,
+     "min_group_recall_gender": 0.03423265984407289,
+     "min_group_recall_age": 0.0,
+     "meets_gender": 0.0,
+     "meets_age": 0.0,
+     "recall_age_60-74": 0.04419417382415922,
+     "recall_age_75+": 0.022360679774997866,
+     "recall_age_<60": 0.0,
+     "recall_gender_Female": 0.03423265984407289,
+     "recall_gender_Male": 0.0
+    },
+    "n_repeats": 5
+   },
+   "stable": false,
+   "fair_stable": {
+    "gender": false,
+    "age": false
+   },
+   "lecturer_requirement_met": false,
+   "worst_gap": 0.8785714285714286
+  },
+  {
+   "id": "baseline|gender",
+   "model": "baseline",
+   "rule": "gender",
+   "policy": {
+    "kind": "gender",
+    "attribute": "gender",
+    "default": 0.095,
+    "thresholds": {
+     "Female": 0.12,
+     "Male": 0.17
+    },
+    "status": "meets_target",
+    "fallback_rule": "groups without an entry (e.g. gender 'Other', unreliable or unseen groups) use `default`",
+    "meta": {
+     "reliable_groups": [
+      "Female",
+      "Male"
+     ],
+     "unreliable_groups": [],
+     "group_counts": {
+      "Female": {
+       "n": 585,
+       "pos": 32,
+       "neg": 553
+      },
+      "Male": {
+       "n": 437,
+       "pos": 18,
+       "neg": 419
+      }
+     },
+     "n_candidates": 9801,
+     "n_pass_gates": 417,
+     "n_meet_target": 26,
+     "n_meet_target_ignoring_gates": 32,
+     "status": "meets_target",
+     "selected": {
+      "recall": 0.5,
+      "fpr": 0.09156378600823045,
+      "precision": 0.21929824561403508,
+      "f2": 0.3980891719745223,
+      "tp": 25.0,
+      "fp": 89.0,
+      "recall_gap": 0.0,
+      "min_group_recall": 0.5
+     }
+    }
+   },
+   "validation": {
+    "tp": 25,
+    "fn": 25,
+    "fp": 89,
+    "tn": 883,
+    "accuracy": 0.8884540117416829,
+    "balanced_accuracy": 0.7042181069958848,
+    "precision": 0.21929824561403508,
+    "recall": 0.5,
+    "f1": 0.3048780487804878,
+    "f2": 0.3980891719745222,
+    "fpr": 0.09156378600823045,
+    "fnr": 0.5,
+    "roc_auc": 0.8186831275720164,
+    "pr_auc": 0.21049409091888796,
+    "gender_recall_gap": 0.0,
+    "age_recall_gap": 0.85,
+    "age4_recall_gap": 0.85,
+    "eq_odds_gender": 0.022506872904141884,
+    "eq_odds_age": 0.85,
+    "dp_diff_gender": 0.02696708325998945,
+    "dp_diff_age": 0.7572815533980582,
+    "disp_impact_gender": 0.7808924485125858,
+    "disp_impact_age": 0.0,
+    "min_group_recall_gender": 0.5,
+    "min_group_recall_age": 0.0,
+    "meets_target_gender": true,
+    "meets_target_age": false
+   },
+   "gates": {
+    "accuracy": true,
+    "recall": true,
+    "fpr": true,
+    "precision": true,
+    "group_fpr": true,
+    "all": true
+   },
+   "fairness_val": {
+    "gender": true,
+    "age": false
+   },
+   "stability": {
+    "method": "cross-fit 5x5 on validation scores",
+    "mean_accuracy": 0.8786692759295499,
+    "mean_recall": 0.496,
+    "meets_gender_rate": 0.6,
+    "meets_age_rate": 0.0,
+    "gender_gap_mean": 0.028472222222222232,
+    "age_gap_mean": 0.8200000000000001,
+    "std": {
+     "recall": 0.016733200530681527,
+     "precision": 0.005521599519692013,
+     "fpr": 0.003519059954009662,
+     "f2": 0.010455064784172633,
+     "tp": 0.8366600265340756,
+     "fp": 3.420526275297414,
+     "gender_recall_gap": 0.02782114670001408,
+     "age_recall_gap": 0.02738612787525827,
+     "min_group_recall_gender": 0.030429030972509243,
+     "min_group_recall_age": 0.0,
+     "meets_gender": 0.5477225575051662,
+     "meets_age": 0.0,
+     "recall_age_60-74": 0.03423265984407289,
+     "recall_age_75+": 0.02738612787525827,
+     "recall_age_<60": 0.0,
+     "recall_gender_Female": 0.013975424859373685,
+     "recall_gender_Male": 0.030429030972509243
+    },
+    "n_repeats": 5
+   },
+   "stable": true,
+   "fair_stable": {
+    "gender": true,
+    "age": false
+   },
+   "lecturer_requirement_met": true,
+   "worst_gap": 0.85
+  },
+  {
+   "id": "baseline|age",
+   "model": "baseline",
+   "rule": "age",
+   "policy": {
+    "kind": "age",
+    "attribute": "age_group_alt",
+    "default": 0.095,
+    "thresholds": {
+     "60-74": 0.13,
+     "75+": 0.19,
+     "<60": 0.02
+    },
+    "status": "meets_target",
+    "fallback_rule": "groups without an entry (e.g. gender 'Other', unreliable or unseen groups) use `default`",
+    "meta": {
+     "reliable_groups": [
+      "60-74",
+      "75+",
+      "<60"
+     ],
+     "unreliable_groups": [],
+     "group_counts": {
+      "60-74": {
+       "n": 172,
+       "pos": 16,
+       "neg": 156
+      },
+      "75+": {
+       "n": 103,
+       "pos": 20,
+       "neg": 83
+      },
+      "<60": {
+       "n": 747,
+       "pos": 14,
+       "neg": 733
+      }
+     },
+     "n_candidates": 970299,
+     "n_pass_gates": 3798,
+     "n_meet_target": 5,
+     "n_meet_target_ignoring_gates": 16,
+     "status": "meets_target",
+     "selected": {
+      "recall": 0.62,
+      "fpr": 0.2757201646090535,
+      "precision": 0.10367892976588629,
+      "f2": 0.3106212424849699,
+      "tp": 31.0,
+      "fp": 268.0,
+      "recall_gap": 0.04285714285714293,
+      "min_group_recall": 0.6
+     }
+    }
+   },
+   "validation": {
+    "tp": 31,
+    "fn": 19,
+    "fp": 268,
+    "tn": 704,
+    "accuracy": 0.7191780821917808,
+    "balanced_accuracy": 0.6721399176954732,
+    "precision": 0.10367892976588629,
+    "recall": 0.62,
+    "f1": 0.17765042979942694,
+    "f2": 0.31062124248496986,
+    "fpr": 0.27572016460905346,
+    "fnr": 0.38,
+    "roc_auc": 0.8186831275720164,
+    "pr_auc": 0.21049409091888796,
+    "gender_recall_gap": 0.33333333333333337,
+    "age_recall_gap": 0.04285714285714293,
+    "age4_recall_gap": 0.15000000000000002,
+    "eq_odds_gender": 0.33333333333333337,
+    "eq_odds_age": 0.25834105653382755,
+    "dp_diff_gender": 0.06456218584365037,
+    "dp_diff_age": 0.24514563106796117,
+    "disp_impact_gender": 0.8040716999050332,
+    "disp_impact_age": 0.5049019607843137,
+    "min_group_recall_gender": 0.5,
+    "min_group_recall_age": 0.6,
+    "meets_target_gender": false,
+    "meets_target_age": true
+   },
+   "gates": {
+    "accuracy": false,
+    "recall": true,
+    "fpr": true,
+    "precision": true,
+    "group_fpr": true,
+    "all": false
+   },
+   "fairness_val": {
+    "gender": false,
+    "age": true
+   },
+   "stability": null,
+   "worst_gap": 0.33333333333333337,
+   "stable": false,
+   "lecturer_requirement_met": false,
+   "fair_stable": {
+    "gender": false,
+    "age": false
+   }
+  },
+  {
+   "id": "oversampling|thr0.5",
+   "model": "oversampling",
+   "rule": "thr0.5",
+   "policy": null,
+   "validation": {
+    "tp": 32,
+    "fn": 18,
+    "fp": 148,
+    "tn": 824,
+    "accuracy": 0.837573385518591,
+    "balanced_accuracy": 0.7438683127572017,
+    "precision": 0.17777777777777778,
+    "recall": 0.64,
+    "f1": 0.2782608695652174,
+    "f2": 0.42105263157894735,
+    "fpr": 0.15226337448559668,
+    "fnr": 0.36,
+    "roc_auc": 0.8207407407407407,
+    "pr_auc": 0.21513232893604126,
+    "gender_recall_gap": 0.1284722222222222,
+    "age_recall_gap": 0.8785714285714286,
+    "age4_recall_gap": 0.8666666666666666,
+    "eq_odds_gender": 0.1284722222222222,
+    "eq_odds_age": 0.9381646641134798,
+    "dp_diff_gender": 0.0041307281581881294,
+    "dp_diff_age": 0.9367307417371753,
+    "disp_impact_gender": 0.9768573307034845,
+    "disp_impact_age": 0.01547687348031582,
+    "min_group_recall_gender": 0.59375,
+    "min_group_recall_age": 0.07142857142857142,
+    "meets_target_gender": false,
+    "meets_target_age": false
+   },
+   "gates": {
+    "accuracy": false,
+    "recall": true,
+    "fpr": true,
+    "precision": true,
+    "group_fpr": true,
+    "all": false
+   },
+   "fairness_val": {
+    "gender": false,
+    "age": false
+   },
+   "stability": null,
+   "worst_gap": 0.8785714285714286,
+   "stable": false,
+   "lecturer_requirement_met": false,
+   "fair_stable": {
+    "gender": false,
+    "age": false
+   }
+  },
+  {
+   "id": "oversampling|global_f2",
+   "model": "oversampling",
+   "rule": "global_f2",
+   "policy": {
+    "kind": "global",
+    "attribute": null,
+    "default": 0.48,
+    "thresholds": {},
+    "status": "global_f2",
+    "fallback_rule": "groups without an entry (e.g. gender 'Other', unreliable or unseen groups) use `default`",
+    "meta": {
+     "rule": "max F2 on validation (D-28)"
+    }
+   },
+   "validation": {
+    "tp": 35,
+    "fn": 15,
+    "fp": 156,
+    "tn": 816,
+    "accuracy": 0.8326810176125244,
+    "balanced_accuracy": 0.769753086419753,
+    "precision": 0.18324607329842932,
+    "recall": 0.7,
+    "f1": 0.29045643153526973,
+    "f2": 0.44757033248081846,
+    "fpr": 0.16049382716049387,
+    "fnr": 0.30000000000000004,
+    "roc_auc": 0.8207407407407407,
+    "pr_auc": 0.21513232893604126,
+    "gender_recall_gap": 0.12152777777777779,
+    "age_recall_gap": 0.9285714285714286,
+    "age4_recall_gap": 0.9166666666666666,
+    "eq_odds_gender": 0.12152777777777779,
+    "eq_odds_age": 0.9447558309636911,
+    "dp_diff_gender": 0.0053159654990318495,
+    "dp_diff_age": 0.9507934651226264,
+    "disp_impact_gender": 0.9720111214087118,
+    "disp_impact_age": 0.02068273092369478,
+    "min_group_recall_gender": 0.65625,
+    "min_group_recall_age": 0.07142857142857142,
+    "meets_target_gender": false,
+    "meets_target_age": false
+   },
+   "gates": {
+    "accuracy": false,
+    "recall": true,
+    "fpr": true,
+    "precision": true,
+    "group_fpr": true,
+    "all": false
+   },
+   "fairness_val": {
+    "gender": false,
+    "age": false
+   },
+   "stability": null,
+   "worst_gap": 0.9285714285714286,
+   "stable": false,
+   "lecturer_requirement_met": false,
+   "fair_stable": {
+    "gender": false,
+    "age": false
+   }
+  },
+  {
+   "id": "oversampling|gender",
+   "model": "oversampling",
+   "rule": "gender",
+   "policy": {
+    "kind": "gender",
+    "attribute": "gender",
+    "default": 0.48,
+    "thresholds": {
+     "Female": 0.52,
+     "Male": 0.69
+    },
+    "status": "meets_target",
+    "fallback_rule": "groups without an entry (e.g. gender 'Other', unreliable or unseen groups) use `default`",
+    "meta": {
+     "reliable_groups": [
+      "Female",
+      "Male"
+     ],
+     "unreliable_groups": [],
+     "group_counts": {
+      "Female": {
+       "n": 585,
+       "pos": 32,
+       "neg": 553
+      },
+      "Male": {
+       "n": 437,
+       "pos": 18,
+       "neg": 419
+      }
+     },
+     "n_candidates": 9801,
+     "n_pass_gates": 3221,
+     "n_meet_target": 386,
+     "n_meet_target_ignoring_gates": 670,
+     "status": "meets_target",
+     "selected": {
+      "recall": 0.58,
+      "fpr": 0.11213991769547325,
+      "precision": 0.21014492753623187,
+      "f2": 0.4289940828402367,
+      "tp": 29.0,
+      "fp": 109.0,
+      "recall_gap": 0.04861111111111116,
+      "min_group_recall": 0.5625
+     }
+    }
+   },
+   "validation": {
+    "tp": 29,
+    "fn": 21,
+    "fp": 109,
+    "tn": 863,
+    "accuracy": 0.87279843444227,
+    "balanced_accuracy": 0.7339300411522633,
+    "precision": 0.21014492753623187,
+    "recall": 0.58,
+    "f1": 0.30851063829787234,
+    "f2": 0.42899408284023677,
+    "fpr": 0.11213991769547327,
+    "fnr": 0.42000000000000004,
+    "roc_auc": 0.8207407407407407,
+    "pr_auc": 0.21513232893604126,
+    "gender_recall_gap": 0.04861111111111116,
+    "age_recall_gap": 0.85,
+    "age4_recall_gap": 0.85,
+    "eq_odds_gender": 0.058673238184431264,
+    "eq_odds_age": 0.85,
+    "dp_diff_gender": 0.05999726182792546,
+    "dp_diff_age": 0.8198879661038978,
+    "disp_impact_gender": 0.6266127854325916,
+    "disp_impact_age": 0.006488699897629735,
+    "min_group_recall_gender": 0.5625,
+    "min_group_recall_age": 0.0,
+    "meets_target_gender": true,
+    "meets_target_age": false
+   },
+   "gates": {
+    "accuracy": true,
+    "recall": true,
+    "fpr": true,
+    "precision": true,
+    "group_fpr": true,
+    "all": true
+   },
+   "fairness_val": {
+    "gender": true,
+    "age": false
+   },
+   "stability": {
+    "method": "cross-fit 5x5 on validation scores",
+    "mean_accuracy": 0.8810176125244619,
+    "mean_recall": 0.54,
+    "meets_gender_rate": 0.4,
+    "meets_age_rate": 0.0,
+    "gender_gap_mean": 0.04930555555555558,
+    "age_gap_mean": 0.8400000000000001,
+    "std": {
+     "recall": 0.031622776601683784,
+     "precision": 0.003260915439151818,
+     "fpr": 0.005847025612503213,
+     "f2": 0.015619725821452662,
+     "tp": 1.5811388300841898,
+     "fp": 5.683308895353129,
+     "gender_recall_gap": 0.029909521482441723,
+     "age_recall_gap": 0.04183300132670376,
+     "min_group_recall_gender": 0.02795084971874737,
+     "min_group_recall_age": 0.0,
+     "meets_gender": 0.5477225575051662,
+     "meets_age": 0.0,
+     "recall_age_60-74": 0.05229125165837972,
+     "recall_age_75+": 0.04183300132670376,
+     "recall_age_<60": 0.0,
+     "recall_gender_Female": 0.03125,
+     "recall_gender_Male": 0.05555555555555558
+    },
+    "n_repeats": 5
+   },
+   "stable": true,
+   "fair_stable": {
+    "gender": false,
+    "age": false
+   },
+   "lecturer_requirement_met": false,
+   "worst_gap": 0.85
+  },
+  {
+   "id": "oversampling|age",
+   "model": "oversampling",
+   "rule": "age",
+   "policy": {
+    "kind": "age",
+    "attribute": "age_group_alt",
+    "default": 0.48,
+    "thresholds": {
+     "60-74": 0.67,
+     "75+": 0.76,
+     "<60": 0.19
+    },
+    "status": "meets_target",
+    "fallback_rule": "groups without an entry (e.g. gender 'Other', unreliable or unseen groups) use `default`",
+    "meta": {
+     "reliable_groups": [
+      "60-74",
+      "75+",
+      "<60"
+     ],
+     "unreliable_groups": [],
+     "group_counts": {
+      "60-74": {
+       "n": 172,
+       "pos": 16,
+       "neg": 156
+      },
+      "75+": {
+       "n": 103,
+       "pos": 20,
+       "neg": 83
+      },
+      "<60": {
+       "n": 747,
+       "pos": 14,
+       "neg": 733
+      }
+     },
+     "n_candidates": 970299,
+     "n_pass_gates": 21015,
+     "n_meet_target": 83,
+     "n_meet_target_ignoring_gates": 1174,
+     "status": "meets_target",
+     "selected": {
+      "recall": 0.52,
+      "fpr": 0.19547325102880658,
+      "precision": 0.12037037037037036,
+      "f2": 0.3125,
+      "tp": 26.0,
+      "fp": 190.0,
+      "recall_gap": 0.050000000000000044,
+      "min_group_recall": 0.5
+     }
+    }
+   },
+   "validation": {
+    "tp": 26,
+    "fn": 24,
+    "fp": 190,
+    "tn": 782,
+    "accuracy": 0.7906066536203522,
+    "balanced_accuracy": 0.6622633744855967,
+    "precision": 0.12037037037037036,
+    "recall": 0.52,
+    "f1": 0.19548872180451127,
+    "f2": 0.31250000000000006,
+    "fpr": 0.19547325102880664,
+    "fnr": 0.48,
+    "roc_auc": 0.8207407407407407,
+    "pr_auc": 0.21513232893604126,
+    "gender_recall_gap": 0.22916666666666663,
+    "age_recall_gap": 0.050000000000000044,
+    "age4_recall_gap": 0.08333333333333337,
+    "eq_odds_gender": 0.22916666666666663,
+    "eq_odds_age": 0.16095149830089595,
+    "dp_diff_gender": 0.04653327856989184,
+    "dp_diff_age": 0.17701512756829985,
+    "disp_impact_gender": 0.8044707429322814,
+    "disp_impact_age": 0.4790697674418605,
+    "min_group_recall_gender": 0.4375,
+    "min_group_recall_age": 0.5,
+    "meets_target_gender": false,
+    "meets_target_age": false
+   },
+   "gates": {
+    "accuracy": false,
+    "recall": true,
+    "fpr": true,
+    "precision": true,
+    "group_fpr": true,
+    "all": false
+   },
+   "fairness_val": {
+    "gender": false,
+    "age": false
+   },
+   "stability": null,
+   "worst_gap": 0.22916666666666663,
+   "stable": false,
+   "lecturer_requirement_met": false,
+   "fair_stable": {
+    "gender": false,
+    "age": false
+   }
+  },
+  {
+   "id": "smotenc|thr0.5",
+   "model": "smotenc",
+   "rule": "thr0.5",
+   "policy": null,
+   "validation": {
+    "tp": 30,
+    "fn": 20,
+    "fp": 142,
+    "tn": 830,
+    "accuracy": 0.8414872798434442,
+    "balanced_accuracy": 0.7269547325102881,
+    "precision": 0.1744186046511628,
+    "recall": 0.6,
+    "f1": 0.2702702702702703,
+    "f2": 0.4032258064516129,
+    "fpr": 0.14609053497942381,
+    "fnr": 0.4,
+    "roc_auc": 0.8057201646090535,
+    "pr_auc": 0.16694973972918778,
+    "gender_recall_gap": 0.01736111111111116,
+    "age_recall_gap": 0.8285714285714286,
+    "age4_recall_gap": 0.8166666666666667,
+    "eq_odds_gender": 0.01736111111111116,
+    "eq_odds_age": 0.871332533407847,
+    "dp_diff_gender": 0.006180445539713281,
+    "dp_diff_age": 0.8741243290313357,
+    "disp_impact_gender": 0.9638443935926773,
+    "disp_impact_age": 0.010606528678817836,
+    "min_group_recall_gender": 0.59375,
+    "min_group_recall_age": 0.07142857142857142,
+    "meets_target_gender": true,
+    "meets_target_age": false
+   },
+   "gates": {
+    "accuracy": false,
+    "recall": true,
+    "fpr": true,
+    "precision": true,
+    "group_fpr": true,
+    "all": false
+   },
+   "fairness_val": {
+    "gender": true,
+    "age": false
+   },
+   "stability": null,
+   "worst_gap": 0.8285714285714286,
+   "stable": false,
+   "lecturer_requirement_met": false,
+   "fair_stable": {
+    "gender": false,
+    "age": false
+   }
+  },
+  {
+   "id": "smotenc|global_f2",
+   "model": "smotenc",
+   "rule": "global_f2",
+   "policy": {
+    "kind": "global",
+    "attribute": null,
+    "default": 0.47,
+    "thresholds": {},
+    "status": "global_f2",
+    "fallback_rule": "groups without an entry (e.g. gender 'Other', unreliable or unseen groups) use `default`",
+    "meta": {
+     "rule": "max F2 on validation (D-28)"
+    }
+   },
+   "validation": {
+    "tp": 32,
+    "fn": 18,
+    "fp": 156,
+    "tn": 816,
+    "accuracy": 0.8297455968688845,
+    "balanced_accuracy": 0.739753086419753,
+    "precision": 0.1702127659574468,
+    "recall": 0.64,
+    "f1": 0.2689075630252101,
+    "f2": 0.4123711340206186,
+    "fpr": 0.16049382716049387,
+    "fnr": 0.36,
+    "roc_auc": 0.8057201646090535,
+    "pr_auc": 0.16694973972918778,
+    "gender_recall_gap": 0.04166666666666663,
+    "age_recall_gap": 0.8785714285714286,
+    "age4_recall_gap": 0.8666666666666666,
+    "eq_odds_gender": 0.04166666666666663,
+    "eq_odds_age": 0.8913361495093608,
+    "dp_diff_gender": 0.017539947974730602,
+    "dp_diff_age": 0.8992344783665407,
+    "disp_impact_gender": 0.9083850931677018,
+    "disp_impact_age": 0.014668603491982112,
+    "min_group_recall_gender": 0.625,
+    "min_group_recall_age": 0.07142857142857142,
+    "meets_target_gender": true,
+    "meets_target_age": false
+   },
+   "gates": {
+    "accuracy": false,
+    "recall": true,
+    "fpr": true,
+    "precision": true,
+    "group_fpr": true,
+    "all": false
+   },
+   "fairness_val": {
+    "gender": true,
+    "age": false
+   },
+   "stability": null,
+   "worst_gap": 0.8785714285714286,
+   "stable": false,
+   "lecturer_requirement_met": false,
+   "fair_stable": {
+    "gender": false,
+    "age": false
+   }
+  },
+  {
+   "id": "smotenc|gender",
+   "model": "smotenc",
+   "rule": "gender",
+   "policy": {
+    "kind": "gender",
+    "attribute": "gender",
+    "default": 0.47,
+    "thresholds": {
+     "Female": 0.54,
+     "Male": 0.57
+    },
+    "status": "meets_target",
+    "fallback_rule": "groups without an entry (e.g. gender 'Other', unreliable or unseen groups) use `default`",
+    "meta": {
+     "reliable_groups": [
+      "Female",
+      "Male"
+     ],
+     "unreliable_groups": [],
+     "group_counts": {
+      "Female": {
+       "n": 585,
+       "pos": 32,
+       "neg": 553
+      },
+      "Male": {
+       "n": 437,
+       "pos": 18,
+       "neg": 419
+      }
+     },
+     "n_candidates": 9801,
+     "n_pass_gates": 2815,
+     "n_meet_target": 404,
+     "n_meet_target_ignoring_gates": 651,
+     "status": "meets_target",
+     "selected": {
+      "recall": 0.52,
+      "fpr": 0.11316872427983539,
+      "precision": 0.19117647058823528,
+      "f2": 0.3869047619047619,
+      "tp": 26.0,
+      "fp": 110.0,
+      "recall_gap": 0.03125,
+      "min_group_recall": 0.5
+     }
+    }
+   },
+   "validation": {
+    "tp": 26,
+    "fn": 24,
+    "fp": 110,
+    "tn": 862,
+    "accuracy": 0.8688845401174168,
+    "balanced_accuracy": 0.7034156378600823,
+    "precision": 0.19117647058823528,
+    "recall": 0.52,
+    "f1": 0.27956989247311825,
+    "f2": 0.3869047619047619,
+    "fpr": 0.11316872427983538,
+    "fnr": 0.48,
+    "roc_auc": 0.8057201646090535,
+    "pr_auc": 0.16694973972918778,
+    "gender_recall_gap": 0.03125,
+    "age_recall_gap": 0.9,
+    "age4_recall_gap": 0.9,
+    "eq_odds_gender": 0.03125,
+    "eq_odds_age": 0.9,
+    "dp_diff_gender": 0.02059887734944943,
+    "dp_diff_age": 0.7837303908189391,
+    "disp_impact_gender": 0.8548151415731576,
+    "disp_impact_age": 0.0034045647611020214,
+    "min_group_recall_gender": 0.5,
+    "min_group_recall_age": 0.0,
+    "meets_target_gender": true,
+    "meets_target_age": false
+   },
+   "gates": {
+    "accuracy": true,
+    "recall": true,
+    "fpr": true,
+    "precision": true,
+    "group_fpr": true,
+    "all": true
+   },
+   "fairness_val": {
+    "gender": true,
+    "age": false
+   },
+   "stability": {
+    "method": "cross-fit 5x5 on validation scores",
+    "mean_accuracy": 0.865362035225049,
+    "mean_recall": 0.512,
+    "meets_gender_rate": 0.6,
+    "meets_age_rate": 0.0,
+    "gender_gap_mean": 0.028472222222222232,
+    "age_gap_mean": 0.8800000000000001,
+    "std": {
+     "recall": 0.030331501776206228,
+     "precision": 0.004478977448042914,
+     "fpr": 0.0040764635300738344,
+     "f2": 0.01669518532004861,
+     "tp": 1.51657508881031,
+     "fp": 3.96232255123179,
+     "gender_recall_gap": 0.00380362887156364,
+     "age_recall_gap": 0.02738612787525833,
+     "min_group_recall_gender": 0.03125,
+     "min_group_recall_age": 0.0,
+     "meets_gender": 0.5477225575051662,
+     "meets_age": 0.0,
+     "recall_age_60-74": 0.0625,
+     "recall_age_75+": 0.02738612787525833,
+     "recall_age_<60": 0.0,
+     "recall_gender_Female": 0.03423265984407289,
+     "recall_gender_Male": 0.030429030972509243
+    },
+    "n_repeats": 5
+   },
+   "stable": true,
+   "fair_stable": {
+    "gender": true,
+    "age": false
+   },
+   "lecturer_requirement_met": true,
+   "worst_gap": 0.9
+  },
+  {
+   "id": "smotenc|age",
+   "model": "smotenc",
+   "rule": "age",
+   "policy": {
+    "kind": "age",
+    "attribute": "age_group_alt",
+    "default": 0.47,
+    "thresholds": {
+     "60-74": 0.53,
+     "75+": 0.66,
+     "<60": 0.19
+    },
+    "status": "compromise",
+    "fallback_rule": "groups without an entry (e.g. gender 'Other', unreliable or unseen groups) use `default`",
+    "meta": {
+     "reliable_groups": [
+      "60-74",
+      "75+",
+      "<60"
+     ],
+     "unreliable_groups": [],
+     "group_counts": {
+      "60-74": {
+       "n": 172,
+       "pos": 16,
+       "neg": 156
+      },
+      "75+": {
+       "n": 103,
+       "pos": 20,
+       "neg": 83
+      },
+      "<60": {
+       "n": 747,
+       "pos": 14,
+       "neg": 733
+      }
+     },
+     "n_candidates": 970299,
+     "n_pass_gates": 303,
+     "n_meet_target": 0,
+     "n_meet_target_ignoring_gates": 486,
+     "status": "compromise",
+     "selected": {
+      "recall": 0.52,
+      "fpr": 0.2397119341563786,
+      "precision": 0.10038610038610038,
+      "f2": 0.28322440087145967,
+      "tp": 26.0,
+      "fp": 233.0,
+      "recall_gap": 0.26785714285714285,
+      "min_group_recall": 0.35714285714285715
+     }
+    }
+   },
+   "validation": {
+    "tp": 26,
+    "fn": 24,
+    "fp": 233,
+    "tn": 739,
+    "accuracy": 0.7485322896281801,
+    "balanced_accuracy": 0.6401440329218107,
+    "precision": 0.10038610038610038,
+    "recall": 0.52,
+    "f1": 0.16828478964401294,
+    "f2": 0.2832244008714597,
+    "fpr": 0.2397119341563786,
+    "fnr": 0.48,
+    "roc_auc": 0.8057201646090535,
+    "pr_auc": 0.16694973972918778,
+    "gender_recall_gap": 0.22916666666666663,
+    "age_recall_gap": 0.26785714285714285,
+    "age4_recall_gap": 0.20833333333333331,
+    "eq_odds_gender": 0.22916666666666663,
+    "eq_odds_age": 0.40755107743388286,
+    "dp_diff_gender": 0.026970994934381654,
+    "dp_diff_age": 0.39644662793569097,
+    "disp_impact_gender": 0.8982062449250757,
+    "disp_impact_age": 0.31943328871039717,
+    "min_group_recall_gender": 0.4375,
+    "min_group_recall_age": 0.35714285714285715,
+    "meets_target_gender": false,
+    "meets_target_age": false
+   },
+   "gates": {
+    "accuracy": false,
+    "recall": true,
+    "fpr": true,
+    "precision": true,
+    "group_fpr": true,
+    "all": false
+   },
+   "fairness_val": {
+    "gender": false,
+    "age": false
+   },
+   "stability": null,
+   "worst_gap": 0.26785714285714285,
+   "stable": false,
+   "lecturer_requirement_met": false,
+   "fair_stable": {
+    "gender": false,
+    "age": false
+   }
+  },
+  {
+   "id": "cw_1:2|thr0.5",
+   "model": "cw_1:2",
+   "rule": "thr0.5",
+   "policy": null,
+   "validation": {
+    "tp": 1,
+    "fn": 49,
+    "fp": 10,
+    "tn": 962,
+    "accuracy": 0.9422700587084148,
+    "balanced_accuracy": 0.5048559670781892,
+    "precision": 0.09090909090909091,
+    "recall": 0.02,
+    "f1": 0.03278688524590164,
+    "f2": 0.023696682464454978,
+    "fpr": 0.010288065843621408,
+    "fnr": 0.98,
+    "roc_auc": 0.8190329218106995,
+    "pr_auc": 0.21209261345250516,
+    "gender_recall_gap": 0.03125,
+    "age_recall_gap": 0.05,
+    "age4_recall_gap": 0.05,
+    "eq_odds_gender": 0.03125,
+    "eq_odds_age": 0.08433734939759041,
+    "dp_diff_gender": 0.0011852373408437478,
+    "dp_diff_age": 0.07766990291262135,
+    "disp_impact_gender": 0.8964102564102564,
+    "disp_impact_age": 0.0,
+    "min_group_recall_gender": 0.0,
+    "min_group_recall_age": 0.0,
+    "meets_target_gender": false,
+    "meets_target_age": false
+   },
+   "gates": {
+    "accuracy": true,
+    "recall": false,
+    "fpr": true,
+    "precision": false,
+    "group_fpr": true,
+    "all": false
+   },
+   "fairness_val": {
+    "gender": false,
+    "age": false
+   },
+   "stability": null,
+   "worst_gap": 0.05,
+   "stable": false,
+   "lecturer_requirement_met": false,
+   "fair_stable": {
+    "gender": false,
+    "age": false
+   }
+  },
+  {
+   "id": "cw_1:2|global_f2",
+   "model": "cw_1:2",
+   "rule": "global_f2",
+   "policy": {
+    "kind": "global",
+    "attribute": null,
+    "default": 0.175,
+    "thresholds": {},
+    "status": "global_f2",
+    "fallback_rule": "groups without an entry (e.g. gender 'Other', unreliable or unseen groups) use `default`",
+    "meta": {
+     "rule": "max F2 on validation (D-28)"
+    }
+   },
+   "validation": {
+    "tp": 34,
+    "fn": 16,
+    "fp": 138,
+    "tn": 834,
+    "accuracy": 0.8493150684931506,
+    "balanced_accuracy": 0.7690123456790123,
+    "precision": 0.19767441860465115,
+    "recall": 0.68,
+    "f1": 0.3063063063063063,
+    "f2": 0.456989247311828,
+    "fpr": 0.14197530864197527,
+    "fnr": 0.31999999999999995,
+    "roc_auc": 0.8190329218106995,
+    "pr_auc": 0.21209261345250516,
+    "gender_recall_gap": 0.1527777777777778,
+    "age_recall_gap": 0.8785714285714286,
+    "age4_recall_gap": 0.8666666666666666,
+    "eq_odds_gender": 0.1527777777777778,
+    "eq_odds_age": 0.9422574335541346,
+    "dp_diff_gender": 0.0018150169179917686,
+    "dp_diff_age": 0.9407468059942034,
+    "disp_impact_gender": 0.9892815892815892,
+    "disp_impact_age": 0.011255907985684233,
+    "min_group_recall_gender": 0.625,
+    "min_group_recall_age": 0.07142857142857142,
+    "meets_target_gender": false,
+    "meets_target_age": false
+   },
+   "gates": {
+    "accuracy": false,
+    "recall": true,
+    "fpr": true,
+    "precision": true,
+    "group_fpr": true,
+    "all": false
+   },
+   "fairness_val": {
+    "gender": false,
+    "age": false
+   },
+   "stability": null,
+   "worst_gap": 0.8785714285714286,
+   "stable": false,
+   "lecturer_requirement_met": false,
+   "fair_stable": {
+    "gender": false,
+    "age": false
+   }
+  },
+  {
+   "id": "cw_1:2|gender",
+   "model": "cw_1:2",
+   "rule": "gender",
+   "policy": {
+    "kind": "gender",
+    "attribute": "gender",
+    "default": 0.175,
+    "thresholds": {
+     "Female": 0.22,
+     "Male": 0.31
+    },
+    "status": "meets_target",
+    "fallback_rule": "groups without an entry (e.g. gender 'Other', unreliable or unseen groups) use `default`",
+    "meta": {
+     "reliable_groups": [
+      "Female",
+      "Male"
+     ],
+     "unreliable_groups": [],
+     "group_counts": {
+      "Female": {
+       "n": 585,
+       "pos": 32,
+       "neg": 553
+      },
+      "Male": {
+       "n": 437,
+       "pos": 18,
+       "neg": 419
+      }
+     },
+     "n_candidates": 9801,
+     "n_pass_gates": 952,
+     "n_meet_target": 94,
+     "n_meet_target_ignoring_gates": 118,
+     "status": "meets_target",
+     "selected": {
+      "recall": 0.5,
+      "fpr": 0.0874485596707819,
+      "precision": 0.22727272727272727,
+      "f2": 0.4032258064516129,
+      "tp": 25.0,
+      "fp": 85.0,
+      "recall_gap": 0.0,
+      "min_group_recall": 0.5
+     }
+    }
+   },
+   "validation": {
+    "tp": 25,
+    "fn": 25,
+    "fp": 85,
+    "tn": 887,
+    "accuracy": 0.8923679060665362,
+    "balanced_accuracy": 0.706275720164609,
+    "precision": 0.22727272727272727,
+    "recall": 0.5,
+    "f1": 0.3125,
+    "f2": 0.4032258064516128,
+    "fpr": 0.08744855967078191,
+    "fnr": 0.5,
+    "roc_auc": 0.8190329218106995,
+    "pr_auc": 0.21209261345250516,
+    "gender_recall_gap": 0.0,
+    "age_recall_gap": 0.85,
+    "age4_recall_gap": 0.85,
+    "eq_odds_gender": 0.02785845917473362,
+    "eq_odds_age": 0.85,
+    "dp_diff_gender": 0.03212267010894013,
+    "dp_diff_age": 0.7281553398058253,
+    "disp_impact_gender": 0.735327295581268,
+    "disp_impact_age": 0.0,
+    "min_group_recall_gender": 0.5,
+    "min_group_recall_age": 0.0,
+    "meets_target_gender": true,
+    "meets_target_age": false
+   },
+   "gates": {
+    "accuracy": true,
+    "recall": true,
+    "fpr": true,
+    "precision": true,
+    "group_fpr": true,
+    "all": true
+   },
+   "fairness_val": {
+    "gender": true,
+    "age": false
+   },
+   "stability": {
+    "method": "cross-fit 5x5 on validation scores",
+    "mean_accuracy": 0.8823874755381604,
+    "mean_recall": 0.508,
+    "meets_gender_rate": 0.6,
+    "meets_age_rate": 0.0,
+    "gender_gap_mean": 0.029861111111111116,
+    "age_gap_mean": 0.85,
+    "std": {
+     "recall": 0.0268328157299975,
+     "precision": 0.0037876250615680855,
+     "fpr": 0.0036807703333329796,
+     "f2": 0.015274527310116408,
+     "tp": 1.3416407864998738,
+     "fp": 3.5777087639996634,
+     "gender_recall_gap": 0.003105649968749697,
+     "age_recall_gap": 0.0,
+     "min_group_recall_gender": 0.02614562582918986,
+     "min_group_recall_age": 0.0,
+     "meets_gender": 0.5477225575051662,
+     "meets_age": 0.0,
+     "recall_age_60-74": 0.08385254915624211,
+     "recall_age_75+": 0.0,
+     "recall_age_<60": 0.0,
+     "recall_gender_Female": 0.03423265984407288,
+     "recall_gender_Male": 0.024845199749997673
+    },
+    "n_repeats": 5
+   },
+   "stable": true,
+   "fair_stable": {
+    "gender": true,
+    "age": false
+   },
+   "lecturer_requirement_met": true,
+   "worst_gap": 0.85
+  },
+  {
+   "id": "cw_1:2|age",
+   "model": "cw_1:2",
+   "rule": "age",
+   "policy": {
+    "kind": "age",
+    "attribute": "age_group_alt",
+    "default": 0.175,
+    "thresholds": {
+     "60-74": 0.24,
+     "75+": 0.32,
+     "<60": 0.04
+    },
+    "status": "compromise",
+    "fallback_rule": "groups without an entry (e.g. gender 'Other', unreliable or unseen groups) use `default`",
+    "meta": {
+     "reliable_groups": [
+      "60-74",
+      "75+",
+      "<60"
+     ],
+     "unreliable_groups": [],
+     "group_counts": {
+      "60-74": {
+       "n": 172,
+       "pos": 16,
+       "neg": 156
+      },
+      "75+": {
+       "n": 103,
+       "pos": 20,
+       "neg": 83
+      },
+      "<60": {
+       "n": 747,
+       "pos": 14,
+       "neg": 733
+      }
+     },
+     "n_candidates": 970299,
+     "n_pass_gates": 10131,
+     "n_meet_target": 0,
+     "n_meet_target_ignoring_gates": 51,
+     "status": "compromise",
+     "selected": {
+      "recall": 0.6,
+      "fpr": 0.2674897119341564,
+      "precision": 0.10344827586206896,
+      "f2": 0.30612244897959184,
+      "tp": 30.0,
+      "fp": 260.0,
+      "recall_gap": 0.0535714285714286,
+      "min_group_recall": 0.5714285714285714
+     }
+    }
+   },
+   "validation": {
+    "tp": 30,
+    "fn": 20,
+    "fp": 260,
+    "tn": 712,
+    "accuracy": 0.726027397260274,
+    "balanced_accuracy": 0.6662551440329219,
+    "precision": 0.10344827586206896,
+    "recall": 0.6,
+    "f1": 0.17647058823529413,
+    "f2": 0.30612244897959184,
+    "fpr": 0.2674897119341564,
+    "fnr": 0.4,
+    "roc_auc": 0.8190329218106995,
+    "pr_auc": 0.21209261345250516,
+    "gender_recall_gap": 0.2777777777777778,
+    "age_recall_gap": 0.0535714285714286,
+    "age4_recall_gap": 0.06666666666666665,
+    "eq_odds_gender": 0.2777777777777778,
+    "eq_odds_age": 0.26475131294408394,
+    "dp_diff_gender": 0.07195133877056076,
+    "dp_diff_age": 0.25095958455633327,
+    "disp_impact_gender": 0.7785722884314433,
+    "disp_impact_age": 0.4931600547195622,
+    "min_group_recall_gender": 0.5,
+    "min_group_recall_age": 0.5714285714285714,
+    "meets_target_gender": false,
+    "meets_target_age": false
+   },
+   "gates": {
+    "accuracy": false,
+    "recall": true,
+    "fpr": true,
+    "precision": true,
+    "group_fpr": true,
+    "all": false
+   },
+   "fairness_val": {
+    "gender": false,
+    "age": false
+   },
+   "stability": null,
+   "worst_gap": 0.2777777777777778,
+   "stable": false,
+   "lecturer_requirement_met": false,
+   "fair_stable": {
+    "gender": false,
+    "age": false
+   }
+  },
+  {
+   "id": "cw_1:5|thr0.5",
+   "model": "cw_1:5",
+   "rule": "thr0.5",
+   "policy": null,
+   "validation": {
+    "tp": 20,
+    "fn": 30,
+    "fp": 63,
+    "tn": 909,
+    "accuracy": 0.9090019569471625,
+    "balanced_accuracy": 0.6675925925925926,
+    "precision": 0.24096385542168675,
+    "recall": 0.4,
+    "f1": 0.3007518796992481,
+    "f2": 0.35335689045936397,
+    "fpr": 0.06481481481481477,
+    "fnr": 0.6,
+    "roc_auc": 0.8192592592592592,
+    "pr_auc": 0.21326049018072768,
+    "gender_recall_gap": 0.24305555555555558,
+    "age_recall_gap": 0.7,
+    "age4_recall_gap": 0.7,
+    "eq_odds_gender": 0.24305555555555558,
+    "eq_odds_age": 0.7,
+    "dp_diff_gender": 0.04201529464687359,
+    "dp_diff_age": 0.5631067961165048,
+    "disp_impact_gender": 0.6008547008547008,
+    "disp_impact_age": 0.0,
+    "min_group_recall_gender": 0.3125,
+    "min_group_recall_age": 0.0,
+    "meets_target_gender": false,
+    "meets_target_age": false
+   },
+   "gates": {
+    "accuracy": true,
+    "recall": false,
+    "fpr": true,
+    "precision": true,
+    "group_fpr": true,
+    "all": false
+   },
+   "fairness_val": {
+    "gender": false,
+    "age": false
+   },
+   "stability": null,
+   "worst_gap": 0.7,
+   "stable": false,
+   "lecturer_requirement_met": false,
+   "fair_stable": {
+    "gender": false,
+    "age": false
+   }
+  },
+  {
+   "id": "cw_1:5|global_f2",
+   "model": "cw_1:5",
+   "rule": "global_f2",
+   "policy": {
+    "kind": "global",
+    "attribute": null,
+    "default": 0.325,
+    "thresholds": {},
+    "status": "global_f2",
+    "fallback_rule": "groups without an entry (e.g. gender 'Other', unreliable or unseen groups) use `default`",
+    "meta": {
+     "rule": "max F2 on validation (D-28)"
+    }
+   },
+   "validation": {
+    "tp": 35,
+    "fn": 15,
+    "fp": 151,
+    "tn": 821,
+    "accuracy": 0.837573385518591,
+    "balanced_accuracy": 0.7723251028806584,
+    "precision": 0.1881720430107527,
+    "recall": 0.7,
+    "f1": 0.2966101694915254,
+    "f2": 0.4533678756476684,
+    "fpr": 0.15534979423868311,
+    "fnr": 0.30000000000000004,
+    "roc_auc": 0.8192592592592592,
+    "pr_auc": 0.21326049018072768,
+    "gender_recall_gap": 0.12152777777777779,
+    "age_recall_gap": 0.9285714285714286,
+    "age4_recall_gap": 0.9166666666666666,
+    "eq_odds_gender": 0.12152777777777779,
+    "eq_odds_age": 0.9381646641134798,
+    "dp_diff_gender": 0.009865242817187897,
+    "dp_diff_age": 0.946439479601253,
+    "disp_impact_gender": 0.9474254742547426,
+    "disp_impact_age": 0.015320541424959094,
+    "min_group_recall_gender": 0.65625,
+    "min_group_recall_age": 0.07142857142857142,
+    "meets_target_gender": false,
+    "meets_target_age": false
+   },
+   "gates": {
+    "accuracy": false,
+    "recall": true,
+    "fpr": true,
+    "precision": true,
+    "group_fpr": true,
+    "all": false
+   },
+   "fairness_val": {
+    "gender": false,
+    "age": false
+   },
+   "stability": null,
+   "worst_gap": 0.9285714285714286,
+   "stable": false,
+   "lecturer_requirement_met": false,
+   "fair_stable": {
+    "gender": false,
+    "age": false
+   }
+  },
+  {
+   "id": "cw_1:5|gender",
+   "model": "cw_1:5",
+   "rule": "gender",
+   "policy": {
+    "kind": "gender",
+    "attribute": "gender",
+    "default": 0.325,
+    "thresholds": {
+     "Female": 0.43,
+     "Male": 0.54
+    },
+    "status": "meets_target",
+    "fallback_rule": "groups without an entry (e.g. gender 'Other', unreliable or unseen groups) use `default`",
+    "meta": {
+     "reliable_groups": [
+      "Female",
+      "Male"
+     ],
+     "unreliable_groups": [],
+     "group_counts": {
+      "Female": {
+       "n": 585,
+       "pos": 32,
+       "neg": 553
+      },
+      "Male": {
+       "n": 437,
+       "pos": 18,
+       "neg": 419
+      }
+     },
+     "n_candidates": 9801,
+     "n_pass_gates": 2248,
+     "n_meet_target": 253,
+     "n_meet_target_ignoring_gates": 344,
+     "status": "meets_target",
+     "selected": {
+      "recall": 0.5,
+      "fpr": 0.07921810699588477,
+      "precision": 0.24509803921568626,
+      "f2": 0.4139072847682119,
+      "tp": 25.0,
+      "fp": 77.0,
+      "recall_gap": 0.0,
+      "min_group_recall": 0.5
+     }
+    }
+   },
+   "validation": {
+    "tp": 25,
+    "fn": 25,
+    "fp": 77,
+    "tn": 895,
+    "accuracy": 0.9001956947162426,
+    "balanced_accuracy": 0.7103909465020577,
+    "precision": 0.24509803921568626,
+    "recall": 0.5,
+    "f1": 0.32894736842105265,
+    "f2": 0.41390728476821187,
+    "fpr": 0.07921810699588472,
+    "fnr": 0.5,
+    "roc_auc": 0.8192592592592592,
+    "pr_auc": 0.21326049018072768,
+    "gender_recall_gap": 0.0,
+    "age_recall_gap": 0.85,
+    "age4_recall_gap": 0.85,
+    "eq_odds_gender": 0.02178181928038425,
+    "eq_odds_age": 0.85,
+    "dp_diff_gender": 0.026442918891431466,
+    "dp_diff_age": 0.6796116504854369,
+    "disp_impact_gender": 0.7620137299771168,
+    "disp_impact_age": 0.0,
+    "min_group_recall_gender": 0.5,
+    "min_group_recall_age": 0.0,
+    "meets_target_gender": true,
+    "meets_target_age": false
+   },
+   "gates": {
+    "accuracy": true,
+    "recall": true,
+    "fpr": true,
+    "precision": true,
+    "group_fpr": true,
+    "all": true
+   },
+   "fairness_val": {
+    "gender": true,
+    "age": false
+   },
+   "stability": {
+    "method": "cross-fit 5x5 on validation scores",
+    "mean_accuracy": 0.8816046966731899,
+    "mean_recall": 0.532,
+    "meets_gender_rate": 0.6,
+    "meets_age_rate": 0.0,
+    "gender_gap_mean": 0.04236111111111111,
+    "age_gap_mean": 0.8799999999999999,
+    "std": {
+     "recall": 0.02280350850198278,
+     "precision": 0.00764789006543103,
+     "fpr": 0.006691198576752715,
+     "f2": 0.011386547970081965,
+     "tp": 1.1401754250991378,
+     "fp": 6.5038450166036395,
+     "gender_recall_gap": 0.03636728047993378,
+     "age_recall_gap": 0.02738612787525833,
+     "min_group_recall_gender": 0.013975424859373685,
+     "min_group_recall_age": 0.0,
+     "meets_gender": 0.5477225575051662,
+     "meets_age": 0.0,
+     "recall_age_60-74": 0.0625,
+     "recall_age_75+": 0.02738612787525833,
+     "recall_age_<60": 0.0,
+     "recall_gender_Female": 0.03563048203434806,
+     "recall_gender_Male": 0.024845199749997673
+    },
+    "n_repeats": 5
+   },
+   "stable": true,
+   "fair_stable": {
+    "gender": true,
+    "age": false
+   },
+   "lecturer_requirement_met": true,
+   "worst_gap": 0.85
+  },
+  {
+   "id": "cw_1:5|age",
+   "model": "cw_1:5",
+   "rule": "age",
+   "policy": {
+    "kind": "age",
+    "attribute": "age_group_alt",
+    "default": 0.325,
+    "thresholds": {
+     "60-74": 0.49,
+     "75+": 0.61,
+     "<60": 0.1
+    },
+    "status": "meets_target",
+    "fallback_rule": "groups without an entry (e.g. gender 'Other', unreliable or unseen groups) use `default`",
+    "meta": {
+     "reliable_groups": [
+      "60-74",
+      "75+",
+      "<60"
+     ],
+     "unreliable_groups": [],
+     "group_counts": {
+      "60-74": {
+       "n": 172,
+       "pos": 16,
+       "neg": 156
+      },
+      "75+": {
+       "n": 103,
+       "pos": 20,
+       "neg": 83
+      },
+      "<60": {
+       "n": 747,
+       "pos": 14,
+       "neg": 733
+      }
+     },
+     "n_candidates": 970299,
+     "n_pass_gates": 22016,
+     "n_meet_target": 24,
+     "n_meet_target_ignoring_gates": 502,
+     "status": "meets_target",
+     "selected": {
+      "recall": 0.52,
+      "fpr": 0.2139917695473251,
+      "precision": 0.1111111111111111,
+      "f2": 0.2995391705069124,
+      "tp": 26.0,
+      "fp": 208.0,
+      "recall_gap": 0.050000000000000044,
+      "min_group_recall": 0.5
+     }
+    }
+   },
+   "validation": {
+    "tp": 26,
+    "fn": 24,
+    "fp": 208,
+    "tn": 764,
+    "accuracy": 0.7729941291585127,
+    "balanced_accuracy": 0.6530041152263375,
+    "precision": 0.1111111111111111,
+    "recall": 0.52,
+    "f1": 0.18309859154929578,
+    "f2": 0.2995391705069125,
+    "fpr": 0.21399176954732513,
+    "fnr": 0.48,
+    "roc_auc": 0.8192592592592592,
+    "pr_auc": 0.21326049018072768,
+    "gender_recall_gap": 0.22916666666666663,
+    "age_recall_gap": 0.050000000000000044,
+    "age4_recall_gap": 0.08333333333333337,
+    "eq_odds_gender": 0.22916666666666663,
+    "eq_odds_age": 0.10634847080630216,
+    "dp_diff_gender": 0.05174362886033368,
+    "dp_diff_age": 0.13236622262361705,
+    "disp_impact_gender": 0.7998941078587096,
+    "disp_impact_age": 0.5602025506376594,
+    "min_group_recall_gender": 0.4375,
+    "min_group_recall_age": 0.5,
+    "meets_target_gender": false,
+    "meets_target_age": false
+   },
+   "gates": {
+    "accuracy": false,
+    "recall": true,
+    "fpr": true,
+    "precision": true,
+    "group_fpr": true,
+    "all": false
+   },
+   "fairness_val": {
+    "gender": false,
+    "age": false
+   },
+   "stability": null,
+   "worst_gap": 0.22916666666666663,
+   "stable": false,
+   "lecturer_requirement_met": false,
+   "fair_stable": {
+    "gender": false,
+    "age": false
+   }
+  },
+  {
+   "id": "cw_1:10|thr0.5",
+   "model": "cw_1:10",
+   "rule": "thr0.5",
+   "policy": null,
+   "validation": {
+    "tp": 34,
+    "fn": 16,
+    "fp": 151,
+    "tn": 821,
+    "accuracy": 0.8365949119373777,
+    "balanced_accuracy": 0.7623251028806585,
+    "precision": 0.1837837837837838,
+    "recall": 0.68,
+    "f1": 0.28936170212765955,
+    "f2": 0.44155844155844154,
+    "fpr": 0.15534979423868311,
+    "fnr": 0.31999999999999995,
+    "roc_auc": 0.8197325102880659,
+    "pr_auc": 0.21657790785560022,
+    "gender_recall_gap": 0.1527777777777778,
+    "age_recall_gap": 0.8785714285714286,
+    "age4_recall_gap": 0.8666666666666666,
+    "eq_odds_gender": 0.1527777777777778,
+    "eq_odds_age": 0.923387958381959,
+    "dp_diff_gender": 0.007576913297737103,
+    "dp_diff_age": 0.9243446277017455,
+    "disp_impact_gender": 0.9591220850480109,
+    "disp_impact_age": 0.01847941594556922,
+    "min_group_recall_gender": 0.625,
+    "min_group_recall_age": 0.07142857142857142,
+    "meets_target_gender": false,
+    "meets_target_age": false
+   },
+   "gates": {
+    "accuracy": false,
+    "recall": true,
+    "fpr": true,
+    "precision": true,
+    "group_fpr": true,
+    "all": false
+   },
+   "fairness_val": {
+    "gender": false,
+    "age": false
+   },
+   "stability": null,
+   "worst_gap": 0.8785714285714286,
+   "stable": false,
+   "lecturer_requirement_met": false,
+   "fair_stable": {
+    "gender": false,
+    "age": false
+   }
+  },
+  {
+   "id": "cw_1:10|global_f2",
+   "model": "cw_1:10",
+   "rule": "global_f2",
+   "policy": {
+    "kind": "global",
+    "attribute": null,
+    "default": 0.495,
+    "thresholds": {},
+    "status": "global_f2",
+    "fallback_rule": "groups without an entry (e.g. gender 'Other', unreliable or unseen groups) use `default`",
+    "meta": {
+     "rule": "max F2 on validation (D-28)"
+    }
+   },
+   "validation": {
+    "tp": 35,
+    "fn": 15,
+    "fp": 154,
+    "tn": 818,
+    "accuracy": 0.8346379647749511,
+    "balanced_accuracy": 0.7707818930041153,
+    "precision": 0.18518518518518517,
+    "recall": 0.7,
+    "f1": 0.2928870292887029,
+    "f2": 0.44987146529562977,
+    "fpr": 0.15843621399176955,
+    "fnr": 0.30000000000000004,
+    "roc_auc": 0.8197325102880659,
+    "pr_auc": 0.21657790785560022,
+    "gender_recall_gap": 0.12152777777777779,
+    "age_recall_gap": 0.9285714285714286,
+    "age4_recall_gap": 0.9166666666666666,
+    "eq_odds_gender": 0.12152777777777779,
+    "eq_odds_age": 0.9340718946728249,
+    "dp_diff_gender": 0.004737037688982787,
+    "dp_diff_age": 0.9424234153442248,
+    "disp_impact_gender": 0.97475505524286,
+    "disp_impact_age": 0.019498870904493395,
+    "min_group_recall_gender": 0.65625,
+    "min_group_recall_age": 0.07142857142857142,
+    "meets_target_gender": false,
+    "meets_target_age": false
+   },
+   "gates": {
+    "accuracy": false,
+    "recall": true,
+    "fpr": true,
+    "precision": true,
+    "group_fpr": true,
+    "all": false
+   },
+   "fairness_val": {
+    "gender": false,
+    "age": false
+   },
+   "stability": null,
+   "worst_gap": 0.9285714285714286,
+   "stable": false,
+   "lecturer_requirement_met": false,
+   "fair_stable": {
+    "gender": false,
+    "age": false
+   }
+  },
+  {
+   "id": "cw_1:10|gender",
+   "model": "cw_1:10",
+   "rule": "gender",
+   "policy": {
+    "kind": "gender",
+    "attribute": "gender",
+    "default": 0.495,
+    "thresholds": {
+     "Female": 0.52,
+     "Male": 0.7
+    },
+    "status": "meets_target",
+    "fallback_rule": "groups without an entry (e.g. gender 'Other', unreliable or unseen groups) use `default`",
+    "meta": {
+     "reliable_groups": [
+      "Female",
+      "Male"
+     ],
+     "unreliable_groups": [],
+     "group_counts": {
+      "Female": {
+       "n": 585,
+       "pos": 32,
+       "neg": 553
+      },
+      "Male": {
+       "n": 437,
+       "pos": 18,
+       "neg": 419
+      }
+     },
+     "n_candidates": 9801,
+     "n_pass_gates": 3169,
+     "n_meet_target": 395,
+     "n_meet_target_ignoring_gates": 696,
+     "status": "meets_target",
+     "selected": {
+      "recall": 0.54,
+      "fpr": 0.10905349794238683,
+      "precision": 0.20300751879699247,
+      "f2": 0.40540540540540543,
+      "tp": 27.0,
+      "fp": 106.0,
+      "recall_gap": 0.02430555555555558,
+      "min_group_recall": 0.53125
+     }
+    }
+   },
+   "validation": {
+    "tp": 27,
+    "fn": 23,
+    "fp": 106,
+    "tn": 866,
+    "accuracy": 0.8737769080234834,
+    "balanced_accuracy": 0.7154732510288067,
+    "precision": 0.20300751879699247,
+    "recall": 0.54,
+    "f1": 0.29508196721311475,
+    "f2": 0.4054054054054054,
+    "fpr": 0.10905349794238683,
+    "fnr": 0.45999999999999996,
+    "roc_auc": 0.8197325102880659,
+    "pr_auc": 0.21657790785560022,
+    "gender_recall_gap": 0.02430555555555558,
+    "age_recall_gap": 0.85,
+    "age4_recall_gap": 0.85,
+    "eq_odds_gender": 0.07422304893680376,
+    "eq_odds_age": 0.85,
+    "dp_diff_gender": 0.07543664065403197,
+    "dp_diff_age": 0.8088405401541441,
+    "disp_impact_gender": 0.5354691075514874,
+    "disp_impact_age": 0.008207432906228088,
+    "min_group_recall_gender": 0.53125,
+    "min_group_recall_age": 0.0,
+    "meets_target_gender": true,
+    "meets_target_age": false
+   },
+   "gates": {
+    "accuracy": true,
+    "recall": true,
+    "fpr": true,
+    "precision": true,
+    "group_fpr": true,
+    "all": true
+   },
+   "fairness_val": {
+    "gender": true,
+    "age": false
+   },
+   "stability": {
+    "method": "cross-fit 5x5 on validation scores",
+    "mean_accuracy": 0.8814090019569472,
+    "mean_recall": 0.52,
+    "meets_gender_rate": 0.4,
+    "meets_age_rate": 0.0,
+    "gender_gap_mean": 0.04097222222222223,
+    "age_gap_mean": 0.86,
+    "std": {
+     "recall": 0.014142135623730963,
+     "precision": 0.013452960339112594,
+     "fpr": 0.006762006882779842,
+     "f2": 0.014483731630370287,
+     "tp": 0.7071067811865476,
+     "fp": 6.572670690061993,
+     "gender_recall_gap": 0.025797466140287103,
+     "age_recall_gap": 0.022360679774997918,
+     "min_group_recall_gender": 0.0,
+     "min_group_recall_age": 0.0,
+     "meets_gender": 0.5477225575051662,
+     "meets_age": 0.0,
+     "recall_age_60-74": 0.02795084971874737,
+     "recall_age_75+": 0.022360679774997918,
+     "recall_age_<60": 0.0,
+     "recall_gender_Female": 0.02795084971874737,
+     "recall_gender_Male": 0.030429030972509243
+    },
+    "n_repeats": 5
+   },
+   "stable": true,
+   "fair_stable": {
+    "gender": false,
+    "age": false
+   },
+   "lecturer_requirement_met": false,
+   "worst_gap": 0.85
+  },
+  {
+   "id": "cw_1:10|age",
+   "model": "cw_1:10",
+   "rule": "age",
+   "policy": {
+    "kind": "age",
+    "attribute": "age_group_alt",
+    "default": 0.495,
+    "thresholds": {
+     "60-74": 0.67,
+     "75+": 0.76,
+     "<60": 0.16
+    },
+    "status": "meets_target",
+    "fallback_rule": "groups without an entry (e.g. gender 'Other', unreliable or unseen groups) use `default`",
+    "meta": {
+     "reliable_groups": [
+      "60-74",
+      "75+",
+      "<60"
+     ],
+     "unreliable_groups": [],
+     "group_counts": {
+      "60-74": {
+       "n": 172,
+       "pos": 16,
+       "neg": 156
+      },
+      "75+": {
+       "n": 103,
+       "pos": 20,
+       "neg": 83
+      },
+      "<60": {
+       "n": 747,
+       "pos": 14,
+       "neg": 733
+      }
+     },
+     "n_candidates": 970299,
+     "n_pass_gates": 21259,
+     "n_meet_target": 21,
+     "n_meet_target_ignoring_gates": 1149,
+     "status": "meets_target",
+     "selected": {
+      "recall": 0.56,
+      "fpr": 0.2345679012345679,
+      "precision": 0.109375,
+      "f2": 0.30701754385964913,
+      "tp": 28.0,
+      "fp": 228.0,
+      "recall_gap": 0.021428571428571352,
+      "min_group_recall": 0.55
+     }
+    }
+   },
+   "validation": {
+    "tp": 28,
+    "fn": 22,
+    "fp": 228,
+    "tn": 744,
+    "accuracy": 0.7553816046966731,
+    "balanced_accuracy": 0.662716049382716,
+    "precision": 0.109375,
+    "recall": 0.56,
+    "f1": 0.1830065359477124,
+    "f2": 0.30701754385964913,
+    "fpr": 0.23456790123456794,
+    "fnr": 0.43999999999999995,
+    "roc_auc": 0.8197325102880659,
+    "pr_auc": 0.21657790785560022,
+    "gender_recall_gap": 0.2534722222222222,
+    "age_recall_gap": 0.021428571428571352,
+    "age4_recall_gap": 0.11666666666666659,
+    "eq_odds_gender": 0.2534722222222222,
+    "eq_odds_age": 0.12691083359569033,
+    "dp_diff_gender": 0.046118641084316125,
+    "dp_diff_age": 0.14207496048769472,
+    "disp_impact_gender": 0.8334392879847425,
+    "disp_impact_age": 0.5426962209302326,
+    "min_group_recall_gender": 0.46875,
+    "min_group_recall_age": 0.55,
+    "meets_target_gender": false,
+    "meets_target_age": true
+   },
+   "gates": {
+    "accuracy": false,
+    "recall": true,
+    "fpr": true,
+    "precision": true,
+    "group_fpr": true,
+    "all": false
+   },
+   "fairness_val": {
+    "gender": false,
+    "age": true
+   },
+   "stability": null,
+   "worst_gap": 0.2534722222222222,
+   "stable": false,
+   "lecturer_requirement_met": false,
+   "fair_stable": {
+    "gender": false,
+    "age": false
+   }
+  },
+  {
+   "id": "cw_1:15|thr0.5",
+   "model": "cw_1:15",
+   "rule": "thr0.5",
+   "policy": null,
+   "validation": {
+    "tp": 35,
+    "fn": 15,
+    "fp": 210,
+    "tn": 762,
+    "accuracy": 0.7798434442270059,
+    "balanced_accuracy": 0.7419753086419754,
+    "precision": 0.14285714285714285,
+    "recall": 0.7,
+    "f1": 0.23728813559322035,
+    "f2": 0.3932584269662921,
+    "fpr": 0.21604938271604934,
+    "fnr": 0.30000000000000004,
+    "roc_auc": 0.819753086419753,
+    "pr_auc": 0.21768825974472353,
+    "gender_recall_gap": 0.12152777777777779,
+    "age_recall_gap": 0.9285714285714286,
+    "age4_recall_gap": 0.9166666666666666,
+    "eq_odds_gender": 0.12152777777777779,
+    "eq_odds_age": 0.9604365620736699,
+    "dp_diff_gender": 0.0030393710027577236,
+    "dp_diff_age": 0.9598393574297188,
+    "disp_impact_gender": 0.9873898437119626,
+    "disp_impact_age": 0.040160642570281124,
+    "min_group_recall_gender": 0.65625,
+    "min_group_recall_age": 0.07142857142857142,
+    "meets_target_gender": false,
+    "meets_target_age": false
+   },
+   "gates": {
+    "accuracy": false,
+    "recall": true,
+    "fpr": true,
+    "precision": true,
+    "group_fpr": true,
+    "all": false
+   },
+   "fairness_val": {
+    "gender": false,
+    "age": false
+   },
+   "stability": null,
+   "worst_gap": 0.9285714285714286,
+   "stable": false,
+   "lecturer_requirement_met": false,
+   "fair_stable": {
+    "gender": false,
+    "age": false
+   }
+  },
+  {
+   "id": "cw_1:15|global_f2",
+   "model": "cw_1:15",
+   "rule": "global_f2",
+   "policy": {
+    "kind": "global",
+    "attribute": null,
+    "default": 0.595,
+    "thresholds": {},
+    "status": "global_f2",
+    "fallback_rule": "groups without an entry (e.g. gender 'Other', unreliable or unseen groups) use `default`",
+    "meta": {
+     "rule": "max F2 on validation (D-28)"
+    }
+   },
+   "validation": {
+    "tp": 35,
+    "fn": 15,
+    "fp": 159,
+    "tn": 813,
+    "accuracy": 0.8297455968688845,
+    "balanced_accuracy": 0.7682098765432099,
+    "precision": 0.18041237113402062,
+    "recall": 0.7,
+    "f1": 0.28688524590163933,
+    "f2": 0.4441624365482234,
+    "fpr": 0.1635802469135802,
+    "fnr": 0.30000000000000004,
+    "roc_auc": 0.819753086419753,
+    "pr_auc": 0.21768825974472353,
+    "gender_recall_gap": 0.12152777777777779,
+    "age_recall_gap": 0.9285714285714286,
+    "age4_recall_gap": 0.9166666666666666,
+    "eq_odds_gender": 0.12152777777777779,
+    "eq_odds_age": 0.9285714285714286,
+    "dp_diff_gender": 0.003809970858025785,
+    "dp_diff_age": 0.930037301308795,
+    "disp_impact_gender": 0.9800997057862046,
+    "disp_impact_age": 0.022511815971368466,
+    "min_group_recall_gender": 0.65625,
+    "min_group_recall_age": 0.07142857142857142,
+    "meets_target_gender": false,
+    "meets_target_age": false
+   },
+   "gates": {
+    "accuracy": false,
+    "recall": true,
+    "fpr": true,
+    "precision": true,
+    "group_fpr": true,
+    "all": false
+   },
+   "fairness_val": {
+    "gender": false,
+    "age": false
+   },
+   "stability": null,
+   "worst_gap": 0.9285714285714286,
+   "stable": false,
+   "lecturer_requirement_met": false,
+   "fair_stable": {
+    "gender": false,
+    "age": false
+   }
+  },
+  {
+   "id": "cw_1:15|gender",
+   "model": "cw_1:15",
+   "rule": "gender",
+   "policy": {
+    "kind": "gender",
+    "attribute": "gender",
+    "default": 0.595,
+    "thresholds": {
+     "Female": 0.71,
+     "Male": 0.78
+    },
+    "status": "meets_target",
+    "fallback_rule": "groups without an entry (e.g. gender 'Other', unreliable or unseen groups) use `default`",
+    "meta": {
+     "reliable_groups": [
+      "Female",
+      "Male"
+     ],
+     "unreliable_groups": [],
+     "group_counts": {
+      "Female": {
+       "n": 585,
+       "pos": 32,
+       "neg": 553
+      },
+      "Male": {
+       "n": 437,
+       "pos": 18,
+       "neg": 419
+      }
+     },
+     "n_candidates": 9801,
+     "n_pass_gates": 3217,
+     "n_meet_target": 453,
+     "n_meet_target_ignoring_gates": 960,
+     "status": "meets_target",
+     "selected": {
+      "recall": 0.5,
+      "fpr": 0.07921810699588477,
+      "precision": 0.24509803921568626,
+      "f2": 0.4139072847682119,
+      "tp": 25.0,
+      "fp": 77.0,
+      "recall_gap": 0.0,
+      "min_group_recall": 0.5
+     }
+    }
+   },
+   "validation": {
+    "tp": 25,
+    "fn": 25,
+    "fp": 77,
+    "tn": 895,
+    "accuracy": 0.9001956947162426,
+    "balanced_accuracy": 0.7103909465020577,
+    "precision": 0.24509803921568626,
+    "recall": 0.5,
+    "f1": 0.32894736842105265,
+    "f2": 0.41390728476821187,
+    "fpr": 0.07921810699588472,
+    "fnr": 0.5,
+    "roc_auc": 0.819753086419753,
+    "pr_auc": 0.21768825974472353,
+    "gender_recall_gap": 0.0,
+    "age_recall_gap": 0.85,
+    "age4_recall_gap": 0.85,
+    "eq_odds_gender": 0.025976772389267433,
+    "eq_odds_age": 0.85,
+    "dp_diff_gender": 0.03044065012028399,
+    "dp_diff_age": 0.6893203883495146,
+    "disp_impact_gender": 0.7301851466611192,
+    "disp_impact_age": 0.0,
+    "min_group_recall_gender": 0.5,
+    "min_group_recall_age": 0.0,
+    "meets_target_gender": true,
+    "meets_target_age": false
+   },
+   "gates": {
+    "accuracy": true,
+    "recall": true,
+    "fpr": true,
+    "precision": true,
+    "group_fpr": true,
+    "all": true
+   },
+   "fairness_val": {
+    "gender": true,
+    "age": false
+   },
+   "stability": {
+    "method": "cross-fit 5x5 on validation scores",
+    "mean_accuracy": 0.8841487279843444,
+    "mean_recall": 0.516,
+    "meets_gender_rate": 0.4,
+    "meets_age_rate": 0.0,
+    "gender_gap_mean": 0.04236111111111111,
+    "age_gap_mean": 0.86,
+    "std": {
+     "recall": 0.021908902300206663,
+     "precision": 0.005281732429965597,
+     "fpr": 0.0054146902744612166,
+     "f2": 0.010986001322001972,
+     "tp": 1.0954451150103321,
+     "fp": 5.263078946776307,
+     "gender_recall_gap": 0.015411347931369553,
+     "age_recall_gap": 0.022360679774997918,
+     "min_group_recall_gender": 0.013975424859373685,
+     "min_group_recall_age": 0.0,
+     "meets_gender": 0.5477225575051662,
+     "meets_age": 0.0,
+     "recall_age_60-74": 0.05590169943749474,
+     "recall_age_75+": 0.022360679774997918,
+     "recall_age_<60": 0.0,
+     "recall_gender_Female": 0.03563048203434806,
+     "recall_gender_Male": 0.024845199749997673
+    },
+    "n_repeats": 5
+   },
+   "stable": true,
+   "fair_stable": {
+    "gender": false,
+    "age": false
+   },
+   "lecturer_requirement_met": false,
+   "worst_gap": 0.85
+  },
+  {
+   "id": "cw_1:15|age",
+   "model": "cw_1:15",
+   "rule": "age",
+   "policy": {
+    "kind": "age",
+    "attribute": "age_group_alt",
+    "default": 0.595,
+    "thresholds": {
+     "60-74": 0.76,
+     "75+": 0.83,
+     "<60": 0.22
+    },
+    "status": "meets_target",
+    "fallback_rule": "groups without an entry (e.g. gender 'Other', unreliable or unseen groups) use `default`",
+    "meta": {
+     "reliable_groups": [
+      "60-74",
+      "75+",
+      "<60"
+     ],
+     "unreliable_groups": [],
+     "group_counts": {
+      "60-74": {
+       "n": 172,
+       "pos": 16,
+       "neg": 156
+      },
+      "75+": {
+       "n": 103,
+       "pos": 20,
+       "neg": 83
+      },
+      "<60": {
+       "n": 747,
+       "pos": 14,
+       "neg": 733
+      }
+     },
+     "n_candidates": 970299,
+     "n_pass_gates": 16800,
+     "n_meet_target": 40,
+     "n_meet_target_ignoring_gates": 1747,
+     "status": "meets_target",
+     "selected": {
+      "recall": 0.56,
+      "fpr": 0.23251028806584362,
+      "precision": 0.11023622047244094,
+      "f2": 0.30837004405286345,
+      "tp": 28.0,
+      "fp": 226.0,
+      "recall_gap": 0.021428571428571352,
+      "min_group_recall": 0.55
+     }
+    }
+   },
+   "validation": {
+    "tp": 28,
+    "fn": 22,
+    "fp": 226,
+    "tn": 746,
+    "accuracy": 0.7573385518590998,
+    "balanced_accuracy": 0.6637448559670782,
+    "precision": 0.11023622047244094,
+    "recall": 0.56,
+    "f1": 0.18421052631578946,
+    "f2": 0.30837004405286345,
+    "fpr": 0.23251028806584362,
+    "fnr": 0.43999999999999995,
+    "roc_auc": 0.819753086419753,
+    "pr_auc": 0.21768825974472353,
+    "gender_recall_gap": 0.2534722222222222,
+    "age_recall_gap": 0.021428571428571352,
+    "age4_recall_gap": 0.11666666666666659,
+    "eq_odds_gender": 0.2534722222222222,
+    "eq_odds_age": 0.16095149830089595,
+    "dp_diff_gender": 0.03754425081656204,
+    "dp_diff_age": 0.17120117407992777,
+    "disp_impact_gender": 0.8609590033318847,
+    "disp_impact_age": 0.4961794019933554,
+    "min_group_recall_gender": 0.46875,
+    "min_group_recall_age": 0.55,
+    "meets_target_gender": false,
+    "meets_target_age": true
+   },
+   "gates": {
+    "accuracy": false,
+    "recall": true,
+    "fpr": true,
+    "precision": true,
+    "group_fpr": true,
+    "all": false
+   },
+   "fairness_val": {
+    "gender": false,
+    "age": true
+   },
+   "stability": null,
+   "worst_gap": 0.2534722222222222,
+   "stable": false,
+   "lecturer_requirement_met": false,
+   "fair_stable": {
+    "gender": false,
+    "age": false
+   }
+  },
+  {
+   "id": "cw_1:20|thr0.5",
+   "model": "cw_1:20",
+   "rule": "thr0.5",
+   "policy": null,
+   "validation": {
+    "tp": 36,
+    "fn": 14,
+    "fp": 268,
+    "tn": 704,
+    "accuracy": 0.7240704500978473,
+    "balanced_accuracy": 0.7221399176954733,
+    "precision": 0.11842105263157894,
+    "recall": 0.72,
+    "f1": 0.2033898305084746,
+    "f2": 0.3571428571428571,
+    "fpr": 0.27572016460905346,
+    "fnr": 0.28,
+    "roc_auc": 0.8195267489711934,
+    "pr_auc": 0.21877881942459929,
+    "gender_recall_gap": 0.09027777777777779,
+    "age_recall_gap": 0.9285714285714286,
+    "age4_recall_gap": 0.9166666666666666,
+    "eq_odds_gender": 0.09027777777777779,
+    "eq_odds_age": 0.9285714285714286,
+    "dp_diff_gender": 0.003950791136145826,
+    "dp_diff_age": 0.9236947791164658,
+    "disp_impact_gender": 0.9867930696305982,
+    "disp_impact_age": 0.07630522088353414,
+    "min_group_recall_gender": 0.6875,
+    "min_group_recall_age": 0.07142857142857142,
+    "meets_target_gender": false,
+    "meets_target_age": false
+   },
+   "gates": {
+    "accuracy": false,
+    "recall": true,
+    "fpr": true,
+    "precision": true,
+    "group_fpr": true,
+    "all": false
+   },
+   "fairness_val": {
+    "gender": false,
+    "age": false
+   },
+   "stability": null,
+   "worst_gap": 0.9285714285714286,
+   "stable": false,
+   "lecturer_requirement_met": false,
+   "fair_stable": {
+    "gender": false,
+    "age": false
+   }
+  },
+  {
+   "id": "cw_1:20|global_f2",
+   "model": "cw_1:20",
+   "rule": "global_f2",
+   "policy": {
+    "kind": "global",
+    "attribute": null,
+    "default": 0.66,
+    "thresholds": {},
+    "status": "global_f2",
+    "fallback_rule": "groups without an entry (e.g. gender 'Other', unreliable or unseen groups) use `default`",
+    "meta": {
+     "rule": "max F2 on validation (D-28)"
+    }
+   },
+   "validation": {
+    "tp": 35,
+    "fn": 15,
+    "fp": 159,
+    "tn": 813,
+    "accuracy": 0.8297455968688845,
+    "balanced_accuracy": 0.7682098765432099,
+    "precision": 0.18041237113402062,
+    "recall": 0.7,
+    "f1": 0.28688524590163933,
+    "f2": 0.4441624365482234,
+    "fpr": 0.1635802469135802,
+    "fnr": 0.30000000000000004,
+    "roc_auc": 0.8195267489711934,
+    "pr_auc": 0.21877881942459929,
+    "gender_recall_gap": 0.12152777777777779,
+    "age_recall_gap": 0.9285714285714286,
+    "age4_recall_gap": 0.9166666666666666,
+    "eq_odds_gender": 0.12152777777777779,
+    "eq_odds_age": 0.9285714285714286,
+    "dp_diff_gender": 0.003809970858025785,
+    "dp_diff_age": 0.930037301308795,
+    "disp_impact_gender": 0.9800997057862046,
+    "disp_impact_age": 0.022511815971368466,
+    "min_group_recall_gender": 0.65625,
+    "min_group_recall_age": 0.07142857142857142,
+    "meets_target_gender": false,
+    "meets_target_age": false
+   },
+   "gates": {
+    "accuracy": false,
+    "recall": true,
+    "fpr": true,
+    "precision": true,
+    "group_fpr": true,
+    "all": false
+   },
+   "fairness_val": {
+    "gender": false,
+    "age": false
+   },
+   "stability": null,
+   "worst_gap": 0.9285714285714286,
+   "stable": false,
+   "lecturer_requirement_met": false,
+   "fair_stable": {
+    "gender": false,
+    "age": false
+   }
+  },
+  {
+   "id": "cw_1:20|gender",
+   "model": "cw_1:20",
+   "rule": "gender",
+   "policy": {
+    "kind": "gender",
+    "attribute": "gender",
+    "default": 0.66,
+    "thresholds": {
+     "Female": 0.77,
+     "Male": 0.83
+    },
+    "status": "meets_target",
+    "fallback_rule": "groups without an entry (e.g. gender 'Other', unreliable or unseen groups) use `default`",
+    "meta": {
+     "reliable_groups": [
+      "Female",
+      "Male"
+     ],
+     "unreliable_groups": [],
+     "group_counts": {
+      "Female": {
+       "n": 585,
+       "pos": 32,
+       "neg": 553
+      },
+      "Male": {
+       "n": 437,
+       "pos": 18,
+       "neg": 419
+      }
+     },
+     "n_candidates": 9801,
+     "n_pass_gates": 3041,
+     "n_meet_target": 460,
+     "n_meet_target_ignoring_gates": 1167,
+     "status": "meets_target",
+     "selected": {
+      "recall": 0.5,
+      "fpr": 0.07921810699588477,
+      "precision": 0.24509803921568626,
+      "f2": 0.4139072847682119,
+      "tp": 25.0,
+      "fp": 77.0,
+      "recall_gap": 0.0,
+      "min_group_recall": 0.5
+     }
+    }
+   },
+   "validation": {
+    "tp": 25,
+    "fn": 25,
+    "fp": 77,
+    "tn": 895,
+    "accuracy": 0.9001956947162426,
+    "balanced_accuracy": 0.7103909465020577,
+    "precision": 0.24509803921568626,
+    "recall": 0.5,
+    "f1": 0.32894736842105265,
+    "f2": 0.41390728476821187,
+    "fpr": 0.07921810699588472,
+    "fnr": 0.5,
+    "roc_auc": 0.8195267489711934,
+    "pr_auc": 0.21877881942459929,
+    "gender_recall_gap": 0.0,
+    "age_recall_gap": 0.85,
+    "age4_recall_gap": 0.85,
+    "eq_odds_gender": 0.025976772389267433,
+    "eq_odds_age": 0.85,
+    "dp_diff_gender": 0.03044065012028399,
+    "dp_diff_age": 0.6893203883495146,
+    "disp_impact_gender": 0.7301851466611192,
+    "disp_impact_age": 0.0,
+    "min_group_recall_gender": 0.5,
+    "min_group_recall_age": 0.0,
+    "meets_target_gender": true,
+    "meets_target_age": false
+   },
+   "gates": {
+    "accuracy": true,
+    "recall": true,
+    "fpr": true,
+    "precision": true,
+    "group_fpr": true,
+    "all": true
+   },
+   "fairness_val": {
+    "gender": true,
+    "age": false
+   },
+   "stability": {
+    "method": "cross-fit 5x5 on validation scores",
+    "mean_accuracy": 0.8796477495107632,
+    "mean_recall": 0.524,
+    "meets_gender_rate": 0.6,
+    "meets_age_rate": 0.0,
+    "gender_gap_mean": 0.029861111111111116,
+    "age_gap_mean": 0.86,
+    "std": {
+     "recall": 0.02966479394838268,
+     "precision": 0.004953147586971196,
+     "fpr": 0.006060360689309908,
+     "f2": 0.015354266845713185,
+     "tp": 1.4832396974191326,
+     "fp": 5.890670590009257,
+     "gender_recall_gap": 0.017464967138832367,
+     "age_recall_gap": 0.022360679774997918,
+     "min_group_recall_gender": 0.03325004061076143,
+     "min_group_recall_age": 0.0,
+     "meets_gender": 0.5477225575051662,
+     "meets_age": 0.0,
+     "recall_age_60-74": 0.07654655446197431,
+     "recall_age_75+": 0.022360679774997918,
+     "recall_age_<60": 0.0,
+     "recall_gender_Female": 0.03563048203434806,
+     "recall_gender_Male": 0.030429030972509243
+    },
+    "n_repeats": 5
+   },
+   "stable": true,
+   "fair_stable": {
+    "gender": true,
+    "age": false
+   },
+   "lecturer_requirement_met": true,
+   "worst_gap": 0.85
+  },
+  {
+   "id": "cw_1:20|age",
+   "model": "cw_1:20",
+   "rule": "age",
+   "policy": {
+    "kind": "age",
+    "attribute": "age_group_alt",
+    "default": 0.66,
+    "thresholds": {
+     "60-74": 0.81,
+     "75+": 0.86,
+     "<60": 0.27
+    },
+    "status": "meets_target",
+    "fallback_rule": "groups without an entry (e.g. gender 'Other', unreliable or unseen groups) use `default`",
+    "meta": {
+     "reliable_groups": [
+      "60-74",
+      "75+",
+      "<60"
+     ],
+     "unreliable_groups": [],
+     "group_counts": {
+      "60-74": {
+       "n": 172,
+       "pos": 16,
+       "neg": 156
+      },
+      "75+": {
+       "n": 103,
+       "pos": 20,
+       "neg": 83
+      },
+      "<60": {
+       "n": 747,
+       "pos": 14,
+       "neg": 733
+      }
+     },
+     "n_candidates": 970299,
+     "n_pass_gates": 10988,
+     "n_meet_target": 27,
+     "n_meet_target_ignoring_gates": 1844,
+     "status": "meets_target",
+     "selected": {
+      "recall": 0.58,
+      "fpr": 0.24074074074074073,
+      "precision": 0.11026615969581749,
+      "f2": 0.31317494600431967,
+      "tp": 29.0,
+      "fp": 234.0,
+      "recall_gap": 0.03749999999999998,
+      "min_group_recall": 0.5625
+     }
+    }
+   },
+   "validation": {
+    "tp": 29,
+    "fn": 21,
+    "fp": 234,
+    "tn": 738,
+    "accuracy": 0.7504892367906066,
+    "balanced_accuracy": 0.6696296296296296,
+    "precision": 0.11026615969581749,
+    "recall": 0.58,
+    "f1": 0.1853035143769968,
+    "f2": 0.3131749460043196,
+    "fpr": 0.2407407407407407,
+    "fnr": 0.42000000000000004,
+    "roc_auc": 0.8195267489711934,
+    "pr_auc": 0.21877881942459929,
+    "gender_recall_gap": 0.3090277777777778,
+    "age_recall_gap": 0.03749999999999998,
+    "age4_recall_gap": 0.10416666666666663,
+    "eq_odds_gender": 0.3090277777777778,
+    "eq_odds_age": 0.19068582020389258,
+    "dp_diff_gender": 0.034152829118504174,
+    "dp_diff_age": 0.20422217204786633,
+    "disp_impact_gender": 0.8766546584728403,
+    "disp_impact_age": 0.4606440071556351,
+    "min_group_recall_gender": 0.46875,
+    "min_group_recall_age": 0.5625,
+    "meets_target_gender": false,
+    "meets_target_age": true
+   },
+   "gates": {
+    "accuracy": false,
+    "recall": true,
+    "fpr": true,
+    "precision": true,
+    "group_fpr": true,
+    "all": false
+   },
+   "fairness_val": {
+    "gender": false,
+    "age": true
+   },
+   "stability": null,
+   "worst_gap": 0.3090277777777778,
+   "stable": false,
+   "lecturer_requirement_met": false,
+   "fair_stable": {
+    "gender": false,
+    "age": false
+   }
+  },
+  {
+   "id": "cw_balanced|thr0.5",
+   "model": "cw_balanced",
+   "rule": "thr0.5",
+   "policy": null,
+   "validation": {
+    "tp": 36,
+    "fn": 14,
+    "fp": 262,
+    "tn": 710,
+    "accuracy": 0.7299412915851272,
+    "balanced_accuracy": 0.7252263374485597,
+    "precision": 0.12080536912751678,
+    "recall": 0.72,
+    "f1": 0.20689655172413793,
+    "f2": 0.3614457831325301,
+    "fpr": 0.2695473251028807,
+    "fnr": 0.28,
+    "roc_auc": 0.8197119341563787,
+    "pr_auc": 0.21888405350464407,
+    "gender_recall_gap": 0.09027777777777779,
+    "age_recall_gap": 0.9285714285714286,
+    "age4_recall_gap": 0.9166666666666666,
+    "eq_odds_gender": 0.09027777777777779,
+    "eq_odds_age": 0.9285714285714286,
+    "dp_diff_gender": 0.00630561912026445,
+    "dp_diff_age": 0.9263721552878179,
+    "disp_impact_gender": 0.9786391042204995,
+    "disp_impact_age": 0.07362784471218206,
+    "min_group_recall_gender": 0.6875,
+    "min_group_recall_age": 0.07142857142857142,
+    "meets_target_gender": false,
+    "meets_target_age": false
+   },
+   "gates": {
+    "accuracy": false,
+    "recall": true,
+    "fpr": true,
+    "precision": true,
+    "group_fpr": true,
+    "all": false
+   },
+   "fairness_val": {
+    "gender": false,
+    "age": false
+   },
+   "stability": null,
+   "worst_gap": 0.9285714285714286,
+   "stable": false,
+   "lecturer_requirement_met": false,
+   "fair_stable": {
+    "gender": false,
+    "age": false
+   }
+  },
+  {
+   "id": "cw_balanced|global_f2",
+   "model": "cw_balanced",
+   "rule": "global_f2",
+   "policy": {
+    "kind": "global",
+    "attribute": null,
+    "default": 0.655,
+    "thresholds": {},
+    "status": "global_f2",
+    "fallback_rule": "groups without an entry (e.g. gender 'Other', unreliable or unseen groups) use `default`",
+    "meta": {
+     "rule": "max F2 on validation (D-28)"
+    }
+   },
+   "validation": {
+    "tp": 35,
+    "fn": 15,
+    "fp": 159,
+    "tn": 813,
+    "accuracy": 0.8297455968688845,
+    "balanced_accuracy": 0.7682098765432099,
+    "precision": 0.18041237113402062,
+    "recall": 0.7,
+    "f1": 0.28688524590163933,
+    "f2": 0.4441624365482234,
+    "fpr": 0.1635802469135802,
+    "fnr": 0.30000000000000004,
+    "roc_auc": 0.8197119341563787,
+    "pr_auc": 0.21888405350464407,
+    "gender_recall_gap": 0.12152777777777779,
+    "age_recall_gap": 0.9285714285714286,
+    "age4_recall_gap": 0.9166666666666666,
+    "eq_odds_gender": 0.12152777777777779,
+    "eq_odds_age": 0.9285714285714286,
+    "dp_diff_gender": 0.003809970858025785,
+    "dp_diff_age": 0.930037301308795,
+    "disp_impact_gender": 0.9800997057862046,
+    "disp_impact_age": 0.022511815971368466,
+    "min_group_recall_gender": 0.65625,
+    "min_group_recall_age": 0.07142857142857142,
+    "meets_target_gender": false,
+    "meets_target_age": false
+   },
+   "gates": {
+    "accuracy": false,
+    "recall": true,
+    "fpr": true,
+    "precision": true,
+    "group_fpr": true,
+    "all": false
+   },
+   "fairness_val": {
+    "gender": false,
+    "age": false
+   },
+   "stability": null,
+   "worst_gap": 0.9285714285714286,
+   "stable": false,
+   "lecturer_requirement_met": false,
+   "fair_stable": {
+    "gender": false,
+    "age": false
+   }
+  },
+  {
+   "id": "cw_balanced|gender",
+   "model": "cw_balanced",
+   "rule": "gender",
+   "policy": {
+    "kind": "gender",
+    "attribute": "gender",
+    "default": 0.655,
+    "thresholds": {
+     "Female": 0.76,
+     "Male": 0.83
+    },
+    "status": "meets_target",
+    "fallback_rule": "groups without an entry (e.g. gender 'Other', unreliable or unseen groups) use `default`",
+    "meta": {
+     "reliable_groups": [
+      "Female",
+      "Male"
+     ],
+     "unreliable_groups": [],
+     "group_counts": {
+      "Female": {
+       "n": 585,
+       "pos": 32,
+       "neg": 553
+      },
+      "Male": {
+       "n": 437,
+       "pos": 18,
+       "neg": 419
+      }
+     },
+     "n_candidates": 9801,
+     "n_pass_gates": 3078,
+     "n_meet_target": 460,
+     "n_meet_target_ignoring_gates": 1157,
+     "status": "meets_target",
+     "selected": {
+      "recall": 0.5,
+      "fpr": 0.08024691358024691,
+      "precision": 0.24271844660194175,
+      "f2": 0.41254125412541254,
+      "tp": 25.0,
+      "fp": 78.0,
+      "recall_gap": 0.0,
+      "min_group_recall": 0.5
+     }
+    }
+   },
+   "validation": {
+    "tp": 25,
+    "fn": 25,
+    "fp": 78,
+    "tn": 894,
+    "accuracy": 0.8992172211350293,
+    "balanced_accuracy": 0.7098765432098766,
+    "precision": 0.24271844660194175,
+    "recall": 0.5,
+    "f1": 0.32679738562091504,
+    "f2": 0.4125412541254125,
+    "fpr": 0.08024691358024694,
+    "fnr": 0.5,
+    "roc_auc": 0.8197119341563787,
+    "pr_auc": 0.21888405350464407,
+    "gender_recall_gap": 0.0,
+    "age_recall_gap": 0.85,
+    "age4_recall_gap": 0.85,
+    "eq_odds_gender": 0.03198004376216523,
+    "eq_odds_age": 0.85,
+    "dp_diff_gender": 0.036147783058538205,
+    "dp_diff_age": 0.6796116504854369,
+    "disp_impact_gender": 0.6890227486875757,
+    "disp_impact_age": 0.0,
+    "min_group_recall_gender": 0.5,
+    "min_group_recall_age": 0.0,
+    "meets_target_gender": true,
+    "meets_target_age": false
+   },
+   "gates": {
+    "accuracy": true,
+    "recall": true,
+    "fpr": true,
+    "precision": true,
+    "group_fpr": true,
+    "all": true
+   },
+   "fairness_val": {
+    "gender": true,
+    "age": false
+   },
+   "stability": {
+    "method": "cross-fit 5x5 on validation scores",
+    "mean_accuracy": 0.8853228962818004,
+    "mean_recall": 0.52,
+    "meets_gender_rate": 0.6,
+    "meets_age_rate": 0.0,
+    "gender_gap_mean": 0.036111111111111115,
+    "age_gap_mean": 0.86,
+    "std": {
+     "recall": 0.03162277660168382,
+     "precision": 0.005648862212765571,
+     "fpr": 0.006274876823858793,
+     "f2": 0.016298337527420898,
+     "tp": 1.5811388300841898,
+     "fp": 6.099180272790762,
+     "gender_recall_gap": 0.030030205986721757,
+     "age_recall_gap": 0.022360679774997918,
+     "min_group_recall_gender": 0.03839907305819237,
+     "min_group_recall_age": 0.0,
+     "meets_gender": 0.5477225575051662,
+     "meets_age": 0.0,
+     "recall_age_60-74": 0.08149003006503311,
+     "recall_age_75+": 0.022360679774997918,
+     "recall_age_<60": 0.0,
+     "recall_gender_Female": 0.04192627457812106,
+     "recall_gender_Male": 0.030429030972509243
+    },
+    "n_repeats": 5
+   },
+   "stable": true,
+   "fair_stable": {
+    "gender": true,
+    "age": false
+   },
+   "lecturer_requirement_met": true,
+   "worst_gap": 0.85
+  },
+  {
+   "id": "cw_balanced|age",
+   "model": "cw_balanced",
+   "rule": "age",
+   "policy": {
+    "kind": "age",
+    "attribute": "age_group_alt",
+    "default": 0.655,
+    "thresholds": {
+     "60-74": 0.81,
+     "75+": 0.87,
+     "<60": 0.31
+    },
+    "status": "meets_target",
+    "fallback_rule": "groups without an entry (e.g. gender 'Other', unreliable or unseen groups) use `default`",
+    "meta": {
+     "reliable_groups": [
+      "60-74",
+      "75+",
+      "<60"
+     ],
+     "unreliable_groups": [],
+     "group_counts": {
+      "60-74": {
+       "n": 172,
+       "pos": 16,
+       "neg": 156
+      },
+      "75+": {
+       "n": 103,
+       "pos": 20,
+       "neg": 83
+      },
+      "<60": {
+       "n": 747,
+       "pos": 14,
+       "neg": 733
+      }
+     },
+     "n_candidates": 970299,
+     "n_pass_gates": 12964,
+     "n_meet_target": 24,
+     "n_meet_target_ignoring_gates": 1857,
+     "status": "meets_target",
+     "selected": {
+      "recall": 0.5,
+      "fpr": 0.20164609053497942,
+      "precision": 0.11312217194570136,
+      "f2": 0.29691211401425177,
+      "tp": 25.0,
+      "fp": 196.0,
+      "recall_gap": 0.0,
+      "min_group_recall": 0.5
+     }
+    }
+   },
+   "validation": {
+    "tp": 25,
+    "fn": 25,
+    "fp": 196,
+    "tn": 776,
+    "accuracy": 0.7837573385518591,
+    "balanced_accuracy": 0.6491769547325104,
+    "precision": 0.11312217194570136,
+    "recall": 0.5,
+    "f1": 0.18450184501845018,
+    "f2": 0.29691211401425177,
+    "fpr": 0.2016460905349794,
+    "fnr": 0.5,
+    "roc_auc": 0.8197119341563787,
+    "pr_auc": 0.21888405350464407,
+    "gender_recall_gap": 0.17361111111111116,
+    "age_recall_gap": 0.0,
+    "age4_recall_gap": 0.08333333333333337,
+    "eq_odds_gender": 0.17361111111111116,
+    "eq_odds_age": 0.14890330552981157,
+    "dp_diff_gender": 0.02199534510747328,
+    "dp_diff_age": 0.15759765184014451,
+    "disp_impact_gender": 0.9038803418803417,
+    "disp_impact_age": 0.5081042988019732,
+    "min_group_recall_gender": 0.4375,
+    "min_group_recall_age": 0.5,
+    "meets_target_gender": false,
+    "meets_target_age": true
+   },
+   "gates": {
+    "accuracy": false,
+    "recall": true,
+    "fpr": true,
+    "precision": true,
+    "group_fpr": true,
+    "all": false
+   },
+   "fairness_val": {
+    "gender": false,
+    "age": true
+   },
+   "stability": null,
+   "worst_gap": 0.17361111111111116,
+   "stable": false,
+   "lecturer_requirement_met": false,
+   "fair_stable": {
+    "gender": false,
+    "age": false
+   }
+  }
+ ]
+}

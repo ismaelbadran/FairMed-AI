@@ -143,3 +143,5 @@ npm run e2e                                # Playwright מול Backend אמית�
 ### GitHub
 
 המאגר: https://github.com/ismaelbadran/FairMed-AI. אין בפרויקט סודות או מפתחות (קבצי `.env.example` מכילים כתובות מקומיות בלבד); `.gitignore` מחריג `.venv`, `node_modules`, `.next`, קבצי `.env` אמיתיים ונתוני `data/processed` (נוצרים מחדש לפי ההוראות למעלה).
+## עדכון לפי הערות המרצה
+דרישת Accuracy ≥85% נוספה (דרישת המרצה; דרישות ההוגנות הן דרישות הצוות). נוספו טבלאות ערכים (Class Weighting, Random Oversampling, SMOTENC) ונספח של הערכה חוצה. אין מודל שעומד בכל הדרישות לפי פרוטוקול Train/Validation/Test: ראו [docs/LECTURER_UPDATE.md](docs/LECTURER_UPDATE.md). המחקר הראשון לא שונה. הערכה חוצה משתמשת גם ב־Test, ולכן היא נספח מחקרי בלבד ואינה משנה את הכלל "סט הבדיקה לא משמש לבחירה" לגבי המודל שנבחר.

@@ -3,7 +3,7 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-ModelId = Literal["selected", "baseline", "oversampling", "smotenc", "class_weighting", "threshold"]
+ModelId = Literal["selected", "baseline", "oversampling", "smotenc", "class_weighting", "threshold", "final"]
 
 
 class PatientInput(BaseModel):
