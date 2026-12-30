@@ -21,7 +21,6 @@ frontend/playwright-report/
 *.key
 *.pfx
 credentials*.json
-.claude/
 
 # Derived split files: regenerated deterministically by notebooks/02_baseline.ipynb (seed fixed, verified by tests)
 data/processed/*
