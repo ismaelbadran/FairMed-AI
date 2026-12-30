@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 const PAGES = ["/", "/predict", "/dataset", "/models", "/fairness", "/experiments", "/about"];
-const MODELS = ["threshold", "baseline", "oversampling", "smotenc", "class_weighting"];
+const MODELS = ["chosen", "threshold", "baseline", "oversampling", "smotenc", "class_weighting"];
 
 test("overview shows real API values, selected model and the 4.3 vs 50.7 transparency", async ({ page }) => {
   await page.goto("/");
@@ -9,10 +9,10 @@ test("overview shows real API values, selected model and the 4.3 vs 50.7 transpa
   await expect(page.getByText("5,110").first()).toBeVisible();
   await expect(page.getByText("249").first()).toBeVisible();
   await expect(page.getByText("1:19.5")).toBeVisible();
-  await expect(page.getByText("4.3", { exact: false }).first()).toBeVisible();
-  await expect(page.getByText("50.7", { exact: false }).first()).toBeVisible();
+  await expect(page.getByTestId("medical-problem")).toContainText("False Negative");
+  await expect(page.getByTestId("chosen-headline")).toContainText("86.2%");
   await expect(page.getByText("פרויקט אקדמי — לא כלי רפואי מאומת")).toBeVisible();
-  await expect(page.getByText("Selected Research Model").first()).toBeVisible();
+  await expect(page.getByText("המודל הסופי שנבחר").first()).toBeVisible();
   await expect(page.getByTestId("chart-accuracy-recall")).toBeVisible();
 });
 
@@ -35,18 +35,19 @@ for (const m of MODELS) {
     await expect(page.getByTestId("result-score")).toHaveText(/^\d\.\d{4}$/);
     await expect(page.getByTestId("result-label")).toContainText("המודל המחקרי");
     await expect(page.getByText("תוצאה שלילית אינה מעידה").or(page.getByText("אינו אבחנה"))).toBeVisible();
+    if (m === "chosen") await expect(page.getByTestId("result-threshold")).toHaveText("0.5250");        // one global threshold (D-56)
     if (m === "threshold") await expect(page.getByTestId("result-threshold")).toHaveText("0.1900"); // age 79 -> 75+ threshold from the research
   });
 }
 
-test("predict: default model is the Selected Research Model; compare all five; reset; invalid input", async ({ page }) => {
+test("predict: default model is the chosen model; compare all six; reset; invalid input", async ({ page }) => {
   await page.goto("/predict");
-  await expect(page.getByTestId("model-select")).toHaveValue("threshold");
+  await expect(page.getByTestId("model-select")).toHaveValue("chosen");
   await page.getByTestId("example-mid").click();
   await expect(page.getByText("נתוני דוגמה סינתטיים")).toBeVisible();
   await page.getByTestId("btn-compare").click();
   await expect(page.getByTestId("compare-result")).toBeVisible();
-  await expect(page.getByTestId("compare-result").locator("tbody tr")).toHaveCount(5);
+  await expect(page.getByTestId("compare-result").locator("tbody tr")).toHaveCount(6);
   await expect(page.getByText(/כל המודלים מסכימים|המודלים אינם מסכימים/)).toBeVisible();
   await page.getByRole("button", { name: "איפוס" }).click();
   await expect(page.getByTestId("compare-result")).toHaveCount(0);
@@ -71,13 +72,13 @@ test("models: validation <-> test switch changes the numbers; CSV export", async
   await page.getByTestId("tab-curves").click();
   await expect(page.getByTestId("chart-roc")).toBeVisible();
   await page.getByTestId("tab-performance").click();
-  await expect(page.getByTestId("csv-scope")).toContainText("כל חמש הגישות");
+  await expect(page.getByTestId("csv-scope")).toContainText("כל ששת המודלים");
   const [dl] = await Promise.all([page.waitForEvent("download"), page.getByTestId("export-csv").click()]);
   expect(dl.suggestedFilename()).toMatch(/fairmed-model-comparison-validation\.csv/);
-  await expect(page.getByTestId("comparison-table").locator("tbody tr")).toHaveCount(5);
+  await expect(page.getByTestId("comparison-table").locator("tbody tr")).toHaveCount(6);
   await page.getByTestId("pick-smotenc").click();
   await expect(page.getByTestId("csv-scope")).toContainText("רק את הגישות שנבחרו");
-  await expect(page.getByTestId("comparison-table").locator("tbody tr")).toHaveCount(4);
+  await expect(page.getByTestId("comparison-table").locator("tbody tr")).toHaveCount(5);
   const [dl2] = await Promise.all([page.waitForEvent("download"), page.getByTestId("export-csv").click()]);
   expect(dl2.suggestedFilename()).toMatch(/fairmed-model-comparison-validation-selected\.csv/);
   await page.getByTestId("tab-confusion").click();
@@ -97,6 +98,7 @@ test("fairness: requirements, group table, Validation vs Test gap", async ({ pag
   await page.getByTestId("split-test").click();
   await expect(page.getByTestId("fair-metrics")).toBeVisible();
   await page.getByTestId("tab-fair-overview").click();
+  await page.getByTestId("fair-model").selectOption("threshold");          // first-study model: age gap 4.3 on Validation, 50.7 on Test
   await expect(page.getByText("50.7 נק׳").first()).toBeVisible();
   await expect(page.getByText("השיפור בהוגנות הגיל לא נשמר").first()).toBeVisible();
 });

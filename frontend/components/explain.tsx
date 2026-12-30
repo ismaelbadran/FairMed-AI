@@ -4,7 +4,7 @@ import { Calculator, Info, Scale } from "lucide-react";
 import { ErrorBox, ExportPngButton, Note, Term } from "@/components/common";
 import { Badge, Card, CardContent, CardDescription, CardHeader, CardTitle, Skeleton, Table, Td, Th, Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/primitives";
 import { api, ApiError } from "@/lib/api";
-import { MODEL_IDS, type ExplainResult, type ExplainRow, type ModelId, type PatientInput } from "@/lib/types";
+import { MODEL_IDS, type ExplainResult, type ExplainRow, type PatientInput, type PredictModelId } from "@/lib/types";
 import { MODEL_KIND, MODEL_SHORT } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
@@ -90,8 +90,8 @@ function ContributionChart({ rows }: { rows: ExplainRow[] }) {
   );
 }
 
-export function ExplainPanel({ patient, initialModel }: { patient: PatientInput; initialModel: ModelId | "final" }) {
-  const [model, setModel] = React.useState<ModelId | "final">(initialModel);
+export function ExplainPanel({ patient, initialModel }: { patient: PatientInput; initialModel: PredictModelId }) {
+  const [model, setModel] = React.useState<PredictModelId>(initialModel);
   const [res, setRes] = React.useState<{ key: string; data?: ExplainResult; error?: ApiError } | null>(null);
   const key = JSON.stringify([model, patient]);
   const loading = res?.key !== key;

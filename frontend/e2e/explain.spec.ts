@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 
-const API = "http://127.0.0.1:8765";
+const API = process.env.PW_API ?? "http://127.0.0.1:8765";
 const OLD = { age: 79, gender: "Female", hypertension: 1, heart_disease: 1, ever_married: "Yes", work_type: "Private", Residence_type: "Urban", avg_glucose_level: 228.7, bmi: 36.6, smoking_status: "formerly smoked" };
 const MODELS = ["baseline", "oversampling", "smotenc", "class_weighting", "threshold"] as const;
 const num = (s: string | null) => Number((s ?? "").replace("−", "-").replace("+", "").trim());
@@ -17,7 +17,7 @@ async function openExplain(page: Page, example = "old") {
 test("explain: region appears, rows sorted by strength, values equal the API (selected model)", async ({ page, request }) => {
   await openExplain(page);
   await expect(page.getByRole("heading", { name: "הסבר החלטת המודל" })).toBeVisible();
-  const api = await (await request.post(`${API}/api/predict/explain`, { data: { model_id: "threshold", patient: OLD } })).json();
+  const api = await (await request.post(`${API}/api/predict/explain`, { data: { model_id: "chosen", patient: OLD } })).json();
   const shown = await page.getByTestId("explain-contribution").allTextContents();
   expect(shown.length).toBe(10);
   const abs = shown.map((s) => Math.abs(num(s)));
@@ -45,11 +45,15 @@ test("explain: intercept + displayed contributions reproduce the logit and the s
   }
 });
 
-test("explain: the decision threshold is explained separately and only the selected model has age thresholds", async ({ page }) => {
+test("explain: the decision threshold is explained separately; the chosen model has one threshold, only the first-study model has age thresholds", async ({ page }) => {
   await openExplain(page);
   const t = page.getByTestId("explain-threshold");
-  await expect(page.getByTestId("explain-model-threshold")).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByTestId("explain-model-chosen")).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByTestId("explain-threshold-used")).toHaveText("0.5250");
   await expect(t).toContainText("בנפרד מהתרומות");
+  await expect(t).not.toContainText("הקבוצה שלכם");
+  await page.getByTestId("explain-model-threshold").click();
+  await expect(page.getByTestId("explain-model-threshold")).toHaveAttribute("aria-pressed", "true");
   await expect(page.getByTestId("explain-threshold-used")).toHaveText("0.1900");                              // age 79 -> 75+
   await expect(t).toContainText("הקבוצה שלכם");
   await expect(t).toContainText("ניסוי אקדמי");
@@ -75,14 +79,14 @@ test("explain: missing BMI and categorical features are explained", async ({ pag
   await expect(page.getByRole("tooltip").first()).toContainText("מקדם × ערך מעובד");
 });
 
-test("explain: after compare the panel shows the selected model, and reset hides it", async ({ page }) => {
+test("explain: after compare the panel shows the chosen model, and reset hides it", async ({ page }) => {
   await page.goto("/predict");
   await page.getByTestId("example-mid").click();
   await page.getByTestId("btn-compare").click();
   await page.getByTestId("compare-result").waitFor();
   await page.getByTestId("tab-explain").click();
   await page.getByTestId("explain-panel").waitFor();
-  await expect(page.getByTestId("explain-model-threshold")).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByTestId("explain-model-chosen")).toHaveAttribute("aria-pressed", "true");
   await page.getByRole("button", { name: "איפוס" }).click();
   await expect(page.getByTestId("explain-panel")).toHaveCount(0);
 });

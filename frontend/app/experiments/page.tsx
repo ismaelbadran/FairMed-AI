@@ -70,13 +70,14 @@ export default function ExperimentsPage() {
     <>
       <PageHeader icon={<FlaskConical className="size-5" />} title="מעבדת ניסויים" subtitle="שנו את סף ההחלטה וראו מיד איך משתנים Recall, התרעות השווא וההוגנות. הניסוי מבוסס על ציוני Validation בלבד." />
       <AcademicBanner />
+      <Note>המודל הסופי שנבחר (SMOTENC יחס 0.5 + סף 0.525) ניתן לבדיקה כאן: בחרו SMOTENC וסף אחיד 0.525. כל הניסויים על Validation בלבד.</Note>
       <div className="mb-6 rounded-lg border border-primary/25 bg-primary/5 px-3.5 py-2.5 text-[13px] leading-relaxed" role="note">
         <strong>שינוי הספים כאן אינו משנה את המודל שנבחר, את התוצאות השמורות או את ה־Test.</strong> הניסוי רץ על 1,022 רשומות Validation בלבד. ספים לפי קבוצה הם ניסוי אקדמי, לא מדיניות רפואית.
       </div>
 
       <div className="grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,4fr)_minmax(0,7fr)]">
         <Card>
-          <CardHeader><CardTitle>הגדרות</CardTitle><CardDescription>למודל שנבחר במחקר, הציונים הם של מודל הבסיס.</CardDescription></CardHeader>
+          <CardHeader><CardTitle>הגדרות</CardTitle><CardDescription>ל־Threshold (מחקר ראשון) הציונים הם של מודל הבסיס.</CardDescription></CardHeader>
           <CardContent className="space-y-5">
             <div className="space-y-1.5"><Label htmlFor="lab-model">מודל</Label>
               <select id="lab-model" data-testid="lab-model" className="h-10 w-full cursor-pointer rounded-lg border bg-card px-3 text-sm" value={model} onChange={(e) => setModel(e.target.value as ModelId)}>{MODEL_IDS.map((m) => <option key={m} value={m}>{MODEL_LABEL[m]}</option>)}</select></div>

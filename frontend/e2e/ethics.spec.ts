@@ -25,11 +25,11 @@ async function allTabsText(page: Page): Promise<string> {
 }
 
 const PER_PAGE: Record<string, (readonly [RegExp, string])[]> = {
-  "/": [[/לא שימר|לא נשמר/, "improvement not preserved on Test"], [/אינו מודל הוגן לחלוטין|אין לתאר אותו כמודל "הוגן"|לא כמודל הוגן/, "selected model not fully fair"]],
+  "/": [[/אינו עומד ביעד הגיל/, "age target not met stated"], [/אינו מודל הוגן לחלוטין|אין לתאר אותו כמודל "הוגן"|לא כמודל הוגן/, "selected model not fully fair"]],
   "/predict": [[/אינו אבחנה|אינה אבחנה|לא אבחנה/, "not a diagnosis"], [/תוצאה שלילית אינה|אין בכך הבטחה|אינה מעידה/, "negative result is not proof of health"], [/אין המלצת טיפול|אין בהם המלצת טיפול/, "no treatment recommendation"]],
   "/dataset": [[/אינה הוכחה לאפליה|אינו הוכחה להטיה|אינו הוכחה לאפליה|אינו הוכחה/, "imbalance/gap is not discrimination proof"], [/לא מספיק|אין להסיק מסקנות/, "insufficient groups flagged"]],
   "/models": [[/לא שימר|לא נשמר/, "improvement not preserved"], [/לא כמודל הוגן לחלוטין|אינו מודל הוגן לחלוטין/, "not fully fair"]],
-  "/fairness": [[/אינה הוכחה לאפליה|אינו הוכחה לאפליה|אינם ראיה לאפליה/, "gap is not proof of discrimination"], [/לא נשמר|לא שימר/, "improvement not preserved on Test"], [/קבוצות קטנות|אין להסיק מסקנות|לא אמינ/, "small groups caveat"], [/לא עומד/, "requirements not met shown"]],
+  "/fairness": [[/אינה הוכחה לאפליה|אינו הוכחה לאפליה|אינם ראיה לאפליה/, "gap is not proof of discrimination"], [/אינו בר־השגה|לא נשמר/, "age target unattainable / not preserved stated"], [/קבוצות קטנות|אין להסיק מסקנות|לא אמינ/, "small groups caveat"], [/לא עומד/, "requirements not met shown"]],
   "/experiments": [[/Validation בלבד/, "Validation only"], [/אינו משנה את המודל שנבחר/, "lab does not change the selected model"], [/סט הבדיקה אינו נגיש|ה־Test/, "Test not used"]],
   "/about": [[/Privacy/, "privacy value"], [/אינו מודל הוגן לחלוטין|לא עמד|אינו עומד|לא הושגה/, "unmet fairness stated"], [/אינה הוכחה לאפליה|אינו הוכחה לאפליה|אינם ראיה/, "gap is not discrimination"]],
 };
@@ -50,6 +50,6 @@ test("fairness: Test view still states the Test gap and keeps Validation/Test se
   await page.getByTestId("split-test").click();
   await page.waitForTimeout(1500);
   const t = await page.locator("body").innerText();
-  expect(t).toContain("50.7");
+  expect(t).toContain("80.7");
   expect(t).toMatch(/Test/);
 });

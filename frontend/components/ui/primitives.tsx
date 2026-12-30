@@ -31,7 +31,7 @@ Button.displayName = "Button";
 
 /* ---------- Card ---------- */
 export const Card = ({ className, ...p }: React.ComponentProps<"div">) => (
-  <div className={cn("rounded-xl border bg-card text-foreground shadow-[0_1px_2px_rgba(15,23,42,0.04)]", className)} {...p} />
+  <div className={cn("surface-card rounded-xl border bg-card text-foreground shadow-[0_1px_3px_rgba(15,23,42,0.06)]", className)} {...p} />
 );
 export const CardHeader = ({ className, ...p }: React.HTMLAttributes<HTMLDivElement>) => <div className={cn("flex flex-col gap-1 p-5 pb-2", className)} {...p} />;
 export const CardTitle = ({ className, ...p }: React.HTMLAttributes<HTMLHeadingElement>) => <h3 className={cn("text-base font-semibold leading-tight", className)} {...p} />;
@@ -144,7 +144,7 @@ Input.displayName = "Input";
 
 /* ---------- Table ---------- */
 export const Table = ({ className, ...p }: React.HTMLAttributes<HTMLTableElement>) => (
-  <div className="w-full overflow-x-auto rounded-xl border" tabIndex={0} role="region" aria-label="טבלה — ניתנת לגלילה אופקית"><table className={cn("w-full border-collapse text-sm", className)} {...p} /></div>
+  <div className="w-full overflow-x-auto rounded-xl border bg-card shadow-[0_1px_3px_rgba(15,23,42,0.05)]" tabIndex={0} role="region" aria-label="טבלה — ניתנת לגלילה אופקית"><table className={cn("w-full border-collapse text-sm", className)} {...p} /></div>
 );
 export const Th = ({ className, ...p }: React.ThHTMLAttributes<HTMLTableCellElement>) => <th className={cn("whitespace-nowrap bg-muted px-3 py-2 text-start text-xs font-semibold text-muted-foreground", className)} {...p} />;
 export const Td = ({ className, ...p }: React.TdHTMLAttributes<HTMLTableCellElement>) => <td className={cn("border-t px-3 py-2 align-middle", className)} {...p} />;

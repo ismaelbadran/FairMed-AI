@@ -36,7 +36,7 @@ export function PageHeader({ title, subtitle, actions }: { title: string; subtit
   return (
     <motion.div initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25 }} className="mb-6 flex flex-wrap items-end justify-between gap-4">
       <div>
-        <div className="text-[10px] font-bold tracking-[0.14em] text-primary" dir="ltr" style={{ textAlign: "right" }}>FAIRMED AI · RESEARCH</div>
+        <div className="inline-flex rounded-full border border-primary/25 bg-primary/10 px-2.5 py-0.5 text-[10px] font-bold tracking-[0.14em] text-primary-fg" dir="ltr">FAIRMED AI · RESEARCH</div>
         <h1 className="mt-1 text-2xl font-bold tracking-tight md:text-[29px]"><Bidi>{title}</Bidi></h1>
         {subtitle && <p className="mt-1 max-w-3xl text-sm text-muted-foreground"><Bidi>{subtitle}</Bidi></p>}
       </div>
@@ -95,15 +95,16 @@ export function TransparencyCard({ compact = false }: { compact?: boolean }) {
 export function StatCard({ label, value, hint, icon, tone = "primary", term, delay = 0 }: {
   label: string; value: React.ReactNode; hint?: string; icon: React.ReactNode; tone?: "primary" | "accent" | "warning" | "danger" | "success"; term?: string; delay?: number;
 }) {
-  const dots = { primary: "bg-primary", accent: "bg-accent", warning: "bg-warning", danger: "bg-danger", success: "bg-success" };
-  void icon;
+  const tint = { primary: "bg-primary/12 text-primary-fg", accent: "bg-accent/15 text-accent-fg", warning: "bg-warning/15 text-warning-fg", danger: "bg-danger/12 text-danger-fg", success: "bg-success/12 text-success-fg" };
+  const bar = { primary: "from-primary", accent: "from-accent", warning: "from-warning", danger: "from-danger", success: "from-success" };
   return (
     <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25, delay }}>
-      <Card className="h-full shadow-none">
+      <Card className="relative h-full overflow-hidden">
+        <div aria-hidden className={cn("absolute inset-x-0 top-0 h-1 bg-gradient-to-l to-transparent", bar[tone])} />
         <CardContent className="flex items-start gap-3 pt-5">
-          <span className={cn("mt-2.5 size-2 shrink-0 rounded-full", dots[tone])} aria-hidden />
+          <span className={cn("grid size-10 shrink-0 place-items-center rounded-xl [&_svg]:size-5", tint[tone])} aria-hidden>{icon}</span>
           <div className="min-w-0">
-            <div className="num text-2xl font-bold leading-tight tracking-tight">{value}</div>
+            <div className="num text-[26px] font-bold leading-tight tracking-tight">{value}</div>
             <div className="mt-1.5 text-xs text-muted-foreground">{term ? <Term k={term}>{label}</Term> : label}</div>
             {hint && <div className="mt-0.5 text-[11px] text-muted-foreground">{hint}</div>}
           </div>
@@ -198,7 +199,7 @@ export const Note = ({ children, tone = "info" }: { children: React.ReactNode; t
 
 export const Section = ({ title, description, children, className }: { title: string; description?: string; children: React.ReactNode; className?: string }) => (
   <section className={cn("mb-8", className)}>
-    <h2 className="text-xl font-semibold tracking-tight"><Bidi>{title}</Bidi></h2>
+    <h2 className="flex items-center gap-2.5 text-xl font-semibold tracking-tight"><span aria-hidden className="h-5 w-1 shrink-0 rounded-full bg-gradient-to-b from-primary to-accent" /><Bidi>{title}</Bidi></h2>
     {description && <p className="mb-4 mt-1 max-w-4xl text-sm leading-relaxed text-muted-foreground"><Bidi>{description}</Bidi></p>}
     <div className={description ? "" : "mt-3"}>{children}</div>
   </section>

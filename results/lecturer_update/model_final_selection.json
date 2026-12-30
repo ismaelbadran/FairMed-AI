@@ -1,0 +1,47 @@
+{
+ "rule": "D-55",
+ "test_used": false,
+ "n_meets": 1,
+ "selected": {
+  "accuracy": 0.8688845401174168,
+  "recall": 0.52,
+  "precision": 0.19117647058823528,
+  "f2": 0.3869047619047619,
+  "fpr": 0.11316872427983538,
+  "tp": 26,
+  "fn": 24,
+  "fp": 110,
+  "tn": 862,
+  "gender_gap": 0.03125,
+  "age_gap": 0.9,
+  "di_gender": 0.8548151415731576,
+  "dp_diff_gender": 0.02059887734944943,
+  "model": "LogisticRegression",
+  "method": "smotenc",
+  "threshold_rule": "threshold_gender",
+  "meets": true,
+  "shortfall": 0
+ },
+ "meeting": [
+  {
+   "accuracy": 0.8688845401174168,
+   "recall": 0.52,
+   "precision": 0.19117647058823528,
+   "f2": 0.3869047619047619,
+   "fpr": 0.11316872427983538,
+   "tp": 26,
+   "fn": 24,
+   "fp": 110,
+   "tn": 862,
+   "gender_gap": 0.03125,
+   "age_gap": 0.9,
+   "di_gender": 0.8548151415731576,
+   "dp_diff_gender": 0.02059887734944943,
+   "model": "LogisticRegression",
+   "method": "smotenc",
+   "threshold_rule": "threshold_gender",
+   "meets": true,
+   "shortfall": 0
+  }
+ ]
+}

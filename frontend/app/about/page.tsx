@@ -1,7 +1,7 @@
 "use client";
 import * as React from "react";
 import { Info } from "lucide-react";
-import { AcademicBanner, Async, Note, PageHeader, Section, TransparencyCard } from "@/components/common";
+import { AcademicBanner, Async, Note, PageHeader, Section } from "@/components/common";
 import { Badge, Card, CardContent, CardHeader, CardTitle, Skeleton, Table, Tabs, TabsContent, TabsList, TabsTrigger, Td, Th } from "@/components/ui/primitives";
 import { api } from "@/lib/api";
 import { MODEL_KIND, MODEL_LABEL, pct } from "@/lib/format";
@@ -24,7 +24,10 @@ const DECISIONS = [
   ["D-26", "כלל בחירת המודל הסופי נקבע לפני ניסויי Phase 9–10: שערים → הוגנות → פער → F2 → FPR → יציבות."],
   ["D-29", "ספים לקבוצות: חיפוש ממצה בתוך שערי תפעול; קבוצה לא אמינה → Fallback."],
   ["D-33", "Test נבדק פעם אחת בלבד, לאחר הקפאה עם גיבוב; המנצח אינו משתנה בדיעבד."],
-  ["D-38", "המודל הנבחר נקרא Selected Research Model ומוצג תמיד עם 4.3 נק׳ (Validation) מול 50.7 נק׳ (Test)."],
+  ["D-38", "מודל המחקר הראשון (Threshold Adjustment) מוצג עם 4.3 נק׳ (Validation) מול 50.7 נק׳ (Test) ונשמר להשוואה."],
+  ["D-55", "Disparate Impact ≥0.8 נוסף כמדד הוגנות שני לפי מגדר, לאחר ניסויי Validation (לא היה חלק מהדרישות הראשוניות)."],
+  ["D-56", "בחירת סף אחיד 0.525 על Validation (F2 מקסימלי מבין התצורות שעומדות בדרישות); Test נקרא פעם אחת."],
+  ["D-57", "המודל שנבחר חובר לאתר כברירת מחדל; ה־Test נחשף בשלושה שלבים ואין הערכת Test עצמאית חדשה."],
 ];
 
 function Architecture() {
@@ -100,9 +103,9 @@ export default function AboutPage() {
           <Card><CardHeader><CardTitle className="text-base">משתנים רגישים</CardTitle></CardHeader><CardContent className="space-y-1 text-sm"><p><b>מגדר</b> (Other: רשומה אחת — לא ניתן להערכה).</p><p><b>גיל</b> — 4 קבוצות מקוריות (&lt;40 עם 8 חיוביים בלבד) ו־3 קבוצות ראשיות: &lt;60 / 60–74 / 75+.</p></CardContent></Card>
         </div>
       </Section>
-      <Section title="חמש הגישות">
+      <Section title="המודלים והשיטות באתר" description="המודל הוא Logistic Regression; השיטות (Oversampling, SMOTENC, Class Weighting, Threshold Adjustment) מופעלות עליו כדי לשפר הוגנות.">
         <Async state={models} skeleton={<Skeleton className="h-48" />}>{(m) => (
-          <Table><thead><tr><Th>גישה</Th><Th>התערבות</Th><Th>הסבר</Th></tr></thead><tbody>{m.models.map((x) => <tr key={x.id} className={x.is_default ? "bg-accent/10" : ""}><Td className="font-medium">{MODEL_LABEL[x.id]}{x.is_default && <Badge tone="accent" className="ms-2">נבחר</Badge>}</Td><Td>{MODEL_KIND[x.id]}</Td><Td>{x.description}</Td></tr>)}</tbody></Table>)}</Async>
+          <Table><thead><tr><Th>מודל / שיטה</Th><Th>התערבות</Th><Th>הסבר</Th></tr></thead><tbody>{m.models.map((x) => <tr key={x.id} className={x.is_default ? "bg-accent/10" : ""}><Td className="font-medium">{MODEL_LABEL[x.id]}{x.is_default && <Badge tone="accent" className="ms-2">נבחר</Badge>}</Td><Td>{MODEL_KIND[x.id]}</Td><Td>{x.description}</Td></tr>)}</tbody></Table>)}</Async>
       </Section>
       <Section title="תהליך העבודה">
         <Async state={research} skeleton={<Skeleton className="h-24" />}>{(r) => <ol className="grid gap-2 md:grid-cols-3">{r.pipeline.map((s, i) => <li key={s} className="rounded-xl border bg-card p-3 text-sm"><Badge tone="primary" className="me-2">{i + 1}</Badge>{s}</li>)}</ol>}</Async>
@@ -110,25 +113,22 @@ export default function AboutPage() {
       </Section>
       <Section title="הסברתיות (Explainability)" description="איך נוצר הסעיף 'הסבר החלטת המודל' במסך החיזוי.">
         <Card><CardContent className="space-y-2 pt-5 text-sm leading-relaxed">
-          <p>כל חמש הגישות הן Logistic Regression, ולכן הציון הוא פונקציה לינארית מדויקת: <span dir="ltr" className="num">logit = intercept + Σ coefficient × value</span>, ו־<span dir="ltr" className="num">score = 1 / (1 + e^−logit)</span>, כאשר <i>value</i> הוא ערך המאפיין לאחר העיבוד של אותו מודל (השלמת ערך חסר בחציון, נרמול, One-Hot).</p>
+          <p>כל המודלים באתר הם Logistic Regression, ולכן הציון הוא פונקציה לינארית מדויקת: <span dir="ltr" className="num">logit = intercept + Σ coefficient × value</span>, ו־<span dir="ltr" className="num">score = 1 / (1 + e^−logit)</span>, כאשר <i>value</i> הוא ערך המאפיין לאחר העיבוד של אותו מודל (השלמת ערך חסר בחציון, נרמול, One-Hot).</p>
           <p><b>תרומה לחיזוי ספציפי</b> של מאפיין = המקדם שלו × ערכו המעובד. עמודות One-Hot מסוכמות חזרה למאפיין המקורי. התרומות והחותך משחזרים את הלוג׳יט של המודל במדויק (נבדק בכל בקשה ובבדיקות אוטומטיות), בלי אימון מחדש ובלי קירוב. <b>מקדם כללי</b> הוא משקל אחד שנלמד לכל המטופלים; התרומה תלויה בערכי המטופל.</p>
           <p>ההסבר נפרד מ<b>סף ההחלטה</b>: ספי הגיל של המודל הנבחר משנים רק אם הציון נחשב &quot;מסומן&quot;, לא את הציון ולא את התרומות.</p>
           <Note tone="warn">התרומות הן בסולם לוג׳יט ולא באחוזי הסתברות; הן משקפות קשר סטטיסטי במאגר ולא סיבתיות; מקדם גבוה אינו הוכחה לגורם סיכון רפואי; משתנים מספריים מנורמלים ובינאריים אינם בסולם זהה; ההסבר אינו מוכיח שהמודל הוגן או מאומת. הקלט מעובד בזיכרון בלבד ואינו נשמר.</Note>
         </CardContent></Card>
       </Section>
-      <Section title="בחירת המודל" description="הכלל נקבע לפני הרצת הניסויים (D-26) ולא שונה לאחר מכן.">
+      <Section title="בחירת המודל" description="המודל נבחר על Validation בלבד; כלל הבחירה נכתב לקובץ לפני קריאת ה־Test.">
         <div className="space-y-3">
-          <Async state={research} skeleton={<Skeleton className="h-48" />}>{(r) => (<>
-            <Table><thead><tr><Th>דירוג</Th><Th>מועמד</Th><Th>עבר שערים</Th><Th>פער Recall גדול</Th><Th>F2</Th><Th>FPR</Th><Th>דרישות שלא הושגו</Th></tr></thead><tbody>
-              {r.ranking.map((x) => <tr key={x.name} className={x.rank === 1 ? "bg-accent/10" : ""}><Td><span className="num">{x.rank}</span></Td><Td className="font-medium">{x.name === "threshold" ? "Selected Research Model" : x.name}</Td><Td>{x.admissible ? "כן" : "לא"}</Td><Td><span className="num">{pct(x.worst_recall_gap)}</span></Td><Td><span className="num">{x.f2.toFixed(3)}</span></Td><Td><span className="num">{pct(x.fpr)}</span></Td><Td className="text-xs text-muted-foreground">{x.unmet_requirements.join("; ") || "—"}</Td></tr>)}</tbody></Table>
-            <Note tone="warn">{r.verdict.statement} המודל נבחר לפי הכלל, לא כי הוא הטוב ביותר בכל מדד: ל־Oversampling ול־SMOTENC יש Recall ו־FPR טובים יותר ב־Test.</Note></>)}</Async>
+          <Note>דרישות הבחירה: Accuracy ≥85%, Recall ≥50%, פער Recall לפי מגדר ≤5 נק׳ ו־Disparate Impact לפי מגדר ≥0.8. מבין 320 צירופים (SMOTENC או Oversampling × 8 יחסי איזון × ספים 0.30–0.775) עמדו בדרישות 12, ונבחר זה עם ה־F2 הגבוה ביותר: SMOTENC יחס 0.5 וסף 0.525 (D-56).</Note>
+          <Note tone="warn">פער הגיל לא נכלל בכלל הבחירה, כי נמצא שאינו בר־השגה יחד עם Accuracy ≥85%. Disparate Impact נוסף כדרישה לאחר ניסויי Validation (D-55). ה־Test נחשף בשלושה שלבים ולכן אינו בלתי תלוי לחלוטין. פירוט מלא בלשונית ״דרישות וטבלאות ערכים״ במסך השוואת המודלים.</Note>
         </div>
       </Section>
-      <TransparencyCard />
         </TabsContent>
         <TabsContent value="arch" className="space-y-8">
       <Section title="דרישות המרצה לעדכון הפרויקט" description="הערות המרצה אחרי המצגת; נוספו לדרישות הצוות ולא החליפו אותן.">
-        <Note>דרישת המודל: Accuracy ≥85% ולפחות מדד הוגנות אחד. הדרישות והטבלאות לפי ערכי הפרמטרים (Class Weighting, Oversampling ו־SMOTENC) מופיעות במסך השוואת המודלים, בלשונית ״דרישות וטבלאות ערכים״. המודל שנבחר במחקר אינו עומד בדרישת ה־Accuracy; ההערכה החוצה שבלשונית היא נספח מחקרי למידע בלבד.</Note>
+        <Note>דרישת המודל: Accuracy ≥85% ולפחות מדד הוגנות אחד. הדרישות והטבלאות לפי ערכי הפרמטרים (Class Weighting, Oversampling ו־SMOTENC) מופיעות במסך השוואת המודלים, בלשונית ״דרישות וטבלאות ערכים״. המודל שנבחר עומד בדרישת ה־Accuracy (86.2% ב־Test).</Note>
       </Section>
 
       <Section title="ארכיטקטורת המערכת"><Card><CardContent className="pt-5"><Architecture /></CardContent></Card></Section>
@@ -143,15 +143,16 @@ export default function AboutPage() {
       </Section>
         </TabsContent>
         <TabsContent value="results" className="space-y-8">
-      <Section title="הישגי המחקר: תוצאות ב־Test" description="תוצאות סופיות על נתוני הבדיקה, שנבדקו פעם אחת. ההישג המרכזי: עלייה ב־Recall; לצידו עלייה בהתרעות שווא.">
+      <Section title="הישגי המחקר: תוצאות ב־Test" description="הערכת Test אחת לכל גישה, לאחר הקפאה. ה־Test נחשף בשלושה שלבים במחקר (ראו ״בחירת המודל״), ולכן אינו בלתי תלוי לחלוטין.">
         <Async state={cmp} skeleton={<Skeleton className="h-48" />}>{(c) => (
-          <Table><thead><tr><Th>גישה</Th><Th>Recall</Th><Th>FPR</Th><Th>F2</Th><Th>פער גיל</Th><Th>פער מגדר</Th></tr></thead><tbody>{c.rows.map((r) => <tr key={r.model_id} className={r.model_id === "threshold" ? "bg-accent/10" : ""}><Td className="font-medium">{MODEL_LABEL[r.model_id]}</Td><Td><span className="num">{pct(r.recall)}</span></Td><Td><span className="num">{pct(r.fpr)}</span></Td><Td><span className="num">{r.f2 === null ? "לא מוגדר" : r.f2.toFixed(3)}</span></Td><Td><span className="num">{pct(r.age_recall_gap)}</span></Td><Td><span className="num">{pct(r.gender_recall_gap)}</span></Td></tr>)}</tbody></Table>)}</Async>
+          <Table><thead><tr><Th>גישה</Th><Th>Recall</Th><Th>FPR</Th><Th>F2</Th><Th>פער גיל</Th><Th>פער מגדר</Th></tr></thead><tbody>{c.rows.map((r) => <tr key={r.model_id} className={r.model_id === "chosen" ? "bg-accent/10" : ""}><Td className="font-medium">{MODEL_LABEL[r.model_id]}</Td><Td><span className="num">{pct(r.recall)}</span></Td><Td><span className="num">{pct(r.fpr)}</span></Td><Td><span className="num">{r.f2 === null ? "לא מוגדר" : r.f2.toFixed(3)}</span></Td><Td><span className="num">{pct(r.age_recall_gap)}</span></Td><Td><span className="num">{pct(r.gender_recall_gap)}</span></Td></tr>)}</tbody></Table>)}</Async>
       </Section>
       <Section title="מסקנות המחקר">
         <ul className="list-disc space-y-1 ps-5 text-sm">
           <li>Accuracy גבוה אינו מעיד על טיב המודל: ה־Baseline מזהה כמעט אפס מקרים.</li>
           <li>כל שיטת איזון מעלה Recall בעלות של התרעות שווא, ואף אחת אינה סוגרת את פער הגיל.</li>
           <li>ספים לפי גיל צמצמו את הפער ב־Validation אך לא שימרו אותו ב־Test — דוגמה לאופטימיות של כוונון על מדגם קטן.</li>
+          <li>המודל שנבחר (SMOTENC + סף 0.525) עומד ב־Accuracy ≥85% וב־Disparate Impact, חורג ב־0.2 נק׳ ביעד פער המגדר ואינו עומד ביעד הגיל.</li>
           <li>הוגנות אינה מדד יחיד; שיפור בציר אחד עלול להחמיר אחר. אין להציג את המערכת כפתרון רפואי.</li>
         </ul>
       </Section>

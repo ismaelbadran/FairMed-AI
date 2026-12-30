@@ -18,6 +18,7 @@ const ABOUT: Record<ModelId, { what: string; pros: string[]; cons: string[]; ter
   oversampling: { term: "oversampling", what: "שכפול אקראי של חיוביים באימון (יחס 0.5), סף 0.5.", pros: ["מגדיל Recall משמעותית", "פשוט"], cons: ["שכפול מדויק עלול לגרום ל־Overfitting", "התרעות שווא רבות, פער גיל גדול"] },
   smotenc: { term: "smotenc", what: "יצירת חיוביים סינתטיים (SMOTENC) באימון בלבד, יחס 0.5, סף 0.5.", pros: ["מגדיל Recall", "פער מגדר קטן ב־Validation"], cons: ["2.9% מהסינתטיים לא עקביים ב־BMI (תוקן בניסוי רגישות ללא השפעה)", "פער גיל גדול"] },
   class_weighting: { term: "class_weighting", what: "משקלי מחלקות בפונקציית ההפסד (N/(K·nⱼ)), ללא שינוי נתונים, סף 0.5.", pros: ["Recall הגבוה ביותר", "ללא נתונים סינתטיים"], cons: ["שיעור התרעות שווא הגבוה ביותר", "פער גיל גדול"] },
+  chosen: { term: "smotenc", what: "Logistic Regression עם SMOTENC (יחס 0.5) באימון, וסף החלטה אחד 0.525 לכולם (Pre-processing + Post-processing).", pros: ["Accuracy מעל 85% (דרישת המרצה)", "Recall גבוה יחסית ו־Disparate Impact 0.95", "ללא ספי גיל או מגדר"], cons: ["פער Recall לפי מגדר חורג ב־0.2 נק׳ מהיעד ב־Test", "פער גיל גדול מאוד, ויעדו אינו בר־השגה יחד עם Accuracy ≥85%", "הבחירה צרה: רק הסף 0.525 עומד בכל הכללים ב־Validation"] },
   threshold: { term: "threshold_adjustment", what: "אותו מודל Baseline, אך סף שונה לכל קבוצת גיל (Post-processing, ללא אימון מחדש).", pros: ["צמצם את פער הגיל ב־Validation", "אין אימון מחדש"], cons: ["השיפור בהוגנות לא נשמר ב־Test", "שימוש במאפיין רגיש בכלל ההחלטה", "התרעות שווא רבות ופער מגדר"] },
 };
 
@@ -26,7 +27,8 @@ const STAGE: Record<ModelId, string> = {
   oversampling: "שלב 1 · Pre-processing: שינוי הנתונים לפני האימון",
   smotenc: "שלב 1 · Pre-processing: שינוי הנתונים לפני האימון",
   class_weighting: "שלב 2 · In-processing: שינוי תהליך האימון",
-  threshold: "שלב 3 · Post-processing: שינוי ההחלטה אחרי האימון",
+  chosen: "המודל הסופי · Pre-processing + Post-processing",
+  threshold: "שלב 3 · Post-processing: שינוי ההחלטה אחרי האימון (מחקר ראשון)",
 };
 
 type Overall = ModelMetrics["overall"];
@@ -57,7 +59,7 @@ export default function ModelsPage() {
   const [split, setSplit] = React.useState<SplitName>("validation");
   const [shown, setShown] = React.useState<ModelId[]>([...MODEL_IDS]);
   const [tab, setTab] = React.useState("overview");
-  const [confModel, setConfModel] = React.useState<ModelId>("threshold");
+  const [confModel, setConfModel] = React.useState<ModelId>("chosen");
   const toggleModel = (id: ModelId) => setShown((s) => (s.includes(id) ? (s.length > 1 ? s.filter((x) => x !== id) : s) : MODEL_IDS.filter((m) => m === id || s.includes(m))));
   const [chartMetrics, setChartMetrics] = React.useState<string[]>(["recall", "precision", "fpr", "f2"]);
   const all = useApi(() => Promise.all(MODEL_IDS.map((id) => api.metrics(id, split))), `all-${split}`);
@@ -72,24 +74,24 @@ export default function ModelsPage() {
 
   return (
     <>
-      <PageHeader icon={<BarChart3 className="size-5" />} title="השוואת מודלים" subtitle="חמש גישות על אותם נתונים ואותה חלוקה. אין גישה הטובה ביותר בכל המדדים." />
+      <PageHeader icon={<BarChart3 className="size-5" />} title="השוואת מודלים" subtitle="המודל שנבחר (Logistic Regression + SMOTENC + סף 0.525) מושווה לחמש הגישות של המחקר הראשון, על אותם נתונים ואותה חלוקה. אין גישה שהיא הטובה ביותר בכל המדדים." />
       <AcademicBanner />
       <div className="mb-5 flex flex-wrap items-center gap-3"><SplitTabs value={split} onChange={setSplit} /><span className="text-sm text-muted-foreground"><Bidi>{SPLIT_NOTE[split]}</Bidi></span></div>
 
       <Async state={all} skeleton={<div className="mb-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">{Array.from({ length: 4 }).map((_, i) => <Skeleton key={i} className="h-28" />)}</div>}>{(ms) => {
-        const base = ms.find((m) => m.model_id === "baseline")!, sel = ms.find((m) => m.model_id === "threshold")!;
+        const base = ms.find((m) => m.model_id === "baseline")!, sel = ms.find((m) => m.model_id === "chosen")!;
         const cand = ms.filter((m) => m.model_id !== "baseline" && ov(m, "recall") !== null);
         const top = cand.reduce((a, b) => ((ov(b, "recall") ?? 0) > (ov(a, "recall") ?? 0) ? b : a));
         return (
           <section aria-label="מדדי מפתח" className="mb-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-4" data-testid="kpi-cards">
             <StatCard label="Recall — מודל בסיס" value={pct(ov(base, "recall"))} hint={`Accuracy ${pct(ov(base, "accuracy"))}, אך כמעט אין זיהוי`} icon={<Target className="size-5" />} tone="danger" term="recall" />
             <StatCard label="Recall הגבוה ביותר" value={pct(ov(top, "recall"))} hint={`${MODEL_LABEL[top.model_id]} · במחיר FPR ${pct(ov(top, "fpr"))}`} icon={<Gauge className="size-5" />} tone="primary" delay={0.05} />
-            <StatCard label="המודל שנבחר: Recall / FPR" value={<span className="num">{pct(ov(sel, "recall"))} / {pct(ov(sel, "fpr"))}</span>} hint={`${splitName(split)} · שיעור זיהוי / התרעות שווא`} icon={<Award className="size-5" />} tone="accent" delay={0.1} />
-            <StatCard label="פער גיל במודל שנבחר" value={gp(sel.headline.age_recall_gap)} hint={split === "validation" ? "ב־Validation קרוב ליעד (5 נק׳), אך לא נשמר ב־Test" : "ב־Test הפער גדול בהרבה מה־Validation"} icon={<Scale className="size-5" />} tone={split === "validation" ? "warning" : "danger"} delay={0.15} />
+            <StatCard label="המודל הנבחר: Recall / FPR" value={<span className="num">{pct(ov(sel, "recall"))} / {pct(ov(sel, "fpr"))}</span>} hint={`${splitName(split)} · שיעור זיהוי / התרעות שווא`} icon={<Award className="size-5" />} tone="accent" delay={0.1} />
+            <StatCard label="פער גיל במודל הנבחר" value={gp(sel.headline.age_recall_gap)} hint="יעד: עד 5 נק׳. לא עומד: שיעורי השבץ שונים מאוד בין קבוצות הגיל" icon={<Scale className="size-5" />} tone="danger" delay={0.15} />
           </section>
         );
       }}</Async>
-      <p className="mb-5 text-xs text-muted-foreground"><Bidi>השיפור בהוגנות הגיל של המודל שנבחר ב־Validation לא נשמר ב־Test: הוא אינו מודל הוגן לחלוטין. פער קטן אינו הצלחה כאשר Recall נמוך מאוד.</Bidi></p>
+      <p className="mb-5 text-xs text-muted-foreground"><Bidi>המודל הנבחר עומד ב־Accuracy ≥85% וב־Disparate Impact, חורג ב־0.2 נק׳ מיעד פער המגדר ואינו עומד ביעד הגיל: הוא אינו מודל הוגן לחלוטין. ב־Test פירוט מלא יש למדדים הכלליים ולמגדר בלבד (ללא טבלאות לפי קבוצות גיל). בשורת Threshold (מחקר ראשון) השיפור בפער הגיל ב־Validation לא נשמר ב־Test. פער קטן אינו הצלחה כאשר Recall נמוך מאוד.</Bidi></p>
 
       <div className="mb-4 flex flex-wrap items-center gap-2" role="group" aria-label="בחירת גישות להשוואה" data-testid="model-picker">
         <span className="text-sm font-medium">גישות להשוואה:</span>
@@ -111,15 +113,15 @@ export default function ModelsPage() {
 
         {/* ───────── סקירה כללית ───────── */}
         <TabsContent value="overview" className="space-y-8">
-          <Section title="חמש הגישות בקצרה" description="מסודרות לפי שלבי ההתערבות. פרטים מלאים בלשוניות מדדי הביצועים, ההוגנות ומטריצות הבלבול.">
+          <Section title="המודלים בקצרה" description="המודל שנבחר ראשון, ואחריו הגישות של המחקר הראשון לפי שלבי ההתערבות. פרטים מלאים בלשוניות מדדי הביצועים, ההוגנות ומטריצות הבלבול.">
             <Async state={all} skeleton={<div className="grid gap-4 lg:grid-cols-3">{Array.from({ length: 5 }).map((_, i) => <Skeleton key={i} className="h-56" />)}</div>}>{(ms) => (
               <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3" data-testid="model-cards">
-                {ms.filter((m) => shown.includes(m.model_id)).map((m) => { const a = ABOUT[m.model_id], sel = m.model_id === "threshold", lowRecall = (ov(m, "recall") ?? 1) < VERY_LOW_RECALL;
+                {ms.filter((m) => shown.includes(m.model_id)).map((m) => { const a = ABOUT[m.model_id], sel = m.model_id === "chosen", lowRecall = (ov(m, "recall") ?? 1) < VERY_LOW_RECALL;
                   return (
                     <Card key={m.model_id} data-testid={`model-card-${m.model_id}`} className={cn("border-t-4", sel && "ring-1 ring-accent/40")} style={{ borderTopColor: MODEL_COLOR[m.model_id] }}>
                       <CardHeader>
                         <div className="text-[11px] font-medium text-muted-foreground"><Bidi>{STAGE[m.model_id]}</Bidi></div>
-                        <div className="flex flex-wrap items-center gap-2"><CardTitle className="text-base"><Term k={a.term}>{MODEL_LABEL[m.model_id]}</Term></CardTitle><Badge tone="primary">{MODEL_KIND[m.model_id]}</Badge>{sel && <Badge tone="accent"><Award className="size-3" /> נבחר במחקר</Badge>}</div>
+                        <div className="flex flex-wrap items-center gap-2"><CardTitle className="text-base"><Term k={a.term}>{MODEL_LABEL[m.model_id]}</Term></CardTitle><Badge tone="primary">{MODEL_KIND[m.model_id]}</Badge>{sel && <Badge tone="accent"><Award className="size-3" /> המודל הסופי שנבחר</Badge>}</div>
                         <CardDescription><Bidi>{a.what}</Bidi></CardDescription>
                       </CardHeader>
                       <CardContent className="space-y-3">
@@ -136,7 +138,7 @@ export default function ModelsPage() {
                           <div className="flex justify-between gap-2 border-b py-1"><dt className="text-muted-foreground">פער מגדר</dt><dd className="num font-semibold">{gp(m.headline.gender_recall_gap)}</dd></div>
                         </dl>
                         {lowRecall && <p className="flex items-start gap-1 rounded-md bg-warning/10 px-2 py-1 text-xs"><ShieldAlert className="mt-0.5 size-3.5 shrink-0 text-warning-fg" aria-hidden />פער קטן אינו הצלחה: Recall נמוך מאוד, כך שהמודל כמעט אינו מזהה אף קבוצה.</p>}
-                        {sel && <p className="text-xs text-muted-foreground">נבחר לפי כלל שנקבע מראש, לא כמודל הטוב ביותר בכל המדדים ולא כמודל הוגן לחלוטין.</p>}
+                        {sel && <p className="text-xs text-muted-foreground">נבחר לפי כללי הבחירה (D-56) על Validation בלבד; פירוט בלשונית הדרישות. לא כמודל הטוב ביותר בכל המדדים ולא כמודל הוגן לחלוטין.</p>}
                         <details className="text-xs"><summary className="cursor-pointer font-medium text-primary-fg">יתרונות וחסרונות</summary>
                           <div className="mt-2 grid gap-2 sm:grid-cols-2"><div><div className="mb-1 font-semibold text-success-fg">יתרונות</div><ul className="list-disc space-y-0.5 ps-4">{a.pros.map((p) => <li key={p}><Bidi>{p}</Bidi></li>)}</ul></div>
                             <div><div className="mb-1 font-semibold text-danger-fg">חסרונות</div><ul className="list-disc space-y-0.5 ps-4">{a.cons.map((p) => <li key={p}><Bidi>{p}</Bidi></li>)}</ul></div></div></details>
@@ -154,7 +156,7 @@ export default function ModelsPage() {
               const arrow = (d: number | null) => (d === null ? "לא מוגדר" : `${d >= 0 ? "▲" : "▼"} ${Math.abs(d * 100).toFixed(1)} נק׳`);
               return (<Table data-testid="delta-table"><thead><tr><Th>גישה</Th><Th>שלב</Th><Th><Term k="recall">Recall</Term></Th><Th>שינוי ב־Recall</Th><Th><Term k="fpr">FPR</Term></Th><Th>שינוי ב־FPR</Th></tr></thead><tbody>
                 {ms.filter((m) => shown.includes(m.model_id)).map((m) => { const dr = ov(m, "recall") !== null && ov(b, "recall") !== null ? ov(m, "recall")! - ov(b, "recall")! : null; const df = ov(m, "fpr") !== null && ov(b, "fpr") !== null ? ov(m, "fpr")! - ov(b, "fpr")! : null;
-                  return (<tr key={m.model_id} className={m.model_id === "threshold" ? "bg-accent/10" : ""}><Td className="font-medium">{MODEL_LABEL[m.model_id]}</Td><Td>{MODEL_KIND[m.model_id]}</Td><Td><span className="num font-semibold">{pct(ov(m, "recall"))}</span></Td>
+                  return (<tr key={m.model_id} className={m.model_id === "chosen" ? "bg-accent/10" : ""}><Td className="font-medium">{MODEL_LABEL[m.model_id]}</Td><Td>{MODEL_KIND[m.model_id]}</Td><Td><span className="num font-semibold">{pct(ov(m, "recall"))}</span></Td>
                     <Td><span className={cn("num font-semibold", m.model_id !== "baseline" && "text-success-fg")}>{m.model_id === "baseline" ? "נקודת ייחוס" : arrow(dr)}</span></Td><Td><span className="num font-semibold">{pct(ov(m, "fpr"))}</span></Td>
                     <Td><span className={cn("num font-semibold", m.model_id !== "baseline" && "text-danger-fg")}>{m.model_id === "baseline" ? "נקודת ייחוס" : arrow(df)}</span></Td></tr>); })}</tbody></Table>); }}</Async>
           </Section>
@@ -174,10 +176,10 @@ export default function ModelsPage() {
         <TabsContent value="performance" className="space-y-8">
           <Section title="טבלת מדדי ביצועים" description="כל מדדי הביצועים לכל גישה. ערך שאינו מוגדר מוצג 'לא מוגדר' (לא 0). ROC-AUC ו־PR-AUC מבוססים על הציון ואינם תלויי סף; ל־Threshold Adjustment הם זהים ל־Baseline.">
             <Async state={all} skeleton={<Skeleton className="h-64" />}>{(ms) => (<>
-              <div className="mb-2 flex flex-wrap items-center justify-end gap-2"><span className="text-xs text-muted-foreground" data-testid="csv-scope">{allShown ? "הקובץ כולל את כל חמש הגישות" : `הקובץ כולל רק את הגישות שנבחרו (${shown.length} מתוך ${MODEL_IDS.length})`}</span>
+              <div className="mb-2 flex flex-wrap items-center justify-end gap-2"><span className="text-xs text-muted-foreground" data-testid="csv-scope">{allShown ? "הקובץ כולל את כל ששת המודלים" : `הקובץ כולל רק את הגישות שנבחרו (${shown.length} מתוך ${MODEL_IDS.length})`}</span>
                 <Button size="sm" variant="outline" data-testid="export-csv" onClick={() => downloadCsv(`fairmed-model-comparison-${split}${allShown ? "" : "-selected"}.csv`, csvRows(ms.filter((m) => shown.includes(m.model_id))))}><FileSpreadsheet className="size-4" /> ייצוא ל־CSV</Button></div>
               <Table data-testid="comparison-table"><thead><tr><Th>גישה</Th><Th>התערבות</Th><Th>TP</Th><Th>FN</Th><Th>FP</Th>{METRICS.map((x) => <Th key={x.key}><Term k={x.term}>{x.label}</Term></Th>)}</tr></thead>
-                <tbody>{ms.filter((m) => shown.includes(m.model_id)).map((m) => (<tr key={m.model_id} className={m.model_id === "threshold" ? "bg-accent/10" : ""}><Td className="whitespace-nowrap font-medium"><span className="me-2 inline-block size-2.5 rounded-full align-middle" style={{ background: MODEL_COLOR[m.model_id] }} aria-hidden />{MODEL_LABEL[m.model_id]}</Td><Td>{MODEL_KIND[m.model_id]}</Td>
+                <tbody>{ms.filter((m) => shown.includes(m.model_id)).map((m) => (<tr key={m.model_id} className={m.model_id === "chosen" ? "bg-accent/10" : ""}><Td className="whitespace-nowrap font-medium"><span className="me-2 inline-block size-2.5 rounded-full align-middle" style={{ background: MODEL_COLOR[m.model_id] }} aria-hidden />{MODEL_LABEL[m.model_id]}</Td><Td>{MODEL_KIND[m.model_id]}</Td>
                   <Td><span className="num">{m.overall.tp}</span></Td><Td><span className="num">{m.overall.fn}</span></Td><Td><span className="num">{m.overall.fp}</span></Td>
                   {METRICS.map((x) => <Td key={x.key}><span className="num">{fmtMetric(x.key, ov(m, x.key))}</span></Td>)}</tr>))}</tbody></Table></>)}</Async>
           </Section>
@@ -206,7 +208,7 @@ export default function ModelsPage() {
               return (<>
                 {low.length > 0 && <div className="mb-3"><Note tone="warn">{`${low.map((m) => MODEL_SHORT[m.model_id]).join(", ")}: פערי ההוגנות קטנים, אבל Recall נמוך מאוד (מתחת ל־${(VERY_LOW_RECALL * 100).toFixed(0)}%). הפער הקטן משקף כשלון אחיד בזיהוי, ואינו הצלחה בהוגנות.`}</Note></div>}
                 <Table data-testid="fairness-table"><thead><tr><Th>גישה</Th><Th><Term k="recall">Recall</Term></Th>{FAIR.map((f) => <Th key={f.key}><Term k={f.term}>{f.label}</Term></Th>)}</tr></thead>
-                  <tbody>{sh.map((m) => { const lowR = (ov(m, "recall") ?? 1) < VERY_LOW_RECALL; return (<tr key={m.model_id} className={m.model_id === "threshold" ? "bg-accent/10" : ""}><Td className="whitespace-nowrap font-medium"><span className="me-2 inline-block size-2.5 rounded-full align-middle" style={{ background: MODEL_COLOR[m.model_id] }} aria-hidden />{MODEL_LABEL[m.model_id]}</Td>
+                  <tbody>{sh.map((m) => { const lowR = (ov(m, "recall") ?? 1) < VERY_LOW_RECALL; return (<tr key={m.model_id} className={m.model_id === "chosen" ? "bg-accent/10" : ""}><Td className="whitespace-nowrap font-medium"><span className="me-2 inline-block size-2.5 rounded-full align-middle" style={{ background: MODEL_COLOR[m.model_id] }} aria-hidden />{MODEL_LABEL[m.model_id]}</Td>
                     <Td><span className={cn("num font-semibold", lowR && "text-danger-fg")}>{pct(ov(m, "recall"))}{lowR ? " ⚠" : ""}</span></Td>{FAIR.map((f) => <Td key={f.key}><span className={cn("num", lowR && "text-muted-foreground")}>{fv(m, f)}</span></Td>)}</tr>); })}</tbody></Table>
                 <p className="mt-2 text-xs text-muted-foreground">⚠ = Recall נמוך מאוד. Disparate Impact הוא יחס (1 = שוויון). ערך שאינו מוגדר מוצג &quot;לא מוגדר&quot;.</p></>); }}</Async>
           </Section>

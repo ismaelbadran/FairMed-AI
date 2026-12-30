@@ -15,6 +15,7 @@ const EXACT: Record<string, string> = {
   "Pre-processing: SMOTENC (ratio 0.5), threshold 0.5.": "Pre-processing: SMOTENC (יחס 0.5), סף 0.5.",
   "In-processing: balanced class weights, threshold 0.5.": "In-processing: משקלי מחלקות מאוזנים, סף 0.5.",
   "Post-processing: the Baseline model with age-group-specific decision thresholds (Threshold Adjustment).": "Post-processing: מודל ה־Baseline עם ספי החלטה ייעודיים לקבוצות גיל (Threshold Adjustment).",
+  "Logistic Regression + SMOTENC (ratio 0.5, Pre-processing) + one global decision threshold 0.525 (Post-processing).": "Logistic Regression + SMOTENC (יחס 0.5, Pre-processing) + סף החלטה אחיד 0.525 (Post-processing). המודל הנבחר (D-56, D-57).",
   "groups without an entry (e.g. gender 'Other', unreliable or unseen groups) use `default`": "קבוצה ללא סף ייעודי (למשל מגדר Other, קבוצה לא אמינה או לא מוכרת) משתמשת בסף ברירת המחדל.",
   "No candidate meets all requirements; the winner is the best compromise under the pre-registered rule. Unmet: gender fairness requirement (gap<=5pp and min group recall>=50%). It must NOT be described as a 'fair' model.":
     "אף מועמד אינו עומד בכל הדרישות; המנצח הוא הפשרה הטובה ביותר לפי הכלל שנקבע מראש. לא הושגה: דרישת הוגנות מגדרית (פער ≤5 נק׳ ו־Recall מינימלי ≥50%). אין לתאר אותו כמודל \"הוגן\".",
@@ -58,8 +59,8 @@ const EXACT: Record<string, string> = {
 };
 
 const PATTERNS: [RegExp, (m: RegExpMatchArray) => string][] = [
-  [/^The Selected Research Model reduced the age-group recall gap to ([\d.]+) percentage points on Validation, but did not preserve it on Test, where the gap was ([\d.]+) percentage points\. It is not a fully fair model and not a validated medical model\.$/,
-    (m) => `המודל שנבחר (Selected Research Model) צמצם את פער ה־Recall בין קבוצות הגיל ל־${m[1]} נקודות אחוז ב־Validation, אך לא שימר זאת ב־Test, שם הפער היה ${m[2]} נקודות אחוז. זהו אינו מודל הוגן לחלוטין ואינו מודל רפואי מאומת.`],
+  [/^The first-study selected model \(Threshold Adjustment by age group\) reduced the age-group recall gap to ([\d.]+) percentage points on Validation, but did not preserve it on Test, where the gap was ([\d.]+) percentage points\. It is not a fully fair model and not a validated medical model\.$/,
+    (m) => `המודל שנבחר במחקר הראשון (Threshold Adjustment לפי קבוצת גיל) צמצם את פער ה־Recall בין קבוצות הגיל ל־${m[1]} נקודות אחוז ב־Validation, אך לא שימר זאת ב־Test, שם הפער היה ${m[2]} נקודות אחוז. זהו אינו מודל הוגן לחלוטין ואינו מודל רפואי מאומת.`],
   [/^fallback threshold ([\d.]+) used: no specific threshold for group '(.+)'$/, (m) => `נעשה שימוש בסף ברירת המחדל ${m[1]}: אין סף ייעודי לקבוצה '${m[2]}'.`],
   [/^age is outside the range seen in training \((.+)\): extrapolation, treat with extra caution$/, (m) => `הגיל מחוץ לטווח שנראה באימון (${m[1]}): אקסטרפולציה — יש להתייחס בזהירות יתרה.`],
   [/^gender 'Other' had a single training record: not evaluated for fairness$/, () => "למגדר Other הייתה רשומה אחת בלבד באימון: לא נבדק מבחינת הוגנות."],

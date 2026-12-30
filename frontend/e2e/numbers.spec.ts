@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
-const API = "http://127.0.0.1:8765";
-const MODELS = ["baseline", "oversampling", "smotenc", "class_weighting", "threshold"];
+const API = process.env.PW_API ?? "http://127.0.0.1:8765";
+const MODELS = ["chosen", "baseline", "oversampling", "smotenc", "class_weighting", "threshold"];
 const pct = (v: number | null) => (v === null ? "לא מוגדר" : `${(v * 100).toFixed(1)}%`);
 
 // What the UI displays must equal what the API (which serves the saved research files) returns — for both splits.
@@ -22,12 +22,13 @@ for (const split of ["validation", "test"] as const) {
     }
     await page.getByTestId("tab-performance").click();
     const rows = await page.getByTestId("comparison-table").locator("tbody tr").count();
-    expect(rows).toBe(5);
+    expect(rows).toBe(6);
   });
 }
 
 test("overview + fairness show 4.3 on Validation and 50.7 on Test, never mixed", async ({ page }) => {
   await page.goto("/fairness");
+  await page.getByTestId("fair-model").selectOption("threshold");               // first-study model (age gap 4.3 -> 50.7)
   await page.waitForTimeout(2500);
   const v = await page.locator("body").innerText();
   expect(v).toContain("4.3");

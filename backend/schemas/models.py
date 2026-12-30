@@ -3,7 +3,7 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-ModelId = Literal["selected", "baseline", "oversampling", "smotenc", "class_weighting", "threshold", "final"]
+ModelId = Literal["selected", "baseline", "oversampling", "smotenc", "class_weighting", "threshold", "final", "chosen"]
 
 
 class PatientInput(BaseModel):
@@ -24,14 +24,14 @@ class PatientInput(BaseModel):
 
 class PredictRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    model_id: ModelId = "selected"
+    model_id: ModelId = "chosen"
     patient: PatientInput
 
 
 class CompareRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
     patient: PatientInput
-    model_ids: list[ModelId] | None = Field(default=None, description="default: all five approaches")
+    model_ids: list[ModelId] | None = Field(default=None, description="default: the chosen model and the five first-study approaches")
 
 
 class ThresholdExperimentRequest(BaseModel):

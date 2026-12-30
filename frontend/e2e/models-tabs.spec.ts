@@ -41,7 +41,7 @@ test("models: split switch updates KPI and gap is in points", async ({ page }) =
   await page.goto("/models");
   const kpi = page.getByTestId("kpi-cards");
   await expect(kpi).toContainText("נק׳");
-  await expect(kpi).toContainText("4.3");
+  await expect(kpi).toContainText("90.0");
   await page.getByTestId("split-test").click();
-  await expect(kpi).toContainText("50.7");
+  await expect(kpi).toContainText("80.7");
 });

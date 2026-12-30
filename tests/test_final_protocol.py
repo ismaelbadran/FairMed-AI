@@ -15,7 +15,7 @@ def test_only_final_evaluation_module_reads_test_csv():
     offenders = []
     # lecturer-update modules (docs/DECISIONS.md D-49/D-50) read the Test split on purpose: D-49 for one descriptive evaluation after the freeze,
     # D-50 because the nested cross-validation uses all 5,110 rows. The first-study protocol (D-33) is unchanged for every other module.
-    allowed = {"final_evaluation.py", "lecturer_update.py", "nested_cv.py"}
+    allowed = {"final_evaluation.py", "lecturer_update.py", "nested_cv.py", "model_final.py", "model_final_global.py"}
     for p in list((ROOT / "ml").glob("*.py")):
         if p.name not in allowed and re.search(r"test\.csv|\"test\"|'test'", p.read_text(encoding="utf-8")):
             # experiments.load_splits mentions 'test' only to say it is NOT loaded; make sure it never reads it

@@ -12,6 +12,7 @@ from fastapi.responses import JSONResponse
 
 from .routes.api import router
 from .routes.extra import router as extra_router
+from .services.chosen import Chosen
 from .services.final import Final
 from .services.registry import Registry
 
@@ -22,6 +23,7 @@ log = logging.getLogger("fairmed")
 async def lifespan(app: FastAPI):
     app.state.registry = Registry()
     app.state.final = Final(app.state.registry)
+    app.state.chosen = Chosen(app.state.registry)
     yield
 
 

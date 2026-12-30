@@ -16,16 +16,24 @@ def reg(request: Request) -> R.Registry:
 
 
 def _model(model_id: str) -> str:
+    """Result blocks: the five first-study approaches plus the chosen model (Validation recomputed from saved scores; Test from its single frozen evaluation)."""
     k = R.canonical(model_id)
-    if k not in R.APPROACH_IDS:
-        raise HTTPException(404, f"unknown model '{model_id}'; available: {R.APPROACH_IDS + list(R.ALIASES)}")
+    if k not in R.RESULT_IDS:
+        raise HTTPException(404, f"unknown model '{model_id}'; available: {R.RESULT_IDS + list(R.ALIASES)}")
+    return k
+
+
+def _pmodel(model_id: str) -> str:
+    k = R.canonical(model_id)
+    if k not in R.PREDICT_IDS:
+        raise HTTPException(404, f"unknown model '{model_id}'; available: {R.PREDICT_IDS + list(R.ALIASES)}")
     return k
 
 
 @router.get("/health")
 def health(request: Request):
     r = reg(request)
-    return {"status": "ok", "models_loaded": sorted(r.models), "default_model": "threshold", "frozen_decisions_verified": True,
+    return {"status": "ok", "models_loaded": sorted(r.models), "default_model": R.CHOSEN, "frozen_decisions_verified": True,
             "research_prototype": True, "disclaimers": R.DISCLAIMERS}
 
 
@@ -48,8 +56,10 @@ def dataset_distributions(request: Request):
 @router.get("/models")
 def list_models(request: Request):
     r = reg(request)
-    return {"default": "threshold", "alias": R.ALIASES, "models": [
-        {"id": k, "display_name": R.DISPLAY[k], "description": R.DESCRIPTION[k], "is_default": k == "threshold", "model_file": r.frozen["approaches"][k]["model_file"],
+    chosen = {"id": R.CHOSEN, "display_name": R.DISPLAY[R.CHOSEN], "description": R.DESCRIPTION[R.CHOSEN], "is_default": True, "model_file": r.chosen_meta["model_file"],
+              "policy": {**r.chosen_meta["policy"], "threshold": r.thresholds[R.CHOSEN]}}
+    return {"default": R.CHOSEN, "alias": R.ALIASES, "models": [chosen] + [
+        {"id": k, "display_name": R.DISPLAY[k], "description": R.DESCRIPTION[k], "is_default": False, "model_file": r.frozen["approaches"][k]["model_file"],
          "policy": r.frozen["approaches"][k]["policy"]} for k in R.APPROACH_IDS], "disclaimers": R.DISCLAIMERS}
 
 
@@ -86,7 +96,7 @@ def model_confusion(model_id: str, request: Request, split: Split = Query("valid
 def predict(body: PredictRequest, request: Request):
     if body.model_id == "final":                      # lecturer-update final model (docs/DECISIONS.md D-50)
         return request.app.state.final.predict(body.patient.model_dump())
-    return reg(request).predict(_model(body.model_id), body.patient.model_dump())
+    return reg(request).predict(_pmodel(body.model_id), body.patient.model_dump())
 
 
 @router.post("/predict/explain")
@@ -94,7 +104,12 @@ def predict_explain(body: PredictRequest, request: Request):
     """Exact per-feature log-odds contributions of the chosen model for the entered input (read-only, nothing stored)."""
     if body.model_id == "final":
         return explain(request.app.state.final, "final", body.patient.model_dump())
-    return explain(reg(request), _model(body.model_id), body.patient.model_dump())
+    return explain(reg(request), _pmodel(body.model_id), body.patient.model_dump())
+
+
+@router.get("/chosen/summary")
+def chosen_summary(request: Request):
+    return request.app.state.chosen.summary()
 
 
 @router.get("/final/summary")
@@ -104,7 +119,7 @@ def final_summary(request: Request):
 
 @router.post("/predict/compare")
 def predict_compare(body: CompareRequest, request: Request):
-    r = reg(request); ids = [_model(m) for m in (body.model_ids or R.APPROACH_IDS)]
+    r = reg(request); ids = [_pmodel(m) for m in (body.model_ids or R.PREDICT_IDS)]
     ids = list(dict.fromkeys(ids))
     out = [r.predict(m, body.patient.model_dump()) for m in ids]
     n = sum(o["flagged"] for o in out)

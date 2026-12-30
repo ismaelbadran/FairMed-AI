@@ -26,25 +26,27 @@ def client():
 
 def test_health_and_default_model(client):
     j = client.get("/api/health").json()
-    assert j["status"] == "ok" and j["default_model"] == "threshold" and len(j["models_loaded"]) == 5
+    assert j["status"] == "ok" and j["default_model"] == "chosen" and len(j["models_loaded"]) == 6
     m = client.get("/api/models").json()
-    assert [x["id"] for x in m["models"]] == R.APPROACH_IDS and m["default"] == "threshold"
+    assert [x["id"] for x in m["models"]] == R.PREDICT_IDS and m["default"] == "chosen"
     d = [x for x in m["models"] if x["is_default"]]
-    assert len(d) == 1 and d[0]["display_name"] == "Selected Research Model"
+    assert len(d) == 1 and d[0]["id"] == "chosen" and d[0]["policy"]["threshold"] == 0.525
 
 
-def test_predict_default_is_selected_research_model(client):
+def test_predict_default_is_chosen_model(client):
     j = client.post("/api/predict", json={"patient": OK}).json()
-    assert j["display_name"] == "Selected Research Model" and j["model_id"] == "threshold" and j["age_group"] == "60-74" and j["threshold_used"] == 0.13
+    assert j["model_id"] == "chosen" and j["is_default"] and j["age_group"] is None and j["threshold_used"] == 0.525
+    k = client.post("/api/predict", json={"patient": OK, "model_id": "threshold"}).json()       # first-study model unchanged
+    assert k["display_name"] == "Threshold Adjustment (first study)" and k["age_group"] == "60-74" and k["threshold_used"] == 0.13
     assert any("not a clinical tool" in d.lower() for d in j["disclaimers"])
 
 
 def test_every_model_predicts_and_compare_returns_five(client):
-    for m in ["selected", *R.APPROACH_IDS]:
+    for m in ["selected", *R.PREDICT_IDS]:
         j = client.post("/api/predict", json={"model_id": m, "patient": OK}).json()
         assert 0 <= j["score"] <= 1 and isinstance(j["flagged"], bool)
     c = client.post("/api/predict/compare", json={"patient": OK}).json()
-    assert [x["model_id"] for x in c["results"]] == R.APPROACH_IDS and c["n_models"] == 5
+    assert [x["model_id"] for x in c["results"]] == R.PREDICT_IDS and c["n_models"] == 6
     sub = client.post("/api/predict/compare", json={"patient": OK, "model_ids": ["baseline", "selected", "baseline"]}).json()
     assert [x["model_id"] for x in sub["results"]] == ["baseline", "threshold"]
 
@@ -97,7 +99,8 @@ def test_displayed_results_equal_saved_json(client):
     final = json.load(open(C.RESULTS_DIR / "final_comparison.json", encoding="utf-8")); test = json.load(open(C.RESULTS_DIR / "test_evaluation.json", encoding="utf-8"))
     for split, src in [("validation", final), ("test", test)]:
         comp = client.get(f"/api/models/comparison?split={split}").json()
-        for row in comp["rows"]:
+        assert comp["rows"][0]["model_id"] == "chosen" and len(comp["rows"]) == 6
+        for row in comp["rows"][1:]:                      # the chosen model is checked in test_chosen.py
             o = src["approaches"][row["model_id"]]["evaluation"]["overall"]
             assert (row["tp"], row["fp"], row["fn"], row["tn"]) == (o["tp"], o["fp"], o["fn"], o["tn"]) and row["recall"] == o["recall"] and row["dataset_split"] == split
         for m in R.APPROACH_IDS:

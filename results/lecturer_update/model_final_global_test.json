@@ -1,0 +1,49 @@
+{
+ "selected": {
+  "accuracy": 0.8590998043052838,
+  "recall": 0.56,
+  "precision": 0.18666666666666668,
+  "f2": 0.4000000000000001,
+  "fpr": 0.1255144032921811,
+  "tp": 28,
+  "fn": 22,
+  "fp": 122,
+  "tn": 850,
+  "gender_gap": 0.00694444444444442,
+  "di_gender": 0.9431558144372789,
+  "dp_diff_gender": 0.008550920221400776,
+  "age_gap": 0.9,
+  "method": "smotenc",
+  "ratio": 0.5,
+  "threshold": 0.525,
+  "meets": true
+ },
+ "test": {
+  "accuracy": 0.8620352250489237,
+  "recall": 0.7,
+  "precision": 0.21739130434782608,
+  "f2": 0.484764542936288,
+  "fpr": 0.12962962962962965,
+  "tp": 35,
+  "fn": 15,
+  "fp": 126,
+  "tn": 846,
+  "gender_gap": 0.05208333333333337,
+  "di_gender": 0.9501915708812261,
+  "dp_diff_gender": 0.008004926108374388,
+  "age_gap": 0.8071428571428572
+ },
+ "gender_recall_test": {
+  "Female": {
+   "n": 616,
+   "pos": 32,
+   "recall": 0.71875
+  },
+  "Male": {
+   "n": 406,
+   "pos": 18,
+   "recall": 0.6666666666666666
+  }
+ },
+ "note": "single Test evaluation after freeze; Test was exposed in earlier studies (not independent)"
+}

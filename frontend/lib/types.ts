@@ -1,7 +1,7 @@
 ﻿// Types mirror the real FastAPI responses (backend/routes/*.py, backend/schemas/models.py).
 export type SplitName = "validation" | "test";
-export type ModelId = "baseline" | "oversampling" | "smotenc" | "class_weighting" | "threshold";
-export const MODEL_IDS: ModelId[] = ["baseline", "oversampling", "smotenc", "class_weighting", "threshold"];
+export type ModelId = "baseline" | "oversampling" | "smotenc" | "class_weighting" | "threshold" | "chosen";
+export const MODEL_IDS: ModelId[] = ["chosen", "baseline", "oversampling", "smotenc", "class_weighting", "threshold"];
 export type Nullable<T> = T | null;
 
 export interface Overall {
@@ -65,7 +65,8 @@ export interface PatientInput {
   work_type: "Private" | "Self-employed" | "Govt_job" | "children" | "Never_worked"; Residence_type: "Urban" | "Rural"; avg_glucose_level: number; bmi: number | null;
   smoking_status: "formerly smoked" | "never smoked" | "smokes" | "Unknown";
 }
-export interface PredictResult { model_id: ModelId | "final"; display_name: string; is_default: boolean; score: number; threshold_used: number; age_group: Nullable<string>; flagged: boolean; result: string; notes: string[]; disclaimers: string[] }
+export type PredictModelId = ModelId | "final";
+export interface PredictResult { model_id: PredictModelId; display_name: string; is_default: boolean; score: number; threshold_used: number; age_group: Nullable<string>; flagged: boolean; result: string; notes: string[]; disclaimers: string[] }
 export interface ExplainComponent { name: string; category: Nullable<string>; processed_value: number; coefficient: number; contribution: number }
 export interface ExplainRow {
   feature: string; kind: "numeric" | "binary" | "categorical"; input_value: Nullable<string | number>; contribution: number; direction: "up" | "down" | "neutral";
@@ -76,7 +77,7 @@ export interface ExplainDecision {
   group_thresholds?: Record<string, number>; default_threshold?: number; flagged_at_threshold_0_5?: boolean; note?: string;
 }
 export interface ExplainResult {
-  model_id: ModelId | "final"; display_name: string; intercept: number; logit: number; score: number; contributions: ExplainRow[]; decision: ExplainDecision;
+  model_id: PredictModelId; display_name: string; intercept: number; logit: number; score: number; contributions: ExplainRow[]; decision: ExplainDecision;
   reconstruction: { sum_of_contributions: number; intercept: number; logit_from_sum: number; logit_from_model: number; abs_error_logit: number; score_from_logistic: number; score_from_model: number; abs_error_score: number };
   method: string; notes: string[]; disclaimers: string[];
 }
@@ -119,6 +120,16 @@ export interface ApiErrorBody { error: { code: string; message: string; details:
 
 
 // ---- lecturer-update final model: GET /api/final/summary
+export interface ChosenEval { split: string; accuracy: number; recall: number; precision: number; f1: number; f2: number; fpr: number; fnr: number; tp: number; fn: number; fp: number; tn: number; gender_gap: number; di_gender: number; dp_diff_gender: number | null; age_gap: number; meets: { accuracy: boolean; recall: boolean; gender_gap: boolean; di_gender: boolean; age_gap: boolean } }
+export interface ChosenThresholdRow { threshold: number; accuracy: number; precision: number; recall: number; f1: number; f2: number; fpr: number; fnr: number; tp: number; fn: number; fp: number; tn: number; gender_gap: number; di_gender: number; age_gap: number; meets: ChosenEval["meets"]; meets_selection_rule: boolean; selected: boolean }
+export interface ChosenSummary {
+  display_name: string; model: string; method: string; threshold: number; model_file: string; model_sha256: string;
+  requirements: { id: string; label: string; threshold: number; source: string; set: string }[];
+  validation: ChosenEval; test: ChosenEval; test_gender_recall: Record<string, { n: number; pos: number; recall: number }>;
+  threshold_table: { dataset_split: string; n: number; positives: number; selection_rule: string; rows: ChosenThresholdRow[] };
+  selection: { n_configs: number; n_meeting: number; rule: string; test_used_for_selection: boolean };
+  timeline: string[]; limitations: string[]; disclaimers: string[];
+}
 export interface FinalMeets { accuracy: boolean; recall: boolean; gender_gap: boolean; gender_min: boolean }
 export interface FinalAssess { model_id: string; display_name: string; evaluation: "validation" | "test" | "nested_cv"; accuracy: number; recall: number; gender_gap: number; min_gender_recall: number; age_gap: number; meets: FinalMeets; meets_all: boolean }
 export interface FinalGridRow { label: string; accuracy: number; balanced_accuracy: number; precision: number; recall: number; f1: number; f2: number; fpr: number; fnr: number; roc_auc: number; pr_auc: number; gender_recall_gap: number; age_recall_gap: number; accuracy_ge_85: boolean }

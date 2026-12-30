@@ -87,7 +87,7 @@ def model_curves(model_id: str, request: Request, split: Split = Query("validati
     k = _model(model_id); r = reg(request)
     if split != "validation":
         return {"model_id": k, "dataset_split": split, "available": False, "reason": "Test-set scores were not stored (the test set was evaluated once and never re-opened); only scalar ROC-AUC / PR-AUC exist for test."}
-    base = "baseline" if k == "threshold" else k
+    base = {"threshold": "baseline", R.CHOSEN: "smotenc"}.get(k, k)
     p = r.val_scores[base]; y, s = p[C.TARGET].to_numpy(), p.score.to_numpy()
     fpr, tpr, _ = roc_curve(y, s); prec, rec, _ = precision_recall_curve(y, s)
     idx = lambda n, m=200: np.unique(np.linspace(0, n - 1, min(n, m)).astype(int))
@@ -101,7 +101,7 @@ def model_curves(model_id: str, request: Request, split: Split = Query("validati
 
 @router.get("/models/{model_id}/training-distribution")
 def training_distribution(model_id: str, request: Request):
-    k = _model(model_id); name = "baseline" if k == "threshold" else k
+    k = _model(model_id); name = {"threshold": "baseline", R.CHOSEN: "smotenc"}.get(k, k)
     e = reg(request)._json(f"exp_{name}.json")
     orig = {"setting": "original (train)", "positives": 149, "negatives": 2917, "total": 3066, "positive_share_pct": 4.9}
     if name in ("oversampling", "smotenc"):

@@ -2,6 +2,7 @@
 import * as React from "react";
 import { Bar, BarChart, CartesianGrid, Legend, ReferenceLine, ResponsiveContainer, Tooltip as RTooltip, XAxis, YAxis } from "recharts";
 import { CheckCircle2, Gauge, Scale, ShieldAlert, Target, XCircle } from "lucide-react";
+import { ChosenHeadline } from "@/components/chosen-model";
 import { Bidi, AcademicBanner, Async, ChartCard, Note, PageHeader, Section, StatCard, Term, TermsLegend, TransparencyCard } from "@/components/common";
 import { SplitTabs, SPLIT_NOTE } from "@/components/split-tabs";
 import { Badge, Card, CardContent, CardHeader, CardTitle, Skeleton, Table, Tabs, TabsContent, TabsList, TabsTrigger, Td, Th } from "@/components/ui/primitives";
@@ -26,7 +27,7 @@ function Status({ ok }: { ok: boolean }) {
 
 export default function FairnessPage() {
   const [split, setSplit] = React.useState<SplitName>("validation");
-  const [model, setModel] = React.useState<ModelId>("threshold");
+  const [model, setModel] = React.useState<ModelId>("chosen");
   const [attr, setAttr] = React.useState<FairnessAttr>("age_group_alt");
   const [tab, setTab] = React.useState("overview");
   const f = useApi(() => api.fairness(model, split), `f-${model}-${split}`);
@@ -41,6 +42,9 @@ export default function FairnessPage() {
     <>
       <PageHeader icon={<Scale className="size-5" />} title="אתיקה והוגנות" subtitle="האם המודלים מזהים מקרי שבץ בשיעור דומה בין קבוצות? פער ביצועים אינו הוכחה לאפליה: גיל הוא גם גורם סיכון קליני אמיתי." />
       <AcademicBanner />
+      <Section title="המודל הסופי שנבחר: הוגנות (Test)" description="Logistic Regression + SMOTENC + סף 0.525. עומד ב־Accuracy וב־Disparate Impact; חורג ב־0.2 נק׳ מיעד פער המגדר; לא עומד ביעד הגיל. הניתוח המלא בקבוצות מוצג למטה עבור חמש הגישות של המחקר הראשון.">
+        <ChosenHeadline />
+      </Section>
 
       <div className="mb-5 flex flex-wrap items-center gap-3" role="group" aria-label="בחירת ניתוח">
         <label className="flex items-center gap-2 text-sm">מודל <select className={sel} value={model} onChange={(e) => setModel(e.target.value as ModelId)} data-testid="fair-model">{MODEL_IDS.map((m) => <option key={m} value={m}>{MODEL_LABEL[m]}</option>)}</select></label>
@@ -83,12 +87,12 @@ export default function FairnessPage() {
 
         {/* ───── סקירת הוגנות ───── */}
         <TabsContent value="overview" className="space-y-8">
-          <TransparencyCard compact />
+          {model === "threshold" && <TransparencyCard compact />}
           <div className="grid gap-4 md:grid-cols-2">
             <div className="rounded-xl border border-success/40 bg-success/10 p-4 text-sm" data-testid="fair-positives"><div className="mb-1 font-semibold text-success-fg">מה הושג בפועל</div>
-              <ul className="list-disc space-y-1 ps-5"><li>עלייה גדולה בשיעור זיהוי המקרים (Recall) לעומת מודל הבסיס.</li><li>צמצום הפער המגדרי בחלק מהשיטות, ללא עקביות בין Validation ל־Test.</li><li>צמצום פער הגיל ב־Validation באמצעות ספים לפי קבוצת גיל.</li></ul></div>
+              <ul className="list-disc space-y-1 ps-5"><li>עלייה גדולה בשיעור זיהוי המקרים (Recall) לעומת מודל הבסיס.</li><li>המודל שנבחר עומד ב־Accuracy ≥85% וב־Disparate Impact לפי מגדר, ופער המגדר בו קרוב ליעד.</li></ul></div>
             <div className="rounded-xl border border-danger/40 bg-danger/10 p-4 text-sm" data-testid="fair-limits"><div className="mb-1 font-semibold text-danger-fg">מה נותר בעייתי</div>
-              <ul className="list-disc space-y-1 ps-5"><li>שיפור פער הגיל לא נשמר ב־Test.</li><li>העלייה ב־Recall באה עם עלייה בהתרעות שווא.</li><li>קבוצות קטנות מייצרות הערכות רועשות; דרישת ההוגנות המלאה לא התקיימה.</li></ul></div>
+              <ul className="list-disc space-y-1 ps-5"><li>פער הגיל גדול מאוד ויעדו אינו בר־השגה יחד עם Accuracy ≥85%.</li><li>העלייה ב־Recall באה עם עלייה בהתרעות שווא.</li><li>קבוצות קטנות מייצרות הערכות רועשות; דרישת ההוגנות המלאה לא התקיימה.</li></ul></div>
           </div>
           <Section title="האם השיפור בהוגנות נשמר? Validation מול Test" description="אותו מודל על שני הסטים, כפי שחושב בשרת.">
             <Async state={both} skeleton={<Skeleton className="h-48" />}>{([v, t]) => (<>
@@ -125,7 +129,7 @@ export default function FairnessPage() {
 
         {/* ───── השוואת שיטות ───── */}
         <TabsContent value="methods" className="space-y-8">
-          <Section title="השוואת הפערים בין חמש הגישות">
+          <Section title="השוואת הפערים בין המודלים">
             <Async state={allF} skeleton={<Skeleton className="h-80" />}>{(fs) => { const rows = fs.map((x) => ({ name: MODEL_SHORT[x.model_id], "Recall Gap": x.fairness[attr].gaps.recall_gap === null ? null : x.fairness[attr].gaps.recall_gap! * 100, "FPR Gap": x.fairness[attr].gaps.fpr_gap === null ? null : x.fairness[attr].gaps.fpr_gap! * 100, "Equalized Odds": x.fairness[attr].gaps.equalized_odds_diff === null ? null : x.fairness[attr].gaps.equalized_odds_diff! * 100 }));
               return (<ChartCard title={`פערים בין קבוצות — ${attrLabel} — ${sn}`} filename={`gaps-${attr}-${split}`} csv={rows} legendNote="נקודות אחוז (נק׳). קו ירוק = יעד 5 נק׳. שיפור ב־Recall Gap עשוי להחמיר את FPR Gap.">
                 <div className="w-full" style={{ height: 340 }} data-testid="chart-gap-compare"><ResponsiveContainer width="100%" height="100%"><BarChart data={rows} layout="vertical" margin={{ left: 8, right: 24, top: 8, bottom: 8 }}><CartesianGrid strokeDasharray="3 3" horizontal={false} /><XAxis type="number" unit=" נק׳" tick={{ fontSize: 12 }} /><YAxis type="category" dataKey="name" width={120} tick={{ fontSize: 12 }} /><RTooltip formatter={(v) => (typeof v === "number" ? `${v.toFixed(1)} נק׳` : "לא מוגדר")} /><Legend /><ReferenceLine x={5} stroke="#16a34a" strokeDasharray="5 4" />
@@ -134,17 +138,14 @@ export default function FairnessPage() {
           <Section title="עמידה בדרישות ההוגנות" description="פער Recall ≤5 נק׳ וגם Recall ≥50% בכל קבוצה אמינה.">
             <Async state={allF} skeleton={<Skeleton className="h-48" />}>{(fs) => (
               <Table data-testid="requirements-table"><thead><tr><Th>גישה</Th><Th>פער מגדר</Th><Th>דרישת מגדר</Th><Th>פער גיל</Th><Th>דרישת גיל</Th></tr></thead><tbody>
-                {fs.map((x) => (<tr key={x.model_id} className={x.model_id === "threshold" ? "bg-accent/10" : ""}><Td className="font-medium">{MODEL_LABEL[x.model_id]}</Td><Td><span className="num">{pp(x.headline.gender_recall_gap)}</span></Td><Td><Status ok={x.headline.meets_target_gender} /></Td><Td><span className="num">{pp(x.headline.age_recall_gap)}</span></Td><Td><Status ok={x.headline.meets_target_age} /></Td></tr>))}</tbody></Table>)}</Async>
+                {fs.map((x) => (<tr key={x.model_id} className={x.model_id === "chosen" ? "bg-accent/10" : ""}><Td className="font-medium">{MODEL_LABEL[x.model_id]}</Td><Td><span className="num">{pp(x.headline.gender_recall_gap)}</span></Td><Td><Status ok={x.headline.meets_target_gender} /></Td><Td><span className="num">{pp(x.headline.age_recall_gap)}</span></Td><Td><Status ok={x.headline.meets_target_age} /></Td></tr>))}</tbody></Table>)}</Async>
           </Section>
         </TabsContent>
 
         {/* ───── דרישות ומגבלות ───── */}
         <TabsContent value="limits" className="space-y-8">
-          <Section title="דרישות ההוגנות שהגדרנו" description="דרישה הנדסית של הצוות (D-14), לא דרישת המרצה, ולא שונתה בעקבות התוצאות.">
+          <Section title="דרישות ההוגנות שהגדרנו" description="דרישות הצוות (D-14), פרט ל־Disparate Impact ≥0.8 שנוסף אחר כך (D-55). דרישת Accuracy ≥85% היא דרישת המרצה; הטבלה המלאה במסך השוואת המודלים.">
             <Async state={research} skeleton={<Skeleton className="h-24" />}>{(r) => <p className="text-sm"><Bidi>{`שערי תפעול לבחירת מודל: Recall ≥ ${pct(r.requirements.gates.min_recall, 0)}, FPR ≤ ${pct(r.requirements.gates.max_fpr, 0)}, Precision ≥ ${pct(r.requirements.gates.min_precision, 0)}. קבוצה אמינה: ≥${r.requirements.min_positives_per_group} חיוביים ו־≥${r.requirements.min_group_size} רשומות.`}</Bidi></p>}</Async>
-          </Section>
-          <Section title="דרישות המרצה" description="הערות המרצה אחרי המצגת. הן נוספו לדרישות הצוות ולא החליפו אותן.">
-            <Note>דרישת המודל: Accuracy ≥85% ולפחות מדד הוגנות אחד. הטבלאות לפי ערכי הפרמטרים של כל שיטה, ועמידה בדרישות, מופיעות במסך השוואת המודלים, בלשונית ״דרישות וטבלאות ערכים״.</Note>
           </Section>
           <Section title="הסיפור המחקרי בקצרה">
             <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4" data-testid="fairness-story">

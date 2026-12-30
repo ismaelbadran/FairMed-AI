@@ -1,0 +1,10 @@
+{
+ "model_file": "models/smotenc_logreg.joblib",
+ "model_sha256": "46c2d30155eff7a75800b8996d9467985af55cd93bab8340462337d4b7f3d4f6",
+ "policy_file": "models/chosen_policy.json",
+ "policy_sha256": "296e2c650da6cf0897acc9df6989cbbc5782595d14f01fc8b0de52c777607ddd",
+ "threshold": 0.525,
+ "selection_sha256": "ac5ac3b2bdb9095be265efcbdfd1b54cfc14adb75da0fed4f3568204c3aec63c",
+ "test_result_sha256": "9862b0e7cb6894c44bb3520b80b6ddc34afc7275d31fd8f7bf7bfebfea209177",
+ "threshold_table_sha256": "3775f38d76873df28a1faa41ee73515aaeb626356300fa6c52be100539feb296"
+}

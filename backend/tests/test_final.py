@@ -91,6 +91,6 @@ def test_explain_reconstructs_final_model_exactly(client):
 
 def test_first_study_unchanged(client):
     h = client.get("/api/health").json()
-    assert h["default_model"] == "threshold" and len(h["models_loaded"]) == 5
+    assert h["default_model"] == "chosen" and len(h["models_loaded"]) == 6
     assert client.post("/api/predict", json={"model_id": "nonsense", "patient": P}).status_code == 422
     assert client.get("/api/models/final/metrics").status_code == 404           # final has no validation/test block by design

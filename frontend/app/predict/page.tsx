@@ -8,7 +8,7 @@ import { ExplainPanel } from "@/components/explain";
 import { AcademicBanner, ErrorBox, Note, PageHeader, Term } from "@/components/common";
 import { Badge, Button, Card, CardContent, CardDescription, CardHeader, CardTitle, Input, Label, Skeleton, Table, Tabs, TabsContent, TabsList, TabsTrigger, Td, Th } from "@/components/ui/primitives";
 import { api, ApiError } from "@/lib/api";
-import { MODEL_IDS, type CompareResult, type ModelId, type PatientInput, type PredictResult } from "@/lib/types";
+import { MODEL_IDS, type CompareResult, type PatientInput, type PredictModelId, type PredictResult } from "@/lib/types";
 import { MODEL_KIND, MODEL_LABEL } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
@@ -47,21 +47,21 @@ const selectCls = "h-10 w-full cursor-pointer rounded-lg border bg-card px-3 tex
 
 export default function PredictPage() {
   const { register, handleSubmit, reset, formState: { errors } } = useForm<FormValues>({ resolver: zodResolver(schema), defaultValues: DEFAULTS, mode: "onBlur" });
-  const [modelId, setModelId] = React.useState<ModelId | "final">("threshold");
+  const [modelId, setModelId] = React.useState<PredictModelId>("chosen");
   const [busy, setBusy] = React.useState<"predict" | "compare" | null>(null);
   const [error, setError] = React.useState<ApiError | null>(null);
   const [single, setSingle] = React.useState<PredictResult | null>(null);
   const [compare, setCompare] = React.useState<CompareResult | null>(null);
   const [example, setExample] = React.useState<string | null>(null);
   const [rtab, setRtab] = React.useState("result");
-  const [explained, setExplained] = React.useState<{ patient: PatientInput; model: ModelId | "final" } | null>(null);
+  const [explained, setExplained] = React.useState<{ patient: PatientInput; model: PredictModelId } | null>(null);
 
   const run = (kind: "predict" | "compare") => handleSubmit(async (v) => {
     setBusy(kind); setError(null); setRtab("result");
     try {
       const patient = v as PatientInput;
       if (kind === "predict") { setSingle(await api.predict(modelId, patient)); setCompare(null); setExplained({ patient, model: modelId }); }
-      else { setCompare(await api.predictCompare(patient)); setSingle(null); setExplained({ patient, model: "threshold" }); }
+      else { setCompare(await api.predictCompare(patient)); setSingle(null); setExplained({ patient, model: "chosen" }); }
     } catch (e) { setError(e instanceof ApiError ? e : new ApiError("network", String(e))); setSingle(null); setCompare(null); setExplained(null); }
     finally { setBusy(null); }
   });
@@ -103,8 +103,8 @@ export default function PredictPage() {
               <Field label="מצב עישון" error={errors.smoking_status?.message}><select className={selectCls} {...register("smoking_status")}>{OPTS.smoke.map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select></Field>
               </div></fieldset>
               <div className="space-y-1.5 sm:col-span-2"><Label htmlFor="model">בחירת מודל</Label>
-                <select id="model" data-testid="model-select" className={selectCls} value={modelId} onChange={(e) => setModelId(e.target.value as ModelId | "final")}>
-                  {MODEL_IDS.map((m) => <option key={m} value={m}>{MODEL_LABEL[m]} — {MODEL_KIND[m]}{m === "threshold" ? " (ברירת מחדל)" : ""}</option>)}
+                <select id="model" data-testid="model-select" className={selectCls} value={modelId} onChange={(e) => setModelId(e.target.value as PredictModelId)}>
+                  {MODEL_IDS.map((m) => <option key={m} value={m}>{MODEL_LABEL[m]} — {MODEL_KIND[m]}{m === "chosen" ? " (ברירת מחדל)" : ""}</option>)}
                 </select></div>
 
               <div className="flex flex-wrap gap-2 sm:col-span-2">
@@ -162,7 +162,7 @@ function CompareView({ c }: { c: CompareResult }) {
   const agree = c.agreement === "all agree";
   return (
     <Card data-testid="compare-result">
-      <CardHeader><CardTitle className="text-lg">השוואת חמש הגישות</CardTitle>
+      <CardHeader><CardTitle className="text-lg">השוואת המודלים</CardTitle>
         <CardDescription className="flex flex-wrap items-center gap-2">
           <Badge tone={agree ? "success" : "warning"}>{agree ? "כל המודלים מסכימים" : "המודלים אינם מסכימים"}</Badge>
           <span><span className="num">{c.n_flagged}</span> מתוך <span className="num">{c.n_models}</span> סימנו</span></CardDescription></CardHeader>

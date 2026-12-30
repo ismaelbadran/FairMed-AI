@@ -23,7 +23,7 @@ export function Logo({ className, compact }: { className?: string; compact?: boo
   return (
     <div className={cn("flex items-center gap-2.5", className)}>
       <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden>
-        <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#2563EB" /><stop offset="1" stopColor="#2563EB" /></linearGradient></defs>
+        <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#2563EB" /><stop offset="1" stopColor="#14B8A6" /></linearGradient></defs>
         <rect width="34" height="34" rx="10" fill="url(#lg)" />
         <path d="M6 18h5l3-7 5 13 3-8 2 2h4" stroke="#fff" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" fill="none" />
       </svg>
@@ -70,9 +70,9 @@ function NavList({ onNavigate, collapsed }: { onNavigate?: () => void; collapsed
         const active = href === "/" ? path === "/" : path.startsWith(href);
         return (
           <Link key={href} href={href} onClick={onNavigate} aria-current={active ? "page" : undefined} title={collapsed ? label : undefined} aria-label={collapsed ? label : undefined}
-            className={cn("group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-primary/10 hover:text-primary-fg", collapsed && "justify-center px-0", active && "bg-primary/10 font-semibold text-primary-fg")}>
+            className={cn("group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-primary/10 hover:text-primary-fg", collapsed && "justify-center px-0", active && "bg-gradient-to-l from-primary/15 to-accent/10 font-semibold text-primary-fg shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--primary)_20%,transparent)]")}>
             <Icon className={cn("size-[18px] shrink-0", active && "text-primary")} aria-hidden /> {!collapsed && label}
-            {active && !collapsed && <span className="ms-auto h-5 w-1 rounded-full bg-primary" />}
+            {active && !collapsed && <span className="ms-auto h-5 w-1 rounded-full bg-gradient-to-b from-primary to-accent" />}
           </Link>
         );
       })}
@@ -85,7 +85,7 @@ function SidebarBody({ onNavigate, collapsed }: { onNavigate?: () => void; colla
     <div className={cn("flex h-full flex-col gap-6 p-4 text-foreground", collapsed && "items-center px-2")}>
       <Logo className="px-1 pt-1" compact={collapsed} />
       <NavList onNavigate={onNavigate} collapsed={collapsed} />
-      {!collapsed && <div className="mt-auto rounded-lg bg-background p-3 text-[11px] leading-relaxed text-muted-foreground">
+      {!collapsed && <div className="mt-auto rounded-xl border border-accent/30 bg-accent/10 p-3 text-[11px] leading-relaxed text-muted-foreground">
         פרויקט אקדמי בקורס &quot;אתיקה יישומית בפיתוח מערכות AI&quot;. אינו כלי רפואי ואינו שומר נתוני מטופלים.
       </div>}
     </div>
@@ -105,7 +105,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <TooltipProvider delayDuration={150}>
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:start-3 focus:top-3 focus:z-[60] focus:rounded-lg focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground">דלג לתוכן</a>
         <div className={cn("min-h-dvh transition-[padding] duration-200", collapsed ? "lg:ps-[72px]" : "lg:ps-64")}>
-          <aside className={cn("fixed inset-y-0 start-0 z-30 hidden border-e bg-card transition-[width] duration-200 lg:block", collapsed ? "w-[72px]" : "w-64")} aria-label="סרגל צד"><SidebarBody collapsed={collapsed} /></aside>
+          <aside className={cn("sidebar-surface fixed inset-y-0 start-0 z-30 hidden border-e transition-[width] duration-200 lg:block", collapsed ? "w-[72px]" : "w-64")} aria-label="סרגל צד"><SidebarBody collapsed={collapsed} /></aside>
           <AnimatePresence>
             {open && (
               <>
